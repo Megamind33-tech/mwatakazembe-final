@@ -40,7 +40,7 @@ import { markSwipeTracks } from "./mobile-editorial.js";
 import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
 import { filterBar, glanceSectionHtml, lineageSectionHtml, pageHero } from "./page-parts.js";
-import { homePageHtml, newsPicture, sponsorTile } from "./render-home.js";
+import { homePageHtml, newsPicture, sponsorRow } from "./render-home.js";
 import { initSiteSearch } from "./site-search.js";
 import { esc, sectionHead } from "./ui-helpers.js";
 import { arena, bearers, sponsors, umutomboko2026 } from "./umutomboko-data.js";
@@ -888,7 +888,7 @@ function renderMutomboko() {
       <section class="subsection" id="mutomboko-sponsors">
         ${sectionHead("With thanks", "Our Sponsors")}
         <p class="section-deck">${esc(sponsors.intro)}</p>
-        <ul class="sponsor-wall">${sponsors.list.map((s) => `<li>${sponsorTile(s)}</li>`).join("")}</ul>
+        ${sponsorRow()}
         <p>${esc(sponsors.arenaNote)}</p>
         <p>${esc(sponsors.invitation)} <a href="#contact">Official contact</a></p>
       </section>
@@ -997,8 +997,6 @@ function renderContact() {
   `;
 }
 
-// --- Museum, Store, Donations, Membership Page Renderers ---
-
 function renderDonations() {
   $("#page-donations").innerHTML = `
     ${pageHero({ title: "Support the Kingdom", deck: "Three ways to help.", crumb: "Support" })}
@@ -1006,7 +1004,7 @@ function renderDonations() {
       <section class="subsection" id="donations-sponsor">
         ${sectionHead("For companies", "Sponsor Umutomboko")}
         <p>${esc(sponsors.intro)}</p>
-        <ul class="sponsor-wall">${sponsors.list.map((s) => `<li>${sponsorTile(s)}</li>`).join("")}</ul>
+        ${sponsorRow()}
       </section>
       <section class="subsection" id="donations-give">
         ${sectionHead("For everyone", "Give to the Kingdom")}

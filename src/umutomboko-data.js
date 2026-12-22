@@ -66,17 +66,18 @@ export const arena = {
   sourceIds: ["unza"]
 };
 
-// `ground` is the colour a white logo is drawn for; the rest sit on white.
+// `width` is the logo's width in the moving row, in pixels, chosen so that every
+// logo looks about the same size. `ground` is the colour a white logo is drawn for.
 // A sponsor without a logo file is shown by name.
 export const sponsors = {
   intro: "Umutomboko is paid for with help from companies that stand by the Kingdom. We thank them.",
   arenaNote: "ZESCO, MTN, Airtel, and Zamtel have paid for shelters at the arena.",
   invitation: "To sponsor the next Umutomboko, write to the Royal Protocol Office.",
   list: [
-    { name: "Proflight Zambia", logo: `${DIR}/proflight.png`, url: "https://proflight-zambia.com/" },
-    { name: "Zanaco", logo: `${DIR}/zanaco.webp`, ground: "#c22428", url: "https://www.zanaco.co.zm/" },
-    { name: "Afriseed", logo: `${DIR}/afriseed.svg`, url: "https://www.stewardsglobe.com/" },
-    { name: "Natsave", logo: `${DIR}/natsave.webp`, ground: "#109c53", url: "https://www.natsave.co.zm/" },
-    { name: "Zambezi Seed" }
+    { name: "Proflight Zambia", width: 170, logo: `${DIR}/proflight.png`, url: "https://proflight-zambia.com/" },
+    { name: "Zanaco", width: 140, logo: `${DIR}/zanaco.webp`, ground: "#c22428", url: "https://www.zanaco.co.zm/" },
+    { name: "Afriseed", width: 130, logo: `${DIR}/afriseed.svg`, url: "https://www.stewardsglobe.com/" },
+    { name: "Natsave", width: 150, logo: `${DIR}/natsave.webp`, ground: "#109c53", url: "https://www.natsave.co.zm/" },
+    { name: "Zambezi Seed", width: 130 }
   ]
 };

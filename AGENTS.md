@@ -32,7 +32,7 @@ Open `http://localhost:8080/` in a browser.
 | `vercel.json` | Clean addresses (`/mutomboko` serves `mutomboko.html`) |
 | `src/app.js` | Navigation, page routing, UI rendering |
 | `src/kingdom-data.js` | IA, copy, governance/home content; imports verified history from `data.js` |
-| `src/umutomboko-data.js` | Umutomboko 2026 pictures, the Abena Mumba, the arena, and the sponsors (add a sponsor to `sponsors.list`) |
+| `src/umutomboko-data.js` | Umutomboko 2026 pictures, the Abena Mumba, the arena, and the sponsors (add a sponsor to `sponsors.list` with a logo and its `width`; the moving row on the home, Umutomboko and Support pages follows) |
 | `src/image-credits.js` | Every picture: file, caption, credit, alt text |
 | `src/credits-page.js` | The Credits page: sources, books, photographers, films. The only place that shows credits and source links |
 | `src/data.js` | Verified rulers, ceremony steps, routes, sources, calendar |

@@ -1583,118 +1583,115 @@ article:hover .news-media img,
   -webkit-line-clamp: 2;
 }
 
-/* A moving row of logos */
+/* The sponsors' logos: one row that drifts to the right, faded at both ends.
+   --run is the length of one list in pixels, so the time below is a speed. */
 .marquee {
   overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent 1%, #000 7.3%, #000 92.7%, transparent 99%);
+  mask: linear-gradient(90deg, transparent 1%, #000 7.3%, #000 92.7%, transparent 99%);
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 46s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
+  animation: marquee calc(var(--run) / var(--speed, 52) * 1s) linear infinite;
 }
 
 @keyframes marquee {
   from {
-    transform: translateX(-33.3333%);
+    transform: translateX(calc(var(--run) * -1px));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* The row waits while a logo is pointed at, pressed, or reached by keyboard. A
+   phone keeps "hover" after a touch, so hover counts only where there is a mouse. */
+.marquee:active .marquee-track,
+.marquee:has(:focus-visible) .marquee-track {
+  animation-play-state: paused !important;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused !important;
   }
 }
 
 .marquee-run {
   display: flex;
+  align-items: center;
+  height: 110px;
   margin: 0;
-  padding: 6px 0 10px;
-  list-style: none;
-}
-
-.marquee-run a {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  width: 210px;
-  padding: 0 14px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-/* Sponsors */
-.home-sponsors h2 {
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.home-sponsors .section-cta {
-  justify-content: center;
-  margin: 18px 0 0;
-}
-
-/* Six runs of logos, so two of them make a third of the track. */
-.marquee.is-reverse .marquee-track {
-  animation-direction: reverse;
-}
-
-.sponsor-tile {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  width: 210px;
-  height: 104px;
-  padding: 16px 20px;
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: 0 6px 20px rgba(18, 18, 57, 0.08);
-  text-align: center;
-  text-decoration: none;
-}
-
-.marquee-run .sponsor-tile {
-  width: 210px;
-  margin: 0 12px;
-  padding: 16px 20px;
-}
-
-.sponsor-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.sponsor-name {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.sponsor-wall {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 14px;
-  margin: 0 0 24px;
   padding: 0;
   list-style: none;
 }
 
-.sponsor-wall .sponsor-tile {
-  width: 100%;
-  padding: 14px 16px;
+.marquee-run li {
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
 }
 
-@media (min-width: 700px) {
-  .sponsor-wall {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+.sponsor-logo {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sponsor-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sponsor-logo.has-ground {
+  padding: 14px 16px;
+  border-radius: 4px;
+}
+
+.sponsor-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.home-sponsors .container::before {
+  content: "";
+  display: block;
+  margin-bottom: 65px;
+  border-top: 1px solid var(--border);
+}
+
+.home-sponsors h2 {
+  margin: 0 0 32px;
+  font-size: 26px;
+  text-align: center;
+}
+
+.subsection .marquee {
+  margin: 0 0 24px;
+}
+
+@media (max-width: 767px) {
+  .marquee {
+    --speed: 20;
+  }
+
+  .marquee-run {
+    height: 96px;
+  }
+
+  .home-sponsors .container::before {
+    margin-bottom: 28px;
+  }
+
+  .home-sponsors h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
   }
 }
 
@@ -3037,15 +3034,11 @@ article:hover .news-media img,
     transform: none;
   }
 
-  /* Without the moving line, agencies and sponsors are set out in full. */
-  .marquee {
-    overflow-x: auto;
-    -webkit-mask: none;
-    mask: none;
-  }
-
-  .marquee-run[aria-hidden] {
-    display: none;
+  /* The sponsors' row is the one thing that still moves, slowly, because it is
+     the only way to see every sponsor. Pressing it holds it still. */
+  .marquee-track {
+    --speed: 20;
+    animation: marquee calc(var(--run) / var(--speed) * 1s) linear infinite !important;
   }
 }
 

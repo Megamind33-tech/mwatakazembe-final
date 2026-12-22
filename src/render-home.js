@@ -22,13 +22,31 @@ export function newsPicture(item) {
   return `<span class="news-media ${EMBLEMS.includes(item.imageCreditId) ? "is-emblem" : ""}"><img src="${esc(credit.src)}" alt="" loading="lazy"></span>`;
 }
 
-/** One sponsor's logo on the ground it is drawn for, or the name where we hold no logo. */
-export function sponsorTile({ name, logo, ground, url }, hidden = false) {
-  const style = ground ? ` style="background:${esc(ground)}"` : "";
-  const face = logo ? `<img src="${esc(logo)}" alt="${esc(name)}" loading="lazy">` : `<span class="sponsor-name">${esc(name)}</span>`;
-  return url
-    ? `<a class="sponsor-tile" href="${esc(url)}" target="_blank" rel="noreferrer"${style}${hidden ? ' tabindex="-1"' : ""}>${face}</a>`
-    : `<span class="sponsor-tile"${style}>${face}</span>`;
+const SPONSOR_GAP = 50;
+const SPONSOR_RUNS = 6;
+
+/**
+ * The sponsors' logos in one row that drifts to the right without end. The row
+ * holds the list several times over and moves by exactly one list, so the join
+ * is never seen. Only the first list is read out or reached by keyboard.
+ */
+export function sponsorRow() {
+  const length = sponsors.list.reduce((sum, s) => sum + s.width + SPONSOR_GAP, 0);
+  const run = (copy) =>
+    sponsors.list
+      .map(({ name, logo, ground, url, width }) => {
+        const face = logo ? `<img src="${esc(logo)}" alt="${esc(name)}">` : `<span class="sponsor-name">${esc(name)}</span>`;
+        const attrs = `class="sponsor-logo${ground ? " has-ground" : ""}" style="width:${width}px${ground ? `;background:${esc(ground)}` : ""}"`;
+        return `<li>${url ? `<a ${attrs} href="${esc(url)}" target="_blank" rel="noreferrer" title="${esc(name)}"${copy ? ' tabindex="-1"' : ""}>${face}</a>` : `<span ${attrs}>${face}</span>`}</li>`;
+      })
+      .join("");
+  return `
+    <div class="marquee" style="--run:${length};--gap:${SPONSOR_GAP}px">
+      <div class="marquee-track">
+        ${Array.from({ length: SPONSOR_RUNS }, (_, copy) => `<ul class="marquee-run"${copy ? ' aria-hidden="true"' : ""}>${run(copy)}</ul>`).join("")}
+      </div>
+    </div>
+  `;
 }
 
 function headRow(label, title, link) {
@@ -189,9 +207,6 @@ export function homePageHtml() {
     )
     .join("");
 
-  const sponsorRun = (hidden) =>
-    `<ul class="marquee-run" ${hidden ? 'aria-hidden="true"' : ""}>${sponsors.list.map((s) => `<li>${sponsorTile(s, hidden)}</li>`).join("")}</ul>`;
-
   return `
     <section class="home-hero container" id="home">
       ${heroHtml()}
@@ -226,12 +241,9 @@ export function homePageHtml() {
 
     <section class="home-section home-sponsors" id="home-sponsors">
       <div class="container">
-        <h2 data-reveal>Sponsors of Umutomboko</h2>
+        <h2>Sponsors of Umutomboko</h2>
       </div>
-      <div class="marquee is-reverse" data-reveal>
-        <div class="marquee-track">${sponsorRun(false)}${sponsorRun(true).repeat(5)}</div>
-      </div>
-      <p class="section-cta" data-reveal><a class="link-arrow" href="#mutomboko-sponsors">Become a sponsor</a></p>
+      ${sponsorRow()}
     </section>
   `;
 }
