@@ -16,21 +16,29 @@ import { sponsors } from "./umutomboko-data.js";
 const EMBLEMS = ["identity-flag", "identity-coat-of-arms"];
 
 /** Picture for a news item: a photograph fills the frame, an emblem sits inside it. */
-export function newsPicture(item) {
+export function newsPicture(item, { small = false } = {}) {
   const credit = getCreditById(item.imageCreditId);
   if (!credit) return "";
-  return `<span class="news-media ${EMBLEMS.includes(item.imageCreditId) ? "is-emblem" : ""}"><img src="${esc(credit.src)}" alt="" loading="lazy"></span>`;
+  return `<span class="news-media ${EMBLEMS.includes(item.imageCreditId) ? "is-emblem" : ""}"><img src="${esc((small && item.thumb) || credit.src)}" alt="" loading="lazy"></span>`;
 }
 
 const SPONSOR_GAP = 50;
 const SPONSOR_RUNS = 6;
+
+/** The main sponsor, standing still above the moving row. */
+function mainSponsor({ name, logo, ground }) {
+  const face = logo
+    ? `<img src="${esc(logo)}" alt="${esc(name)}"${ground ? ` class="has-ground" style="background:${esc(ground)}"` : ""}>`
+    : `<strong>${esc(name)}</strong>`;
+  return `<p class="main-sponsor"><span>Main sponsor</span>${face}</p>`;
+}
 
 /**
  * The sponsors' logos in one row that drifts to the right without end. The row
  * holds the list several times over and moves by exactly one list, so the join
  * is never seen. Only the first list is read out or reached by keyboard.
  */
-export function sponsorRow() {
+export function sponsorsBlock() {
   const length = sponsors.list.reduce((sum, s) => sum + s.width + SPONSOR_GAP, 0);
   const run = (copy) =>
     sponsors.list
@@ -41,6 +49,7 @@ export function sponsorRow() {
       })
       .join("");
   return `
+    ${mainSponsor(sponsors.main)}
     <div class="marquee" style="--run:${length};--gap:${SPONSOR_GAP}px">
       <div class="marquee-track">
         ${Array.from({ length: SPONSOR_RUNS }, (_, copy) => `<ul class="marquee-run"${copy ? ' aria-hidden="true"' : ""}>${run(copy)}</ul>`).join("")}
@@ -74,7 +83,7 @@ function heroHtml() {
           <a class="btn btn-primary" href="${esc(s.href)}" aria-label="See more: ${esc(s.title)}">See more</a>
         </div>
         <div class="hero-media">
-          <img ${i === 0 ? 'fetchpriority="high" src' : "data-src"}="${esc(credit.src)}" alt="${esc(credit.altText)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
+          <img ${i === 0 ? 'fetchpriority="high" src' : "data-src"}="${esc(s.image || credit.src)}" alt="${esc(credit.altText)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
         </div>
       </article>
     `;
@@ -95,7 +104,7 @@ function heroHtml() {
 function latestRow(item) {
   return `
     <a class="latest-row" href="${esc(item.href || "#newsroom")}">
-      ${newsPicture(item)}
+      ${newsPicture(item, { small: true })}
       <span class="latest-text">
         <span class="news-meta"><strong>${esc(item.category)}</strong> <span>${esc(item.date)}</span></span>
         <span class="latest-title">${esc(item.title)}</span>
@@ -197,7 +206,7 @@ export function homePageHtml() {
     .map(
       (n) => `
       <article class="news-tile" data-reveal>
-        ${newsPicture(n)}
+        ${newsPicture(n, { small: true })}
         <span class="news-meta"><strong>${esc(n.category)}</strong> <span>${esc(n.date)}</span></span>
         <h3><a href="${esc(n.href || "#newsroom")}">${esc(n.title)}</a></h3>
         <p>${esc(n.excerpt)}</p>
@@ -243,7 +252,7 @@ export function homePageHtml() {
       <div class="container">
         <h2>Sponsors of Umutomboko</h2>
       </div>
-      ${sponsorRow()}
+      ${sponsorsBlock()}
     </section>
   `;
 }

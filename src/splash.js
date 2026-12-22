@@ -18,7 +18,7 @@
   var timerDone = false;
 
   var FLAG_SRC = "assets/images/kazembe/identity/flag.webp";
-  var COA_SRC = "assets/images/kazembe/identity/coat-of-arms.webp";
+  var COA_SRC = "assets/images/kazembe/identity/coat-of-arms-small.webp";
   var SEGMENTS = 28;
   var AMPLITUDE = 14;   // px at free (right) edge
   var WAVE_FREQ = 0.018; // spatial frequency

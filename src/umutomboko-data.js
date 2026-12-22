@@ -73,6 +73,8 @@ export const sponsors = {
   intro: "Umutomboko is paid for with help from companies that stand by the Kingdom. We thank them.",
   arenaNote: "ZESCO, MTN, Airtel, and Zamtel have paid for shelters at the arena.",
   invitation: "To sponsor the next Umutomboko, write to the Royal Protocol Office.",
+  // Stands above the moving row. Add `logo` (and `ground` for a white logo) when the company sends it.
+  main: { name: "Platinum Couriers" },
   list: [
     { name: "Proflight Zambia", width: 170, logo: `${DIR}/proflight.png`, url: "https://proflight-zambia.com/" },
     { name: "Zanaco", width: 140, logo: `${DIR}/zanaco.webp`, ground: "#c22428", url: "https://www.zanaco.co.zm/" },

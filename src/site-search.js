@@ -42,7 +42,7 @@ function buildIndex() {
   });
   add("Credits", "Page", "#credits", "sources photographers books");
   [bearers, arena].forEach((s, i) => add(s.title, "Umutomboko", ["#mutomboko-bearers", "#mutomboko-arena"][i], s.paragraphs.join(" ")));
-  sponsors.list.forEach((s) => add(s.name, "Sponsor", "#mutomboko-sponsors"));
+  [sponsors.main, ...sponsors.list].forEach((s) => add(s.name, "Sponsor", "#mutomboko-sponsors"));
   add(mbereshi.title, "Heritage", "#kingdom-mbereshi", mbereshi.paragraphs.join(" "));
   kings.forEach((k) => add(`${k.title}, ${k.name}`, "Mwata", `#mwata-${k.id}`, `${k.reign} ${k.note}`));
   kingdomSections.forEach((s) => add(s.title, "History", `#${s.id}`, `${s.deck} ${s.paragraphs.join(" ")}`));

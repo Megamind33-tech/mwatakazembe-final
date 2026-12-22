@@ -139,12 +139,14 @@ export const supportNav = {
 };
 
 // Opening slides of the home page. The text is drawn from the pages they open.
+// `image` is a small copy of the picture, so the page opens fast on a phone.
 export const heroSlides = [
   {
     label: "The Reigning Mwata",
     title: "Mwata Kazembe XIX",
     text: "Paul Mpemba Kanyembo Kapale Mpalumena, son of Mwata Kazembe XVII, has reigned from Mwansabombwe since 1998.",
     imageCreditId: "hero-home-portrait",
+    image: "assets/images/kazembe/home/slide-mwata.webp",
     href: "#mwata"
   },
   {
@@ -152,6 +154,7 @@ export const heroSlides = [
     title: "Umutomboko, the Dance of Conquest",
     text: "On the last weekend of July the Mwata dances with sword and axe at Mwansabombwe, and we remember how our people came from Kola.",
     imageCreditId: "mutomboko-dance-2017-01",
+    image: "assets/images/kazembe/home/slide-dance.webp",
     href: "#mutomboko"
   },
   {
@@ -159,6 +162,7 @@ export const heroSlides = [
     title: "Nineteen Recorded Mwatas",
     text: "From Ng'anga Bilonda, who led our people eastward around 1740, to the Mwata who reigns today.",
     imageCreditId: "archive-mwata-xiv-shadreck-statue",
+    image: "assets/images/kazembe/home/slide-lineage.webp",
     href: "#mwata-lineage"
   },
   {
@@ -166,6 +170,7 @@ export const heroSlides = [
     title: "Mpembwe ya Keleka",
     text: "The trench our warriors hid in, and where the Mwata goes first at Umutomboko to appease the spirits.",
     imageCreditId: "impembwe-gathering",
+    image: "assets/images/kazembe/home/slide-mpembwe.webp",
     focus: "50% 70%",
     href: "#impembwe"
   }
@@ -957,10 +962,12 @@ export const mbereshi = {
 
 // News that really happened, or a date that is expected. Nothing is listed here
 // as a placeholder. `source` records where an entry comes from; it is not shown.
+// `thumb` is a small copy of the picture for the home page.
 export const newsItems = [
   {
     id: "ceremony-2026",
     imageCreditId: "u2026-utumbolo-ba-kashikayi",
+    thumb: "assets/images/kazembe/home/news-2026.webp",
     category: "Umutomboko",
     title: "Umutomboko 2026 in pictures",
     date: "July 2026",
@@ -970,6 +977,7 @@ export const newsItems = [
   {
     id: "ceremony-next",
     imageCreditId: "mutomboko-muselo-mwata",
+    thumb: "assets/images/kazembe/home/news-next.webp",
     category: "Coming up",
     title: `Next Umutomboko: ${calendar.nextExpected}`,
     date: calendar.annualPattern,
@@ -979,6 +987,7 @@ export const newsItems = [
   {
     id: "zanaco-2026",
     imageCreditId: "u2026-women-dancing",
+    thumb: "assets/images/kazembe/home/news-zanaco.webp",
     category: "Sponsors",
     title: "Zanaco gives K200,000 to Umutomboko",
     date: "June 2026",
@@ -989,6 +998,7 @@ export const newsItems = [
   {
     id: "ceremony-2025",
     imageCreditId: "arena-entrance-2025",
+    thumb: "assets/images/kazembe/home/news-2025.webp",
     category: "Umutomboko",
     title: "Umutomboko 2025",
     date: calendar.confirmed2025,
@@ -998,6 +1008,7 @@ export const newsItems = [
   {
     id: "ceremony-2024",
     imageCreditId: "abena-mumba-muselo",
+    thumb: "assets/images/kazembe/home/news-2024.webp",
     category: "Umutomboko",
     title: "Five chiefs and headmen installed at Umutomboko 2024",
     date: "26 July 2024",

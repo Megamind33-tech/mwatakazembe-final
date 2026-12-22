@@ -1659,6 +1659,41 @@ article:hover .news-media img,
   color: var(--ink);
 }
 
+.main-sponsor {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0 0 26px;
+  text-align: center;
+}
+
+.main-sponsor span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.main-sponsor strong {
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--royal-blue);
+}
+
+.main-sponsor img {
+  display: block;
+  width: min(280px, 70vw);
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.main-sponsor img.has-ground {
+  padding: 18px 22px;
+  border-radius: 4px;
+}
+
 .home-sponsors .container::before {
   content: "";
   display: block;
