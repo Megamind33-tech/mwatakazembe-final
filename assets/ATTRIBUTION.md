@@ -32,7 +32,7 @@ All public images are registered in `src/image-credits.js` and stored under `ass
 
 ## Umutomboko 2026, the arena, and past Mwatas
 
-- Supplied for the Kingdom website in December 2026. Marks visible in the pictures give Zambia Tourism (`mwata-raises-maize`, `mwata-before-the-shelter`, `slit-drum-carried`, `women-dancing`) and BSK Graphics (`mwata-in-white`, `mwata-with-maize`); ask them before wider reuse. The photographers of the others are not known.
+- Supplied for the Kingdom website in December 2026. Marks visible in the pictures give Zambia Tourism (`mwata-before-the-shelter`, `slit-drum-carried`, `women-dancing`) and BSK Graphics (`mwata-in-white`); ask them before wider reuse. The photographers of the others are not known.
 - `assets/images/kazembe/heritage/mbereshi/mabel-shaw-with-mwata-kazembe.webp`: SOAS, London, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chief_Kazembe_with_missionary_Mabel_Shaw.png), marked public domain there.
 
 ## Sponsors' logos
@@ -77,7 +77,7 @@ Confirm original photographer and reuse rights with the Royal Protocol Office be
 - `assets/images/kazembe/mwata/mwata-white-ceremonial-dress.jpg` — the Mwata Kazembe in white ceremonial dress.
 - `assets/images/kazembe/mutomboko/muselo-procession-mwansabombwe.jpg` — late Sub-Chief Chipushi carried on the Muselo litter at Mwansabombwe.
 - `assets/images/kazembe/mutomboko/ceremony-crowd-mwansabombwe.jpg` — funeral of the late Sub-Chief Chipushi at Mwansabombwe.
-- `assets/images/kazembe/people/royal-women-regalia.jpg` — Lunda-Kazembe chiefs in ceremonial dress.
+- `assets/images/kazembe/archive/mwata-shadreck-and-brother.jpg` — Mwata Kazembe XIV, Shadreck Chinyanta Nankula, with his brother. Named by the owner of this project in December 2026. No published caption was found, and the print is in colour, so the names and the date still need confirming with the Royal Protocol Office.
 
 Images held back for rights/identification (not placed live) are listed in
 `docs/image-candidates-needing-approval.md`.
@@ -92,14 +92,14 @@ Ba Kashikayi, in the Spiritual System section of the Governance page:
 - `assets/images/kazembe/governance/spiritual/kashikayi-procession-to-mpembwe.jpg` — Ba Kashikayi heading to Mpembwe, Kapa Makwe Toka leading the way.
 - `assets/images/kazembe/governance/spiritual/kashikayi-awaiting-mwata-mpembwe-trench.jpg` — Ba Kashikayi await the Mwata as He comes to the Mpembwe Trench.
 
-Impembwe ya Keleka, in the Heritage & Culture page:
+Mpembwe ya Keleka, in the Heritage & Culture page. `impembwe-before-cleaning-01.jpg` and `impembwe-ground-and-shelter.jpg` are kept but no longer shown, because they repeat the others:
 
-- `assets/images/kazembe/heritage/impembwe/impembwe-before-cleaning-01.jpg` — Impembwe ya Keleka under dry grass and bush, before it is cleaned for the ceremony.
+- `assets/images/kazembe/heritage/impembwe/impembwe-before-cleaning-01.jpg` — Mpembwe ya Keleka under dry grass and bush, before it is cleaned for the ceremony.
 - `assets/images/kazembe/heritage/impembwe/impembwe-before-cleaning-02.jpg` — the course of the trench through the trees, before the annual clearing.
 - `assets/images/kazembe/heritage/impembwe/impembwe-ground-cleared.jpg` — the ground cleared and marked out, the boundary posts whitened, Ba Kashikayi at the line.
 - `assets/images/kazembe/heritage/impembwe/impembwe-ground-and-shelter.jpg` — the swept ground with the shelter at its far edge.
 - `assets/images/kazembe/heritage/impembwe/impembwe-shelter.jpg` — the shelter raised on the ground for the rite.
-- `assets/images/kazembe/heritage/impembwe/impembwe-gathering.jpg` — the people gathered at Impembwe on the day of the homage.
+- `assets/images/kazembe/heritage/impembwe/impembwe-gathering.jpg` — the people gathered at Mpembwe on the day of the homage.
 
 Utumbolo, in the Heritage & Culture page:
 
@@ -113,7 +113,7 @@ Water and Sanitation section of the Development page.
 
 - `assets/images/kazembe/development/water/water-tank-tower.jpg` — the tank on its tower at the royal seat.
 - `assets/images/kazembe/development/water/water-tower-from-the-road.jpg` — the tower and its tanks seen from the road.
-- `assets/images/kazembe/development/water/water-scheme-street.jpg` — the walled yard of the scheme, from the street.
+- `assets/images/kazembe/development/water/water-scheme-street.jpg` — the walled yard of the scheme, from the street. Kept but no longer shown.
 
 ## Permission required before public launch
 
@@ -122,7 +122,7 @@ Water and Sanitation section of the Development page.
   - Use: Royal hero and Mwata profile sections
   - Rights: Photographer/source credit pending confirmation with the Office of the Mwata
 
-## Generated reconstruction assets (not on public face)
+## Generated reconstruction assets (not shown anywhere on the site)
 
 The following images in `assets/generated/` were created with GPT Images for research materials only:
 

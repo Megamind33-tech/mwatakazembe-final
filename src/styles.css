@@ -111,9 +111,6 @@ h3 {
 }
 
 /* On dark / royal-blue grounds a red ring is low-contrast — use a light one */
-.kingdom-modal :focus-visible {
-  outline-color: var(--white);
-}
 
 /* Pages */
 .page {
@@ -152,15 +149,6 @@ h3 {
   object-fit: cover;
 }
 
-.card-media-placeholder {
-  display: grid;
-  place-items: center;
-  color: var(--stone);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 /* Facts strip */
 .facts-strip {
   display: grid;
@@ -193,22 +181,6 @@ h3 {
 }
 
 /* Pillars */
-.pillar-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.pillar-card {
-  background: var(--ivory);
-  border: 1px solid var(--border);
-  padding: 1.25rem;
-}
-
-.pillar-card h3 {
-  font-size: 1.05rem;
-  margin-top: 0;
-}
 
 /* Split feature */
 
@@ -242,16 +214,6 @@ h3 {
 
 /* Map */
 
-.badge {
-  display: inline-block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.2rem 0.5rem;
-  margin-top: 0.35rem;
-}
-
 /* Page heroes */
 
 .page-body {
@@ -262,35 +224,6 @@ h3 {
   margin-bottom: 3rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--border);
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-.ruler-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.ruler-table th,
-.ruler-table td {
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-.ruler-table th {
-  background: var(--royal-blue);
-  color: var(--white);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.is-uncertain {
-  background: rgba(211, 161, 58, 0.09);
 }
 
 .confidence {
@@ -318,28 +251,6 @@ h3 {
   color: var(--gold-text);
 }
 
-.timeline-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.timeline-entry {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 1rem;
-}
-
-.timeline-entry.is-current {
-  border-left: 4px solid var(--gold-text);
-}
-
-.timeline-reign {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--gold-text);
-}
-
 /* Newsroom */
 
 .publication-grid {
@@ -355,41 +266,6 @@ h3 {
 }
 
 /* Archive register */
-.archive-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.archive-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--royal-blue);
-  padding: 1.25rem;
-}
-
-.archive-card.is-pending {
-  border-left-color: var(--border);
-  background: var(--surface);
-}
-
-.archive-type {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gold-text);
-}
-
-.archive-card h3 {
-  font-size: 1.1rem;
-  margin: 0.5rem 0;
-}
-
-.archive-card time {
-  font-size: 0.8rem;
-  color: var(--stone);
-}
 
 /* Credited media figure groups (Office of the Mwata) */
 .media-figure-grid {
@@ -421,26 +297,6 @@ h3 {
 }
 
 /* Public Records & Media (supporting media block) */
-.media-records {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
-}
-
-.media-records-title {
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
-  color: var(--royal-blue-mid);
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-}
-
-.media-records-deck {
-  font-size: 0.9rem;
-  color: var(--stone);
-  max-width: 60ch;
-  margin: 0 0 1.5rem;
-}
 
 .media-video {
   margin: 0 0 1.25rem;
@@ -512,57 +368,9 @@ h3 {
   transform: scale(1.06);
 }
 
-.media-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  font-size: 0.82rem;
-  color: var(--stone);
-  margin-top: 0.6rem;
-}
-
-.media-refs-title {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  color: var(--royal-blue-mid);
-  margin: 1.5rem 0 0.75rem;
-}
-
-.media-ref-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.media-ref-list li {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold-text);
-  padding: 1rem 1.1rem;
-}
-
-.media-ref-source {
-  display: block;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--stone);
-  margin-top: 0.2rem;
-}
-
-.media-ref-list p {
-  font-size: 0.85rem;
-  margin: 0.5rem 0 0;
-}
-
 /* Responsive */
 
 @media (max-width: 640px) {
-
   .facts-strip {
     grid-template-columns: 1fr;
   }
@@ -626,41 +434,6 @@ h3 {
 
 .figure-credit a {
   color: var(--gold-text);
-}
-
-.has-hover-credit {
-  position: relative;
-  overflow: hidden;
-}
-
-.hover-credit {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.68rem;
-  color: var(--white);
-  background: linear-gradient(transparent, rgba(12, 31, 61, 0.88));
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-}
-
-.has-hover-credit:hover .hover-credit,
-.has-hover-credit:focus-within .hover-credit,
-.gallery-item .hover-credit {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.gallery-item .hover-credit {
-  opacity: 1;
-  transform: none;
-  position: static;
-  background: none;
-  color: var(--stone);
-  padding: 0.35rem 0 0;
 }
 
 .history-detail {
@@ -1029,36 +802,6 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 
 /* Homepage gateway — single Umutomboko feature */
 
-.timeline-layout {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.timeline-entry {
-  cursor: pointer;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.timeline-entry.selected {
-  border-color: var(--gold-text);
-  box-shadow: var(--shadow);
-}
-
-.timeline-detail {
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
-  background: var(--ivory);
-  border: 1px solid var(--border);
-  padding: 1rem;
-  min-height: 180px;
-}
-
-.timeline-detail.open {
-  border-left: 4px solid var(--gold-text);
-}
-
 .hidden {
   display: none !important;
 }
@@ -1121,10 +864,6 @@ body.lightbox-open {
 }
 
 @media (max-width: 960px) {
-  .timeline-layout {
-    grid-template-columns: 1fr;
-  }
-
   .journey-step {
     min-width: 140px;
   }
@@ -1172,10 +911,6 @@ body.lightbox-open {
 .lineage-rail-item.is-current {
   border-color: var(--gold-text);
   box-shadow: var(--shadow);
-}
-
-.lineage-rail-item.is-uncertain {
-  border-style: dashed;
 }
 
 .lineage-rail-num {
@@ -1243,7 +978,7 @@ body.lightbox-open {
   line-height: 1.2;
 }
 
-/* The account of Impembwe ya Keleka — running text at reading width. */
+/* The account of the sacred places — running text at reading width. */
 .impembwe-body {
   max-width: 70ch;
   margin-top: 1.1rem;
@@ -1347,51 +1082,6 @@ body.lightbox-open {
   margin: 0;
 }
 
-.media-sources-panel {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.media-sources-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.media-source-item {
-  background: var(--ivory);
-  border: 1px solid var(--border);
-  padding: 1rem;
-}
-
-.media-source-item span {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--gold-text);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 0.2rem;
-}
-
-.media-source-item p {
-  margin: 0.35rem 0 0;
-  font-size: 0.88rem;
-  color: var(--stone);
-}
-
-.pending-note {
-  font-size: 0.88rem;
-  color: var(--stone);
-  font-style: italic;
-  margin: 0.5rem 0 0;
-  padding: 0.5rem 0.75rem;
-  background: var(--parchment);
-  border-left: 3px solid var(--gold-text);
-}
-
 .editorial-note {
   font-size: 0.9rem;
   color: var(--stone);
@@ -1399,102 +1089,9 @@ body.lightbox-open {
   max-width: 65ch;
 }
 
-.clan-registry-wrap {
-  max-width: 100%;
-  margin-top: 1.5rem;
-}
-
-.clan-registry-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  margin-top: 1rem;
-}
-
-.clan-registry-table th,
-.clan-registry-table td {
-  border: 1px solid var(--border);
-  padding: 0.65rem 0.85rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.clan-registry-table th {
-  background: var(--royal-blue);
-  color: var(--white);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.clan-registry-table tbody tr:nth-child(even) {
-  background: rgba(64, 95, 143, 0.04);
-}
-
-.clan-registry-table tbody tr:hover {
-  background: rgba(64, 95, 143, 0.07);
-}
-
-/* Empty-state row — spans all columns */
-.registry-empty-row td {
-  text-align: center;
-  color: var(--stone);
-  padding: 2rem 1.5rem;
-  font-style: italic;
-  font-size: 0.92rem;
-  border: 1px solid var(--border);
-}
-
-.verification-badge {
-  font-size: 0.75rem;
-  color: var(--gold-text);
-  font-weight: 600;
-}
-
-.gov-institution-grid,
-.agency-grid,
-.clan-roles-grid,
-.ruler-profiles-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-}
-
-.gov-institution-card,
-.agency-card,
-.clan-role-card,
-.ruler-profile-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 1.25rem;
-}
-
-.ruler-profile-card {
-  grid-column: 1 / -1;
-  max-width: 72ch;
-}
-
-.source-citation {
-  list-style: none;
-  padding: 0;
-  margin: 0.75rem 0 0;
-  font-size: 0.82rem;
-}
-
-.source-citation a {
-  color: var(--gold-text);
-}
-
 .profile-events {
   margin: 0.5rem 0;
   padding-left: 1.2rem;
-}
-
-.source-note {
-  font-size: 0.85rem;
-  color: var(--stone);
 }
 
 .lineage-shell {
@@ -1510,817 +1107,7 @@ body.lightbox-open {
   }
 }
 
-/* ——— Museum Showcase Styling ——— */
-.museum-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.museum-item {
-  background: var(--white);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-
-.museum-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 36px rgba(12, 31, 61, 0.12);
-}
-
-.museum-media {
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  position: relative;
-  background: var(--parchment);
-}
-
-.museum-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease);
-}
-
-.museum-item:hover .museum-media img {
-  transform: scale(1.03);
-}
-
-.museum-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.museum-era {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--gold-text);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.35rem;
-}
-
-.museum-body h3 {
-  margin: 0 0 0.5rem 0;
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  color: var(--royal-blue-mid);
-}
-
-.museum-body p {
-  font-size: 0.88rem;
-  color: var(--stone);
-  line-height: 1.5;
-  margin: 0 0 1rem 0;
-  flex-grow: 1;
-}
-
-.museum-evidence {
-  font-size: 0.72rem;
-  font-style: italic;
-  color: var(--stone);
-  border-top: 1px solid var(--border);
-  padding-top: 0.6rem;
-  margin: 0;
-}
-
-/* ——— Store and Cart Styling ——— */
-.store-header-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1rem;
-}
-
-.cart-toggle-btn {
-  background: var(--royal-blue);
-  color: var(--white);
-  border: none;
-  padding: 0.6rem 1.25rem;
-  font-weight: 600;
-  font-size: 0.88rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 2px;
-  position: relative;
-  transition: background 0.2s var(--ease);
-}
-
-.cart-toggle-btn:hover {
-  background: var(--royal-blue-mid);
-}
-
-.cart-badge {
-  background: var(--royal-blue);
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 700;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-
-.store-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1.5rem;
-}
-
-.product-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-}
-
-.product-media {
-  aspect-ratio: 1/1;
-  background: var(--parchment);
-  overflow: hidden;
-  position: relative;
-}
-
-.product-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--ease);
-}
-
-.product-card:hover .product-media img {
-  transform: scale(1.02);
-}
-
-.product-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.product-category {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--stone);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.25rem;
-}
-
-.product-body h3 {
-  margin: 0 0 0.35rem 0;
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  color: var(--ink);
-}
-
-.product-body p {
-  font-size: 0.85rem;
-  color: var(--stone);
-  line-height: 1.4;
-  margin: 0 0 1rem 0;
-  flex-grow: 1;
-}
-
-.product-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--border);
-  padding-top: 0.88rem;
-  margin-top: auto;
-}
-
-.product-price {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--royal-blue-mid);
-}
-
-/* Cart Slide-out Drawer */
-.cart-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(18, 18, 18, 0.4);
-  z-index: 998;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-
-.cart-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.cart-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(420px, 90vw);
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  transition: transform 0.35s var(--ease);
-}
-
-.cart-drawer.open {
-  box-shadow: -8px 0 36px rgba(0, 0, 0, 0.12);
-  transform: translateX(0);
-}
-
-.cart-header {
-  padding: 1.25rem 1.5rem;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cart-header h2 {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 1.35rem;
-  color: var(--royal-blue-mid);
-}
-
-.cart-close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  color: var(--stone);
-}
-
-.cart-items-container {
-  flex-grow: 1;
-  overflow-y: auto;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cart-empty-msg {
-  text-align: center;
-  color: var(--stone);
-  margin-top: 3rem;
-}
-
-.cart-item {
-  display: flex;
-  gap: 1rem;
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 0.75rem;
-  align-items: center;
-}
-
-.cart-item-media {
-  width: 60px;
-  height: 60px;
-  background: var(--parchment);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.cart-item-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cart-item-info {
-  flex-grow: 1;
-}
-
-.cart-item-info h4 {
-  margin: 0 0 0.15rem 0;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--ink);
-}
-
-.cart-item-price {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--royal-blue-mid);
-}
-
-.cart-item-qty {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-}
-
-.cart-qty-btn {
-  background: var(--parchment);
-  border: none;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cart-item-qty-val {
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.cart-item-remove {
-  background: none;
-  border: none;
-  color: var(--stone);
-  cursor: pointer;
-  font-size: 0.75rem;
-  text-decoration: underline;
-  padding: 0;
-  margin-left: auto;
-}
-
-.cart-item-remove:hover {
-  color: var(--gold-text);
-}
-
-.cart-footer {
-  padding: 1.5rem;
-  background: var(--white);
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.cart-total-row {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--ink);
-}
-
-/* Shared button modifiers (order matters: these follow .btn-checkout so they win) */
-.btn-royal {
-  background: var(--royal-blue);
-}
-
-.btn-royal:hover {
-  background: var(--royal-blue-mid);
-}
-
-/* Store catalog header */
-.store-header-title {
-  font-family: var(--font-sans);
-  margin: 0;
-  color: var(--royal-blue-mid);
-  font-size: 1.5rem;
-}
-
-.store-header-note {
-  font-size: 0.88rem;
-  color: var(--stone);
-  margin: 0.25rem 0 0;
-}
-
-/* Shared form panel heading (donations, membership) */
-.form-panel-title {
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  color: var(--royal-blue-mid);
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
-}
-
-.form-panel-title.is-centered {
-  color: var(--stone);
-  text-align: center;
-  width: 100%;
-}
-
-.form-actions {
-  margin-top: 1.5rem;
-}
-
-/* Simulated transaction modals (store checkout, order success, donation) */
-.kingdom-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(18, 18, 18, 0.6);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-
-.kingdom-modal-card {
-  background: var(--white);
-  border: 2px solid var(--royal-blue);
-  padding: 2.5rem;
-  max-width: 440px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow);
-  position: relative;
-}
-
-.kingdom-modal-card h3 {
-  font-family: var(--font-sans);
-  font-size: 1.5rem;
-  color: var(--royal-blue-mid);
-  margin: 0 0 1rem;
-}
-
-.kingdom-modal-card p {
-  font-size: 0.9rem;
-  color: var(--stone);
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-}
-
-.kingdom-modal-card p.is-fine {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  font-style: italic;
-}
-
-.enquiry-list {
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-  max-height: 40vh;
-  overflow-y: auto;
-}
-
-.enquiry-list li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.kingdom-modal-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-/* Certificate preview (membership) */
-.cert-target {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cert-empty {
-  text-align: center;
-  color: var(--stone);
-  padding: 3rem 1.5rem;
-  border: 2px dashed var(--border);
-  width: 100%;
-  max-width: 580px;
-  box-sizing: border-box;
-  background: var(--surface);
-}
-
-.cert-empty-title {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-sans);
-}
-
-.cert-empty-sub {
-  font-size: 0.85rem;
-  margin: 0;
-}
-
-.cert-tier {
-  display: block;
-  font-size: 1.25rem;
-  text-transform: uppercase;
-  color: #4a3418;
-  margin: 0.5rem 0;
-  letter-spacing: 0.05em;
-}
-
-/* ——— Donations and Giving Tiers ——— */
-.donations-deck {
-  max-width: 48rem;
-  margin-bottom: 2rem;
-  font-size: 1.05rem;
-}
-
-.donation-tiers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.donation-tier-card {
-  background: var(--white);
-  border: 2px solid var(--border);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.donation-tier-val {
-  font-family: var(--font-sans);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--royal-blue-mid);
-  margin-bottom: 0.25rem;
-}
-
-.donation-tier-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-  color: var(--ink);
-}
-
-.donation-tier-desc {
-  font-size: 0.8rem;
-  color: var(--stone);
-  line-height: 1.4;
-  margin: 0;
-}
-
-.donation-form-panel {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 2rem;
-  box-shadow: var(--shadow);
-  max-width: 32rem;
-}
-
-.donation-form-panel h3 {
-  margin: 0 0 1.25rem 0;
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  color: var(--royal-blue-mid);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
-}
-
-/* ——— Membership Forms & Printable Certificates ——— */
-.membership-layout {
-  display: grid;
-  grid-template-columns: minmax(min(320px, 100%), 440px) 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.membership-layout > * {
-  min-width: 0;
-}
-
-.membership-form-wrap {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 2rem;
-  box-shadow: var(--shadow);
-}
-
-.membership-form-wrap h3 {
-  margin: 0 0 1.25rem 0;
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  color: var(--royal-blue-mid);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-}
-
-.form-group label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.form-control {
-  padding: 0.6rem;
-  border: 1px solid var(--border);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  width: 100%;
-  background: var(--white);
-  color: var(--ink);
-}
-
-.form-control:focus {
-  border-color: var(--royal-blue);
-}
-
-/* Certificate Parchment Display */
-.certificate-preview-panel {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 2rem;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.certificate-preview-panel h3 {
-  margin: 0 0 1.5rem 0;
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  color: var(--stone);
-  text-align: center;
-  width: 100%;
-}
-
-.certificate-card {
-  width: 100%;
-  max-width: 580px;
-  background: linear-gradient(135deg, #fbf7ef 0%, #f4edd8 100%);
-  border: 12px double #a18357;
-  padding: 2rem;
-  box-shadow: inset 0 0 40px rgba(161, 131, 87, 0.15), var(--shadow);
-  position: relative;
-  text-align: center;
-  color: #3b2f1f;
-  font-family: var(--font-sans);
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* Border Accent corners */
-.certificate-card::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(161, 131, 87, 0.4);
-  pointer-events: none;
-}
-
-.cert-header {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #7a603c;
-  margin-bottom: 0.75rem;
-  display: block;
-}
-
-.cert-title {
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: #4a3418;
-  margin: 0 0 1rem 0;
-  line-height: 1.1;
-  border-bottom: 1px solid rgba(161, 131, 87, 0.3);
-  padding-bottom: 0.75rem;
-}
-
-.cert-statement {
-  font-size: 0.95rem;
-  font-style: italic;
-  margin-bottom: 1.25rem;
-  color: #5c4a34;
-  display: block;
-}
-
-.cert-name {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--gold-text);
-  margin: 0.75rem 0;
-  font-family: var(--font-sans);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  display: block;
-}
-
-.cert-desc {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: #5c4a34;
-  margin: 1rem auto;
-  max-width: 32rem;
-  display: block;
-}
-
-.cert-meta-row {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 1.75rem;
-  border-top: 1px solid rgba(161, 131, 87, 0.2);
-  padding-top: 1rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-}
-
-.cert-meta-item strong {
-  display: block;
-  font-size: 0.82rem;
-  color: #4a3418;
-  margin-bottom: 0.15rem;
-}
-
-.cert-seal {
-  width: 55px;
-  height: 55px;
-  background: radial-gradient(circle, #f71932 0%, #a00617 100%);
-  border-radius: 50%;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.25), inset 0 0 8px rgba(0,0,0,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffd700;
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-  margin: 1.25rem auto 0;
-  position: relative;
-}
-
-.cert-print-btn {
-  margin-top: 1.5rem;
-  background: var(--royal-blue);
-  color: var(--white);
-  border: none;
-  padding: 0.65rem 1.5rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 2px;
-}
-
-.cert-print-btn:hover {
-  background: var(--royal-blue-mid);
-}
-
-@media (max-width: 960px) {
-  .membership-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 /* ——— Card hover lift (desktop pointer devices only) ——— */
-.pillar-card,
-.clan-role-card,
-.gov-institution-card,
-.agency-card {
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pillar-card:hover,
-  .gov-institution-card:hover,
-  .agency-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 28px rgba(12, 31, 61, 0.1);
-  }
-}
 
 /* ——— Council of Chiefs leadership chart ——— */
 .council-chart-section {
@@ -2579,10 +1366,6 @@ body.lightbox-open {
   color: var(--stone);
 }
 
-.council-chart .pending-note {
-  margin-top: 1rem;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .chart-node:hover,
   .chart-seat:hover {
@@ -2634,26 +1417,6 @@ body.lightbox-open {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Supporter certificate on phones: keep the card and its title inside the screen */
-@media (max-width: 600px) {
-  .membership-form-wrap,
-  .certificate-preview-panel {
-    padding: 1.25rem;
-  }
-
-  .certificate-card {
-    padding: 1.5rem 1rem;
-  }
-
-  .certificate-card .cert-title {
-    font-size: clamp(1.25rem, 6.4vw, 1.6rem);
-  }
-
-  .certificate-card .cert-name {
-    overflow-wrap: anywhere;
   }
 }
 

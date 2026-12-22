@@ -63,8 +63,7 @@ export const imageCredits = [
     fileName: "ceremony-2017-02.png",
     src: "assets/images/kazembe/mutomboko/ceremony-2017-02.webp",
     title: "Chieftainess Lukwesa at Umutomboko, 2017",
-    description:
-      "Chieftainess Lukwesa performing the Umutomboko dance at Mwansabombwe. Some archives have this picture down as the Mwata; it is Chieftainess Lukwesa.",
+    description: "Chieftainess Lukwesa dancing Umutomboko at Mwansabombwe in 2017.",
     sourceName: "Lusaka Times / ZANIS (reference); Wikimedia Commons file mislabelled",
     sourceUrl: "https://www.lusakatimes.com/2017/07/31/last-week-pictures-5/",
     photographerOrCredit: "Charles Banda / ZANIS (2017 report); file on Commons: ChaloNiZambia",
@@ -98,7 +97,7 @@ export const imageCredits = [
     fileName: "mwata-xvii-1961.jpg",
     src: "assets/images/kazembe/archive/mwata-xvii-1961.jpg",
     title: "Mwata Kazembe XVII, Paul Kanyembo Lutaba",
-    description: "Mwata Kazembe XVII, Paul Kanyembo Lutaba, seated in ceremonial regalia around the time of his 1961 installation, with attendants of the royal court.",
+    description: "Mwata Kazembe XVII, Paul Kanyembo Lutaba, with his court around the time he was installed in 1961.",
     sourceName: "Royal Archives, Office of the Mwata Kazembe",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -113,8 +112,8 @@ export const imageCredits = [
     id: "archive-mwata-xvii-ceremony",
     fileName: "mwata-xvii-ceremony.jpg",
     src: "assets/images/kazembe/archive/mwata-xvii-ceremony.jpg",
-    title: "Mwata Kazembe XVII in ceremonial regalia",
-    description: "Mwata Kazembe XVII, Paul Kanyembo Lutaba, in full ceremonial dress, holding the crossed ceremonial axe and sword of the Kingdom.",
+    title: "Mwata Kazembe XVII, Paul Kanyembo Lutaba",
+    description: "Mwata Kazembe XVII, Paul Kanyembo Lutaba, with the imbafi and the mpoko, the axe and sword of the Kingdom.",
     sourceName: "Royal Archives, Office of the Mwata Kazembe",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -130,7 +129,7 @@ export const imageCredits = [
     fileName: "mwata-xv-brown-ngombe-1950-1957.jpg",
     src: "assets/images/kazembe/archive/mwata-xv-brown-ngombe-1950-1957.jpg",
     title: "Mwata Kazembe XV, Brown Ngombe",
-    description: "Mwata Kazembe XV, Brown Ngombe (reigned 1950 to 1957), photographed in ceremonial dress holding the royal staff of office, with attendants of the court behind him.",
+    description: "Mwata Kazembe XV, Brown Ngombe, who reigned from 1950 to 1957, with the royal staff.",
     sourceName: "Royal Archives, Office of the Mwata Kazembe",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -238,22 +237,6 @@ export const imageCredits = [
     creditLine: "Map: Rex Parry / Wikimedia Commons"
   },
   {
-    id: "mwata-current-portrait",
-    fileName: "current-portrait.jpg",
-    src: "assets/images/kazembe/mwata/current-portrait.jpg",
-    title: "Office of the Mwata Kazembe",
-    description: "Mwata Kazembe XIX.",
-    sourceName: "Office of the Mwata Kazembe",
-    sourceUrl: "",
-    photographerOrCredit: "Office of the Mwata Kazembe",
-    dateAccessed: "2026-05-22",
-    licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
-    altText: "Mwata Kazembe XIX, reigning traditional authority at Mwansabombwe.",
-    sectionUsedIn: "The Living Kingdom, Governance",
-    category: "mwata",
-    creditLine: "Photo: Office of the Mwata Kazembe"
-  },
-  {
     id: "mutomboko-ngona-offerings",
     fileName: "ngona-river-offerings.jpg",
     src: "assets/images/kazembe/mutomboko/ngona-river-offerings.jpg",
@@ -274,7 +257,7 @@ export const imageCredits = [
     fileName: "ngona-mwata-blessing.jpg",
     src: "assets/images/kazembe/mutomboko/ngona-mwata-blessing.jpg",
     title: "Mwata Kazembe XIX blessing the Ng'ona River",
-    description: "Mwata Kazembe XIX, dressed in white, makes the offering at the Ng'ona River.",
+    description: "Mwata Kazembe XIX makes the offering at the Ng'ona River.",
     sourceName: "Office of the Mwata Kazembe",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -306,7 +289,7 @@ export const imageCredits = [
     fileName: "muselo-mwata.jpg",
     src: "assets/images/kazembe/mutomboko/muselo-mwata.jpg",
     title: "Mwata Kazembe XIX on the muselo",
-    description: "Mwata Kazembe XIX on the muselo, holding up his fly-whisk, with the red caps of the Abena Mumba below him.",
+    description: "Mwata Kazembe XIX waves to the people from the muselo, carried by the Abena Mumba.",
     sourceName: "Office of the Mwata Kazembe",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -322,7 +305,7 @@ export const imageCredits = [
     fileName: "mpembwe-shrine.jpg",
     src: "assets/images/kazembe/mutomboko/mpembwe-shrine.jpg",
     title: "Mwata Kazembe XIX at Mpembwe",
-    description: "Mwata Kazembe XIX in white, with beads and fly-whisk, on his way to thank the ancestors.",
+    description: "Mwata Kazembe XIX on his way to thank the ancestors at Mpembwe.",
     sourceName: "Lusaka Times",
     sourceUrl: "https://www.lusakatimes.com/2017/07/31/last-week-pictures-5/",
     photographerOrCredit: "Charles Banda / ZANIS",
@@ -338,8 +321,7 @@ export const imageCredits = [
     fileName: "kashikayi-procession-to-mpembwe.jpg",
     src: "assets/images/kazembe/governance/spiritual/kashikayi-procession-to-mpembwe.jpg",
     title: "Ba Kashikayi heading to Mpembwe",
-    description:
-      "Ba Kashikayi in white robes and head coverings move through the crowd on the way to Mpembwe, Kapa Makwe Toka leading the way.",
+    description: "Ba Kashikayi on the way to Mpembwe, with Kapa Makwe Toka leading.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -356,9 +338,8 @@ export const imageCredits = [
     id: "spiritual-kashikayi-mpembwe-trench",
     fileName: "kashikayi-awaiting-mwata-mpembwe-trench.jpg",
     src: "assets/images/kazembe/governance/spiritual/kashikayi-awaiting-mwata-mpembwe-trench.webp",
-    title: "Ba Kashikayi await the Mwata at the Mpembwe Trench",
-    description:
-      "Ba Kashikayi stand in white robes across the road, awaiting the Mwata as He comes to the Mpembwe Trench, with the crowd gathered along the roadside.",
+    title: "Ba Kashikayi wait for the Mwata at Mpembwe",
+    description: "Ba Kashikayi stand across the road and wait for the Mwata to arrive at Mpembwe.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -372,39 +353,19 @@ export const imageCredits = [
     creditLine: "Photo: Office of the Mwata Kazembe"
   },
   {
-    id: "impembwe-before-cleaning-01",
-    fileName: "impembwe-before-cleaning-01.jpg",
-    src: "assets/images/kazembe/heritage/impembwe/impembwe-before-cleaning-01.jpg",
-    title: "Impembwe ya Keleka before the ceremony",
-    description:
-      "The trench of Impembwe ya Keleka under dry grass and bush, photographed before it is cleaned for Umutomboko. The cut of the trench and its raised bank run through the frame.",
-    sourceName: "Office of the Mwata / Kingdom archive",
-    sourceUrl: "",
-    photographerOrCredit: "Office of the Mwata Kazembe",
-    dateAccessed: "2026-07-25",
-    licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
-    altText:
-      "The Impembwe ya Keleka trench under dry grass and bush before it is cleaned for the ceremony, its earth bank rising on the left.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
-    category: "places",
-    imageType: "documentary photograph",
-    creditLine: "Photo: Office of the Mwata Kazembe"
-  },
-  {
     id: "impembwe-before-cleaning-02",
     fileName: "impembwe-before-cleaning-02.jpg",
     src: "assets/images/kazembe/heritage/impembwe/impembwe-before-cleaning-02.jpg",
-    title: "The line of the trench under dry season growth",
-    description:
-      "The course of Impembwe ya Keleka running away through the trees, choked with dry grass and fallen leaves before the annual clearing.",
+    title: "The trench before it is cleaned",
+    description: "The course of Mpembwe ya Keleka running away through the trees, under dry grass and fallen leaves.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
     dateAccessed: "2026-07-25",
     licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
     altText:
-      "The course of the Impembwe trench running away between trees, filled with dry grass and leaves before the annual clearing.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
+      "The course of the Mpembwe trench running away between trees, filled with dry grass and leaves before the annual clearing.",
+    sectionUsedIn: "Mpembwe ya Keleka, Gallery",
     category: "places",
     imageType: "documentary photograph",
     creditLine: "Photo: Office of the Mwata Kazembe"
@@ -413,9 +374,8 @@ export const imageCredits = [
     id: "utumbolo-tree-white-cloth",
     fileName: "utumbolo-tree-white-cloth.jpg",
     src: "assets/images/kazembe/heritage/utumbolo/utumbolo-tree-white-cloth.jpg",
-    title: "Utumbolo: the place of the bones",
-    description:
-      "Utumbolo where the bones are kept. Its tree is bound with a band of white cloth and stands within a brushwood enclosure on swept ground. The bones of dangerous animals were kept here, and human bones also; today only the bones of animals are kept at this place.",
+    title: "Utumbolo, the place of the bones",
+    description: "The Utumbolo where the bones of animals are kept.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -432,9 +392,8 @@ export const imageCredits = [
     id: "utumbolo-enclosure-prepared",
     fileName: "utumbolo-enclosure-prepared.jpg",
     src: "assets/images/kazembe/heritage/utumbolo/utumbolo-enclosure-prepared.jpg",
-    title: "An Utumbolo prepared for the procession",
-    description:
-      "The brushwood fence of an Utumbolo being set and the ground cleared before the procession, with white cloth already tied to the trunk and to the gatepost.",
+    title: "Utumbolo made ready",
+    description: "The fence of an Utumbolo is set and the ground cleared before the Mwata comes.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -451,36 +410,16 @@ export const imageCredits = [
     id: "impembwe-ground-cleared",
     fileName: "impembwe-ground-cleared.jpg",
     src: "assets/images/kazembe/heritage/impembwe/impembwe-ground-cleared.jpg",
-    title: "The ground of Impembwe cleared and marked out",
-    description:
-      "The ground at Impembwe ya Keleka cleared to bare earth for the ceremony, the boundary posts whitened, the notice board set at the edge, and Ba Kashikayi standing in white along the line.",
+    title: "The ground at Mpembwe made ready",
+    description: "The ground at Mpembwe ya Keleka, cleared for the ceremony, with Ba Kashikayi standing at the line.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
     dateAccessed: "2026-07-25",
     licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
     altText:
-      "Cleared red earth at Impembwe ya Keleka with whitened boundary posts, a notice board, and Ba Kashikayi in white robes standing at the boundary.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
-    category: "places",
-    imageType: "documentary photograph",
-    creditLine: "Photo: Office of the Mwata Kazembe"
-  },
-  {
-    id: "impembwe-ground-and-shelter",
-    fileName: "impembwe-ground-and-shelter.jpg",
-    src: "assets/images/kazembe/heritage/impembwe/impembwe-ground-and-shelter.jpg",
-    title: "The prepared ground and the shelter at Impembwe",
-    description:
-      "The swept ground at Impembwe ya Keleka with the thatched shelter standing at its far edge and the whitened boundary posts running along the tree line.",
-    sourceName: "Office of the Mwata / Kingdom archive",
-    sourceUrl: "",
-    photographerOrCredit: "Office of the Mwata Kazembe",
-    dateAccessed: "2026-07-25",
-    licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
-    altText:
-      "A wide expanse of swept red earth at Impembwe with a thatched shelter at the far edge and whitened posts along the tree line.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
+      "Cleared red earth at Mpembwe ya Keleka with whitened boundary posts, a notice board, and Ba Kashikayi in white robes standing at the boundary.",
+    sectionUsedIn: "Mpembwe ya Keleka, Gallery",
     category: "places",
     imageType: "documentary photograph",
     creditLine: "Photo: Office of the Mwata Kazembe"
@@ -489,16 +428,15 @@ export const imageCredits = [
     id: "impembwe-shelter",
     fileName: "impembwe-shelter.jpg",
     src: "assets/images/kazembe/heritage/impembwe/impembwe-shelter.jpg",
-    title: "The shelter raised at Impembwe for the rite",
-    description:
-      "The thatched shelter raised on the cleared ground at Impembwe ya Keleka, its grass walls and roof newly built for the ceremony.",
+    title: "The shelter at Mpembwe",
+    description: "The thatched shelter at Mpembwe ya Keleka, built new for the ceremony.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
     dateAccessed: "2026-07-25",
     licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
-    altText: "A newly built round thatched shelter with grass walls standing on the cleared red earth at Impembwe.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
+    altText: "A newly built round thatched shelter with grass walls standing on the cleared red earth at Mpembwe.",
+    sectionUsedIn: "Mpembwe ya Keleka, Gallery",
     category: "places",
     imageType: "documentary photograph",
     creditLine: "Photo: Office of the Mwata Kazembe"
@@ -507,17 +445,16 @@ export const imageCredits = [
     id: "impembwe-gathering",
     fileName: "impembwe-gathering.jpg",
     src: "assets/images/kazembe/heritage/impembwe/impembwe-gathering.jpg",
-    title: "The people gathered at Impembwe",
-    description:
-      "The people of the Kingdom gathered in their hundreds around the cleared ground at Impembwe ya Keleka on the day of the homage, the shelter standing among them.",
+    title: "The people gathered at Mpembwe",
+    description: "The people gathered at Mpembwe ya Keleka on the first day of Umutomboko.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
     dateAccessed: "2026-07-25",
     licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
     altText:
-      "An aerial view of hundreds of people gathered around the cleared ground at Impembwe on the day of the homage, with thatched shelters among the crowd.",
-    sectionUsedIn: "Impembwe ya Keleka, Gallery",
+      "An aerial view of hundreds of people gathered around the cleared ground at Mpembwe on the day of the homage, with thatched shelters among the crowd.",
+    sectionUsedIn: "Mpembwe ya Keleka, Gallery",
     category: "ceremony",
     imageType: "documentary photograph",
     creditLine: "Photo: Office of the Mwata Kazembe"
@@ -526,9 +463,8 @@ export const imageCredits = [
     id: "dev-water-tank-tower",
     fileName: "water-tank-tower.jpg",
     src: "assets/images/kazembe/development/water/water-tank-tower.jpg",
-    title: "The water tank on its tower",
-    description:
-      "The steel water tank on its tower, on the day of a public event held beneath it.",
+    title: "The water tank at Mwansabombwe",
+    description: "The water tank on its tower at Mwansabombwe, on the day of a public event.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -541,30 +477,11 @@ export const imageCredits = [
     creditLine: "Photo: Office of the Mwata Kazembe"
   },
   {
-    id: "dev-water-scheme-street",
-    fileName: "water-scheme-street.jpg",
-    src: "assets/images/kazembe/development/water/water-scheme-street.jpg",
-    title: "The water tower above the street",
-    description:
-      "The water tower standing over the walled yard of the scheme, seen from the street at Mwansabombwe.",
-    sourceName: "Office of the Mwata / Kingdom archive",
-    sourceUrl: "",
-    photographerOrCredit: "Office of the Mwata Kazembe",
-    dateAccessed: "2026-07-25",
-    licenseOrUsageNote: "All rights reserved. Image supplied by the Office of the Mwata Kazembe.",
-    altText: "A steel water tower rising above a green walled yard beside a street, with a man standing at the wall.",
-    sectionUsedIn: "Water and Sanitation, Gallery",
-    category: "places",
-    imageType: "documentary photograph",
-    creditLine: "Photo: Office of the Mwata Kazembe"
-  },
-  {
     id: "dev-water-tower-road",
     fileName: "water-tower-from-the-road.jpg",
     src: "assets/images/kazembe/development/water/water-tower-from-the-road.jpg",
     title: "The water tower from the road",
-    description:
-      "The tower and its tanks seen from the road, with the walled yard of the scheme and the houses of the village beside it.",
+    description: "The water tower at Mwansabombwe, seen from the road.",
     sourceName: "Office of the Mwata / Kingdom archive",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
@@ -600,9 +517,8 @@ export const imageCredits = [
     id: "archive-royal-ceremony-colonial",
     fileName: "royal-ceremony-colonial-era.jpg",
     src: "assets/images/kazembe/archive/royal-ceremony-colonial-era.webp",
-    title: "Royal ceremony at Kazembe, colonial era",
-    description:
-      "The Mwata Kazembe in full dress with members of his court and a colonial officer in uniform, before a large crowd. The year may be about 1961; we do not yet know the occasion.",
+    title: "The Mwata with a colonial officer",
+    description: "The Mwata Kazembe and members of his court with a colonial officer, before a large crowd. The year may be about 1961. We do not yet know the occasion.",
     sourceName: "Historical archive (supplied for the Kingdom website)",
     sourceUrl: "",
     photographerOrCredit: "Historical photograph",
@@ -619,9 +535,8 @@ export const imageCredits = [
     id: "mwata-beaded-crown",
     fileName: "mwata-beaded-crown.jpg",
     src: "assets/images/kazembe/mwata/mwata-beaded-crown.jpg",
-    title: "A past Mwata among his court (name to be confirmed)",
-    description:
-      "A past Mwata Kazembe among senior members of his court. If you can tell us which Mwata this is, please contact the Royal Protocol Office.",
+    title: "A past Mwata with his court. Do you know his name?",
+    description: "We do not yet know which Mwata this is. If you do, please tell the Royal Protocol Office.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -638,9 +553,8 @@ export const imageCredits = [
     id: "mwata-white-ceremonial-dress",
     fileName: "mwata-white-ceremonial-dress.jpg",
     src: "assets/images/kazembe/mwata/mwata-white-ceremonial-dress.jpg",
-    title: "The Mwata Kazembe during Umutomboko",
-    description:
-      "The Mwata Kazembe in the white dress worn for the rites of Umutomboko, with a senior member of his court.",
+    title: "The Mwata during the rites of Umutomboko",
+    description: "The Mwata Kazembe with a senior member of his court during the rites of Umutomboko.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -657,17 +571,16 @@ export const imageCredits = [
     id: "mutomboko-muselo-procession",
     fileName: "muselo-procession-mwansabombwe.jpg",
     src: "assets/images/kazembe/mutomboko/muselo-procession-mwansabombwe.webp",
-    title: "Late Sub-Chief Chipushi carried on the muselo, Mwansabombwe",
-    description:
-      "The body of the late Sub-Chief Chipushi carried on the muselo through Mwansabombwe to burial.",
+    title: "A royal funeral procession",
+    description: "The late Sub-Chief Chipushi is carried through Mwansabombwe to burial. This is a royal funeral, not Umutomboko.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-06-03",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "The late Sub-Chief Chipushi borne on a green-draped bamboo litter through a crowd at Mwansabombwe.",
+    altText: "A covered bier with green cloth carried on shoulders through a crowd at Mwansabombwe.",
     sectionUsedIn: "Umutomboko Ceremony, Gallery",
-    category: "ceremony",
+    category: "people",
     imageType: "documentary",
     verificationStatus: "needs-confirmation",
     creditLine: "Photographer not known"
@@ -676,9 +589,8 @@ export const imageCredits = [
     id: "mutomboko-ceremony-crowd",
     fileName: "ceremony-crowd-mwansabombwe.jpg",
     src: "assets/images/kazembe/mutomboko/ceremony-crowd-mwansabombwe.webp",
-    title: "Funeral of the late Sub-Chief Chipushi at Mwansabombwe",
-    description:
-      "Mourners at Mwansabombwe for the funeral of the late Sub-Chief Chipushi.",
+    title: "Mourners at a royal funeral",
+    description: "Mourners at Mwansabombwe for the funeral of the late Sub-Chief Chipushi.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -686,77 +598,73 @@ export const imageCredits = [
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
     altText: "A large crowd of mourners gathered at Mwansabombwe for Sub-Chief Chipushi's funeral.",
     sectionUsedIn: "Umutomboko Ceremony, Gallery",
-    category: "ceremony",
-    imageType: "documentary",
-    verificationStatus: "needs-confirmation",
-    creditLine: "Photographer not known"
-  },
-  {
-    id: "people-royal-women-regalia",
-    fileName: "royal-women-regalia.jpg",
-    src: "assets/images/kazembe/people/royal-women-regalia.jpg",
-    title: "Lunda-Kazembe chiefs in ceremonial dress",
-    description:
-      "Senior Lunda chiefs in the red, white, and blue of the Kingdom.",
-    sourceName: "Supplied for the Kingdom website",
-    sourceUrl: "",
-    photographerOrCredit: "Photographer not known",
-    dateAccessed: "2026-06-03",
-    licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "Lunda-Kazembe chiefs in red, white, and blue ceremonial dress and red caps at a gathering.",
-    sectionUsedIn: "People of the Kingdom, Gallery",
     category: "people",
     imageType: "documentary",
     verificationStatus: "needs-confirmation",
     creditLine: "Photographer not known"
   },
   {
-    id: "archive-past-mwata-checked-jacket",
-    fileName: "past-mwata-checked-jacket.webp",
-    src: "assets/images/kazembe/archive/past-mwata-checked-jacket.webp",
-    title: "A past Mwata in a beaded crown (name to be confirmed)",
-    description:
-      "A past Mwata Kazembe in a beaded crown and checked jacket. If you can tell us which Mwata this is, please contact the Royal Protocol Office.",
+    id: "archive-mwata-shadreck-and-brother",
+    fileName: "mwata-shadreck-and-brother.jpg",
+    src: "assets/images/kazembe/archive/mwata-shadreck-and-brother.jpg",
+    title: "Mwata Kazembe XIV, Shadreck Chinyanta Nankula, with his brother",
+    description: "Mwata Kazembe XIV, Shadreck Chinyanta Nankula, with his brother and members of the court.",
+    sourceName: "Supplied for the Kingdom website",
+    sourceUrl: "",
+    photographerOrCredit: "Photographer not known",
+    dateAccessed: "2026-06-03",
+    licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
+    altText: "The Mwata and his brother stand arm in arm in the blue, white, and red mukonso, with members of the court beside them.",
+    sectionUsedIn: "Photographs of Past Mwatas, Gallery",
+    category: "archive",
+    imageType: "documentary",
+    verificationStatus: "needs-confirmation",
+    creditLine: "Photographer not known"
+  },
+  {
+    id: "archive-past-mwata-1",
+    fileName: "past-mwata-1.webp",
+    src: "assets/images/kazembe/archive/past-mwata-1.webp",
+    title: "A past Mwata. Do you know his name?",
+    description: "We do not yet know which Mwata this is. If you do, please tell the Royal Protocol Office.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-12-22",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "Colour portrait of a past Mwata in a tall beaded crown, checked jacket and white shirt.",
+    altText: "Portrait of a past Mwata Kazembe wearing the royal headdress.",
     sectionUsedIn: "Office of the Mwata, Gallery",
     category: "archive",
     creditLine: "Photographer not known"
   },
   {
-    id: "archive-past-mwata-seated",
-    fileName: "past-mwata-seated-with-sword.webp",
-    src: "assets/images/kazembe/archive/past-mwata-seated-with-sword.webp",
-    title: "A past Mwata seated with his sword (name to be confirmed)",
-    description:
-      "A past Mwata Kazembe seated outdoors in a red feathered crown and blue skirt, a sword across his knees. If you can tell us which Mwata this is, please contact the Royal Protocol Office.",
+    id: "archive-past-mwata-2",
+    fileName: "past-mwata-2.webp",
+    src: "assets/images/kazembe/archive/past-mwata-2.webp",
+    title: "A past Mwata. Do you know his name?",
+    description: "We do not yet know which Mwata this is. If you do, please tell the Royal Protocol Office.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-12-22",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "A past Mwata seated outdoors in a red feathered crown, grey jacket and blue skirt, holding a sword across the knees.",
+    altText: "Portrait of a past Mwata Kazembe wearing the royal headdress.",
     sectionUsedIn: "Office of the Mwata, Gallery",
     category: "archive",
     creditLine: "Photographer not known"
   },
   {
-    id: "archive-past-mwata-bow-tie",
-    fileName: "past-mwata-bow-tie.webp",
-    src: "assets/images/kazembe/archive/past-mwata-bow-tie.webp",
-    title: "A past Mwata in a bow tie (name to be confirmed)",
-    description:
-      "A past Mwata Kazembe in a beaded crown, glasses, and bow tie. If you can tell us which Mwata this is, please contact the Royal Protocol Office.",
+    id: "archive-past-mwata-3",
+    fileName: "past-mwata-3.webp",
+    src: "assets/images/kazembe/archive/past-mwata-3.webp",
+    title: "A past Mwata. Do you know his name?",
+    description: "We do not yet know which Mwata this is. If you do, please tell the Royal Protocol Office.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-12-22",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "Black-and-white portrait of a past Mwata in a beaded crown, glasses, dark suit and bow tie.",
+    altText: "Portrait of a past Mwata Kazembe wearing the royal headdress.",
     sectionUsedIn: "Office of the Mwata, Gallery",
     category: "archive",
     creditLine: "Photographer not known"
@@ -851,8 +759,7 @@ export const imageCredits = [
     fileName: "abena-mumba-with-the-muselo.webp",
     src: "assets/images/kazembe/mutomboko/abena-mumba-with-the-muselo.webp",
     title: "The Abena Mumba with the muselo",
-    description:
-      "The Abena Mumba, the royal hammock bearers, in their red dress beside the muselo on which they carry the Mwata.",
+    description: "The Abena Mumba, who carry the Mwata, beside the muselo.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -864,29 +771,11 @@ export const imageCredits = [
     creditLine: "Photographer not known"
   },
   {
-    id: "u2026-mwata-raises-maize",
-    fileName: "mwata-raises-maize.webp",
-    src: "assets/images/kazembe/mutomboko/2026/mwata-raises-maize.webp",
-    title: "The Mwata raises a cob of maize",
-    description:
-      "The Mwata raises a cob of maize to the crowd at Umutomboko 2026.",
-    sourceName: "Zambia Tourism",
-    sourceUrl: "",
-    photographerOrCredit: "Photo: Zambia Tourism",
-    dateAccessed: "2026-12-22",
-    licenseOrUsageNote: "© Zambia Tourism.",
-    altText: "The Mwata in white, with bead necklaces, raising a cob of maize among a crowd in white headscarves.",
-    sectionUsedIn: "Umutomboko 2026, Gallery",
-    category: "ceremony",
-    creditLine: "Photo: Zambia Tourism"
-  },
-  {
     id: "u2026-mwata-in-white",
     fileName: "mwata-in-white.webp",
     src: "assets/images/kazembe/mutomboko/2026/mwata-in-white.webp",
-    title: "The Mwata in white",
-    description:
-      "The Mwata in white dress and beads, with ulupemba, the white powder of blessing, on his brow. Umutomboko 2026.",
+    title: "Mwata Kazembe XIX at Umutomboko 2026",
+    description: "Mwata Kazembe XIX during the rites of Umutomboko 2026, with ulupemba, the white powder of blessing, on his brow.",
     sourceName: "BSK Graphics",
     sourceUrl: "",
     photographerOrCredit: "Photo: BSK Graphics",
@@ -901,15 +790,14 @@ export const imageCredits = [
     id: "u2026-mwata-greets-the-people",
     fileName: "mwata-greets-the-people.webp",
     src: "assets/images/kazembe/mutomboko/2026/mwata-greets-the-people.webp",
-    title: "The Mwata greets the people",
-    description:
-      "The Mwata raises a cob of maize to greet the people beside his car. Umutomboko 2026.",
+    title: "The Mwata waves his staff of power",
+    description: "On the way to Mpembwe, the Mwata waves his staff of power to the people. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-12-22",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "The Mwata in white beside a car, one arm raised to the crowd.",
+    altText: "The Mwata in white beside a car, raising a short staff to a cheering crowd.",
     sectionUsedIn: "Umutomboko 2026, Gallery",
     category: "ceremony",
     creditLine: "Photographer not known"
@@ -918,9 +806,8 @@ export const imageCredits = [
     id: "u2026-mwata-before-the-shelter",
     fileName: "mwata-before-the-shelter.webp",
     src: "assets/images/kazembe/mutomboko/2026/mwata-before-the-shelter.webp",
-    title: "The Mwata at the thatched shelter",
-    description:
-      "The Mwata speaks in front of the thatched shelter, with attendants on either side. Umutomboko 2026.",
+    title: "The Mwata speaks at Mpembwe",
+    description: "The Mwata speaks to the people at Mpembwe, in front of the thatched shelter. Umutomboko 2026.",
     sourceName: "Zambia Tourism",
     sourceUrl: "",
     photographerOrCredit: "Photo: Zambia Tourism",
@@ -932,35 +819,17 @@ export const imageCredits = [
     creditLine: "Photo: Zambia Tourism"
   },
   {
-    id: "u2026-mwata-with-maize",
-    fileName: "mwata-with-maize.webp",
-    src: "assets/images/kazembe/mutomboko/2026/mwata-with-maize.webp",
-    title: "The Mwata with a cob of maize",
-    description:
-      "The Mwata in his car, holding a cob of maize. Umutomboko 2026.",
-    sourceName: "BSK Graphics",
-    sourceUrl: "",
-    photographerOrCredit: "Photo: BSK Graphics",
-    dateAccessed: "2026-12-22",
-    licenseOrUsageNote: "© BSK Graphics.",
-    altText: "The Mwata seen through a car window, holding a cob of maize and pointing.",
-    sectionUsedIn: "Umutomboko 2026, Gallery",
-    category: "ceremony",
-    creditLine: "Photo: BSK Graphics"
-  },
-  {
     id: "u2026-mwata-with-attendants",
     fileName: "mwata-with-attendants.webp",
     src: "assets/images/kazembe/mutomboko/2026/mwata-with-attendants.webp",
-    title: "The Mwata and his attendants",
-    description:
-      "The Mwata among his attendants, all in white. Umutomboko 2026.",
+    title: "On the way to Mpembwe",
+    description: "The Mwata on his way to appease the spirits at Mpembwe ya Keleka. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
     dateAccessed: "2026-12-22",
     licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "The Mwata and attendants in white headcloths standing in an open field with a crowd behind.",
+    altText: "The Mwata and attendants in white headcloths walking in the open, with a crowd behind them.",
     sectionUsedIn: "Umutomboko 2026, Gallery",
     category: "ceremony",
     creditLine: "Photographer not known"
@@ -969,9 +838,8 @@ export const imageCredits = [
     id: "u2026-mwata-among-the-crowd",
     fileName: "mwata-among-the-crowd.webp",
     src: "assets/images/kazembe/mutomboko/2026/mwata-among-the-crowd.webp",
-    title: "The Mwata among the crowd",
-    description:
-      "The Mwata among the crowd, ulupemba on his brow. Umutomboko 2026.",
+    title: "The Mwata with the Crown Prince at Mpembwe",
+    description: "The Mwata with the Crown Prince at Mpembwe, ulupemba on his brow. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -983,29 +851,11 @@ export const imageCredits = [
     creditLine: "Photographer not known"
   },
   {
-    id: "u2026-mwata-speaks",
-    fileName: "mwata-speaks.webp",
-    src: "assets/images/kazembe/mutomboko/2026/mwata-speaks.webp",
-    title: "The Mwata speaks",
-    description:
-      "The Mwata speaks to the people under the thatch. Umutomboko 2026.",
-    sourceName: "Supplied for the Kingdom website",
-    sourceUrl: "",
-    photographerOrCredit: "Photographer not known",
-    dateAccessed: "2026-12-22",
-    licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "The Mwata in white speaking into a microphone under a thatched roof.",
-    sectionUsedIn: "Umutomboko 2026, Gallery",
-    category: "ceremony",
-    creditLine: "Photographer not known"
-  },
-  {
     id: "u2026-utumbolo-ba-kashikayi",
     fileName: "utumbolo-ba-kashikayi.webp",
     src: "assets/images/kazembe/mutomboko/2026/utumbolo-ba-kashikayi.webp",
-    title: "Ba Kashikayi at Utumbolo",
-    description:
-      "Ba Kashikayi stand in white before the brushwood fence of Utumbolo, holding bowls of ulupemba. Umutomboko 2026.",
+    title: "Ba Kashikayi wait at Utumbolo",
+    description: "Ba Kashikayi in front of the fence, with bowls of ulupemba for the Mwata. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -1020,9 +870,8 @@ export const imageCredits = [
     id: "u2026-utumbolo-mwata-at-the-tree",
     fileName: "utumbolo-mwata-at-the-tree.webp",
     src: "assets/images/kazembe/mutomboko/2026/utumbolo-mwata-at-the-tree.webp",
-    title: "The Mwata at the tree, Utumbolo",
-    description:
-      "The Mwata and Ba Kashikayi beside the tree bound with white cloth. Umutomboko 2026.",
+    title: "Inside Utumbolo",
+    description: "The Mwata and Ba Kashikayi beside the tree, where he goes to appease the spirits. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -1037,9 +886,8 @@ export const imageCredits = [
     id: "u2026-utumbolo-drummers",
     fileName: "utumbolo-drummers.webp",
     src: "assets/images/kazembe/mutomboko/2026/utumbolo-drummers.webp",
-    title: "Drummers at Utumbolo",
-    description:
-      "Drummers play inside the enclosure while Ba Kashikayi sit beneath the tree. Umutomboko 2026.",
+    title: "Drums at Utumbolo",
+    description: "Drummers play inside the fence while Ba Kashikayi sit under the tree. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -1051,29 +899,11 @@ export const imageCredits = [
     creditLine: "Photographer not known"
   },
   {
-    id: "u2026-utumbolo-crowd",
-    fileName: "utumbolo-crowd.webp",
-    src: "assets/images/kazembe/mutomboko/2026/utumbolo-crowd.webp",
-    title: "The crowd at Utumbolo",
-    description:
-      "Ba Kashikayi at the fence of Utumbolo, with the crowd looking on from beside a thatched house. Umutomboko 2026.",
-    sourceName: "Supplied for the Kingdom website",
-    sourceUrl: "",
-    photographerOrCredit: "Photographer not known",
-    dateAccessed: "2026-12-22",
-    licenseOrUsageNote: "If this is your photograph, please contact the Royal Protocol Office.",
-    altText: "People in white beside a brushwood fence, with a crowd and a thatched house behind them.",
-    sectionUsedIn: "Umutomboko 2026, Gallery",
-    category: "ceremony",
-    creditLine: "Photographer not known"
-  },
-  {
     id: "u2026-utumbolo-white-line",
     fileName: "utumbolo-white-line.webp",
     src: "assets/images/kazembe/mutomboko/2026/utumbolo-white-line.webp",
-    title: "The white line at Utumbolo",
-    description:
-      "A white line drawn on the swept ground, leading to the gate. Umutomboko 2026.",
+    title: "The way from the palace gate",
+    description: "Behind the palace. The Mwata comes through this gate and follows the white line to Utumbolo. Umutomboko 2026.",
     sourceName: "Supplied for the Kingdom website",
     sourceUrl: "",
     photographerOrCredit: "Photographer not known",
@@ -1121,48 +951,9 @@ export const imageCredits = [
 ];
 
 const byId = new Map(imageCredits.map((item) => [item.id, item]));
-const bySrc = new Map(imageCredits.map((item) => [item.src, item]));
 
 export function getCreditById(id) {
   return byId.get(id) ?? null;
-}
-
-export function getCreditBySrc(src) {
-  return bySrc.get(src) ?? null;
-}
-
-export function creditCaption(id, { compact = false } = {}) {
-  const item = getCreditById(id);
-  if (!item) return "";
-  if (compact) {
-    return `<span class="image-credit">${item.creditLine}</span>`;
-  }
-  const sourceLink = item.sourceUrl
-    ? `<a href="${item.sourceUrl}" target="_blank" rel="noreferrer">Source: ${item.sourceName}</a>`
-    : `<span>Source: ${item.sourceName}</span>`;
-  return `
-    <figcaption class="figure-credit">
-      <span class="image-credit">${item.creditLine}</span>
-      ${sourceLink}
-    </figcaption>
-  `;
-}
-
-export function creditedFigure(id, { className = "" } = {}) {
-  const item = getCreditById(id);
-  if (!item) return "";
-  return `
-    <figure class="credited-figure ${className}">
-      <div class="figure-media">
-        <img src="${item.src}" alt="${item.altText}" loading="lazy" data-credit-id="${item.id}">
-      </div>
-      ${creditCaption(id)}
-    </figure>
-  `;
-}
-
-export function galleryItems() {
-  return imageCredits.filter((item) => item.src);
 }
 
 export const galleryCategories = [
@@ -1171,7 +962,6 @@ export const galleryCategories = [
   { id: "mwata", label: "Mwata Kazembe" },
   { id: "ceremony", label: "Ceremony" },
   { id: "people", label: "People" },
-  { id: "leadership", label: "Leadership" },
   { id: "places", label: "Places" },
   { id: "archive", label: "Archive" }
 ];

@@ -34,6 +34,7 @@ Open `http://localhost:8080/` in a browser.
 | `src/kingdom-data.js` | IA, copy, governance/home content; imports verified history from `data.js` |
 | `src/umutomboko-data.js` | Umutomboko 2026 pictures, the Abena Mumba, the arena, and the sponsors (add a sponsor to `sponsors.list`) |
 | `src/image-credits.js` | Every picture: file, caption, credit, alt text |
+| `src/credits-page.js` | The Credits page: sources, books, photographers, films. The only place that shows credits and source links |
 | `src/data.js` | Verified rulers, ceremony steps, routes, sources, calendar |
 | `src/theme.css` | Shell (top bar, menus, footer), home page, shared cards, buttons, motion. Loads after `styles.css` |
 | `src/styles.css` | Colour, type and spacing tokens; layouts particular to one section |
@@ -52,8 +53,12 @@ Open `http://localhost:8080/` in a browser.
 - Author links as `#section`; `useRealLinks` publishes them as `/page#section`. Old `/#section` links are forwarded.
 - `python3 -m http.server` does not resolve clean addresses on refresh; open `/mutomboko.html` locally.
 - Must be served over HTTP (`file://` breaks ES modules).
-- Placeholder copy is marked **content required** where official kingdom text is not yet supplied.
-- Real images: `assets/images/` only for heroes; avoid `assets/generated/` on the public face except where clearly labeled.
+- Real pictures only. Nothing from `assets/generated/` is shown on the site.
+- No credits, source lines, or outside links under stories and pictures. They belong on the Credits page, which builds itself from the data files.
+- Captions say who, where, or what is happening. They never describe what a person is wearing or how they look; that belongs in `altText` only, for readers who cannot see the picture.
+- Do not add filler: no invented items, prices, offices, statements, or statistics. Leave a section out until there is something real to put in it.
+- Names come from the Kingdom. If a person in a picture is not named, ask; do not guess.
+- Removed addresses (`/museum`, `/store`, `/membership`) are forwarded in `vercel.json`; removed sections in `MOVED_ANCHORS` (`app.js`).
 - Phone, email and social links have empty slots in `siteMeta` and `socialLinks` (`kingdom-data.js`). Fill in the value and the line or icon appears in the header, footer and Contact page.
 - Titles of long pages are listed under "On this page" by `addContents` in `app.js`; a new `.subsection` with an id and a heading joins the list by itself.
 - The Mwata's portrait in the governance chart must stay larger than any officer's card.

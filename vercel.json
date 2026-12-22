@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/museum", "destination": "/mwata", "permanent": false },
+    { "source": "/store", "destination": "/donations", "permanent": false },
+    { "source": "/membership", "destination": "/donations", "permanent": false }
+  ]
 }

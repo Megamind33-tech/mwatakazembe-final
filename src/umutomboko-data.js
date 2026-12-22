@@ -5,34 +5,32 @@
 const DIR = "assets/images/sponsors";
 
 export const umutomboko2026 = {
-  intro: "Photographs from the 2026 ceremony at Mwansabombwe. Press a picture to see it larger.",
+  intro: "Press a picture to see it larger.",
   groups: [
     {
-      label: "The Mwata and the people",
+      label: "At Mpembwe",
+      text: "On the Friday the Mwata goes by car to Mpembwe ya Keleka, waving his staff of power to the people along the way. He appeases the spirits at the trench, then speaks to everyone who has come.",
       imageCreditIds: [
-        "u2026-mwata-raises-maize",
-        "u2026-mwata-in-white",
         "u2026-mwata-greets-the-people",
-        "u2026-mwata-before-the-shelter",
-        "u2026-mwata-with-maize",
         "u2026-mwata-with-attendants",
-        "u2026-mwata-among-the-crowd",
-        "u2026-mwata-speaks"
+        "u2026-mwata-before-the-shelter",
+        "u2026-mwata-among-the-crowd"
       ]
     },
     {
-      label: "At Utumbolo",
+      label: "Behind the palace",
+      text: "On the Saturday he comes out by the back gate of the palace and goes to Utumbolo, where the bones of animals are kept, to appease the spirits there.",
       imageCreditIds: [
+        "u2026-utumbolo-white-line",
         "u2026-utumbolo-ba-kashikayi",
         "u2026-utumbolo-mwata-at-the-tree",
-        "u2026-utumbolo-drummers",
-        "u2026-utumbolo-white-line",
-        "u2026-utumbolo-crowd"
+        "u2026-utumbolo-drummers"
       ]
     },
     {
       label: "Drum and dance",
-      imageCreditIds: ["u2026-slit-drum-carried", "arena-dancers-2026", "u2026-women-dancing"]
+      text: "The ichinkumbi, our great slit drum, goes with the people on a pole. Women dance to it in the crowd.",
+      imageCreditIds: ["u2026-slit-drum-carried", "u2026-women-dancing"]
     }
   ]
 };
@@ -46,8 +44,8 @@ export const bearers = {
     "The red stands for blood and for being ready to fight, because the bearers are also the Mwata's protectors. It is taboo for anyone to step over the muselo."
   ],
   figures: [
-    { creditId: "abena-mumba-muselo", caption: "The Abena Mumba in red, waiting beside the muselo." },
-    { creditId: "mutomboko-muselo-mwata", caption: "Mwata Kazembe XIX on the muselo, above the red caps of the bearers." }
+    { creditId: "abena-mumba-muselo", caption: "The Abena Mumba beside the muselo." },
+    { creditId: "mutomboko-muselo-mwata", caption: "Mwata Kazembe XIX waves to the people from the muselo." }
   ],
   sourceIds: ["mot-mutomboko-2024", "nkwazi-mutomboko", "unza"]
 };

@@ -195,7 +195,7 @@
 - Exact event and year for the colonial-era ceremony photograph
 - Confirmation that the beaded-crown / white-dress figures are Mwata Kazembe XIX
 - Year of the Mwansabombwe procession/crowd photographs
-- Event and individuals in the royal-women photograph
+- Event and individuals in the photograph of senior chiefs (assets/images/kazembe/archive/mwata-shadreck-and-brother.jpg)
 **Source needed:** Office of the Mwata / Royal Protocol Office
 
 ## 18. Held-Back Supplied Images — Rights / Identification

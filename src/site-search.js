@@ -1,23 +1,20 @@
-// Site search: a panel over the page that finds sections, Mwatas, offices,
-// notices and records from the site's own data as the visitor types.
+// Site search: a panel over the page that finds sections, Mwatas, chiefs,
+// news and books from the site's own data as the visitor types.
 import {
-  archiveRecords,
   baluunda,
   bashafumu,
   ceremonySteps,
-  kingdomAgencies,
   kingdomSections,
   kings,
   mbereshi,
   mwataCabinet,
-  museumItems,
   navigation,
   newsItems,
   publications,
   seniorChiefSeats,
-  storeProducts,
   subChiefs,
-  supportNav
+  supportNav,
+  symbolsOfAuthority
 } from "./kingdom-data.js";
 import { icon } from "./icons.js";
 import { arena, bearers, sponsors } from "./umutomboko-data.js";
@@ -28,7 +25,7 @@ const QUICK_LINKS = [
   { label: "Umutomboko", href: "#mutomboko" },
   { label: "Our History", href: "#kingdom-chapters" },
   { label: "The Governance Structure", href: "#council-chart" },
-  { label: "Royal Museum", href: "#museum" },
+  { label: "Umutomboko 2026", href: "#mutomboko-2026" },
   { label: "Gallery", href: "#kingdom-gallery" },
   { label: "Newsroom", href: "#newsroom" }
 ];
@@ -43,19 +40,16 @@ function buildIndex() {
     add(item.label, "Page", item.href);
     (item.children || []).forEach((c) => add(c.label, item.label, c.href));
   });
-  add("Royal Museum", "Page", "#museum", "regalia artefacts");
+  add("Credits", "Page", "#credits", "sources photographers books");
   [bearers, arena].forEach((s, i) => add(s.title, "Umutomboko", ["#mutomboko-bearers", "#mutomboko-arena"][i], s.paragraphs.join(" ")));
   sponsors.list.forEach((s) => add(s.name, "Sponsor", "#mutomboko-sponsors"));
   add(mbereshi.title, "Heritage", "#kingdom-mbereshi", mbereshi.paragraphs.join(" "));
-  kings.forEach((k) => add(`${k.title}, ${k.name}`, "Mwata", k.id <= 10 ? `#mwata-${k.id}` : "#kingdom-timeline", `${k.reign} ${k.note}`));
+  kings.forEach((k) => add(`${k.title}, ${k.name}`, "Mwata", `#mwata-${k.id}`, `${k.reign} ${k.note}`));
   kingdomSections.forEach((s) => add(s.title, "History", `#${s.id}`, `${s.deck} ${s.paragraphs.join(" ")}`));
   ceremonySteps.forEach((s) => add(s.title, "Umutomboko", "#mutomboko-program", `${s.label} ${s.summary}`));
-  kingdomAgencies.forEach((a) => add(a.title, "Kingdom agency", "#agencies", a.function));
   newsItems.forEach((n) => add(n.title, n.category, n.href || "#newsroom", n.excerpt));
-  publications.forEach((p) => add(p.title, "Publication", "#publications", p.note));
-  archiveRecords.forEach((a) => add(a.title, "Archive", "#archive", a.note));
-  museumItems.forEach((m) => add(m.title, "Royal Museum", "#museum", m.description));
-  storeProducts.forEach((p) => add(p.title, "Heritage store", "#store", p.description));
+  publications.forEach((p) => add(p.title, "Book", "#publications", `${p.author} ${p.note}`));
+  symbolsOfAuthority.forEach((s) => add(s.title, "The Mwata", "#mwata-symbols", s.description));
   const roster = (list, kind, href) => (list || []).forEach((m) => add(typeof m === "string" ? m : m.name || m.title, kind, href, [m.role, m.title, m.clan, m.note, m.area].filter(Boolean).join(" ")));
   roster(baluunda.members, "Judge of Baluunda", "#baluunda");
   roster(seniorChiefSeats, "Senior Chief", "#gov-chiefs");
@@ -99,7 +93,7 @@ export function initSiteSearch({ openers, publishLinks }) {
         <label class="search-field">
           ${icon("search")}
           <span class="visually-hidden">Search the site</span>
-          <input type="search" placeholder="Search Mwatas, offices, notices, history…" autocomplete="off">
+          <input type="search" placeholder="Search Mwatas, chiefs, places, history…" autocomplete="off">
         </label>
         <button type="submit" class="btn btn-gold">Search</button>
       </form>

@@ -385,6 +385,17 @@ export const ceremonySteps = [
     sources: ["unza"]
   },
   {
+    id: "utumbolo",
+    day: "Day 2",
+    label: "Utumbolo",
+    title: "The Place of the Bones",
+    location: "Behind the palace",
+    objectIds: ["amapango-ulupemba"],
+    summary: "The Mwata comes out by the back gate and goes to the two fenced trees where the bones of animals are kept. He appeases the spirits there, so that no animal will harm his people in the year to come.",
+    evidence: "UNZA describes the blessing of the animal bones between the two miyombo trees at the back entrance of the palace.",
+    sources: ["unza"]
+  },
+  {
     id: "ngona",
     day: "Day 2",
     label: "Ng'ona River",

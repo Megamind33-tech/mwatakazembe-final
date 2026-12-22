@@ -13,12 +13,12 @@ export const pageMeta = {
     description: "The Office of His Royal Highness Mwata Kazembe: the royal household, the symbols of authority, the palace, and the Mwatas of the past."
   },
   clans: {
-    title: "Clans, Lineage and the People of Luapula — Mwata Kazembe Kingdom",
-    description: "The clans of the Mwata Kazembe Kingdom in Luapula Province, Zambia: family, marriage, office, and the clan register."
+    title: "Clans and the People of Luapula — Mwata Kazembe Kingdom",
+    description: "How a clan works among the Lunda of the Luapula, and the clans that hold seats in the High Court of the Mwata Kazembe Kingdom."
   },
   governance: {
-    title: "Royal Governance and Administration — Mwata Kazembe Kingdom",
-    description: "How the Mwata Kazembe Kingdom is governed: the Baluunda judicial council, the Council of Chiefs, the traditional court, land, and protocol."
+    title: "The Government of the Kingdom — Mwata Kazembe Kingdom",
+    description: "How the Mwata Kazembe Kingdom is governed: the Royal Council, the judges of Baluunda, the Senior Chiefs, Bashafumu, the Sub Chiefs, and the headmen."
   },
   kingdom: {
     title: "Lunda-Kazembe History, Heritage and Culture — Mwata Kazembe Kingdom",
@@ -29,32 +29,24 @@ export const pageMeta = {
     description: "Umutomboko, the dance of conquest, held at Mwansabombwe on the last weekend of July: photographs from 2026, the stages, the bearers, the arena, and the sponsors."
   },
   development: {
-    title: "Development and Public Life — Mwata Kazembe Kingdom",
-    description: "Agriculture, fisheries, water, tourism, youth, business, and community development in the Mwata Kazembe Kingdom."
+    title: "Development — Mwata Kazembe Kingdom",
+    description: "Water at the royal seat, farming and fishing, visitors, schools, and the care of old places in the Mwata Kazembe Kingdom."
   },
   newsroom: {
-    title: "Royal Notices, News and Archive — Mwata Kazembe Kingdom",
-    description: "Statements, news, speeches, events, publications, and archive records from the Mwata Kazembe Kingdom."
+    title: "News and Books — Mwata Kazembe Kingdom",
+    description: "News from Mwansabombwe, the dates of the next Umutomboko, and books and reports about the Mwata Kazembe Kingdom."
   },
   contact: {
-    title: "Official Contact — Mwata Kazembe Kingdom",
-    description: "Contact points for the royal office, media, events, and visitors at Mwansabombwe, Luapula Province, Zambia."
-  },
-  museum: {
-    title: "Royal Museum, Regalia and Archives — Mwata Kazembe Kingdom",
-    description: "The regalia, instruments, processional objects, and archival sources of the Lunda-Kazembe state."
-  },
-  store: {
-    title: "Royal Heritage Store — Mwata Kazembe Kingdom",
-    description: "Publications, traditional textiles, and commemorative heritage items of the Mwata Kazembe Kingdom, by order enquiry."
+    title: "Contact — Mwata Kazembe Kingdom",
+    description: "How to reach the Royal Protocol Office of the Mwata Kazembe at Mwansabombwe, Luapula Province, Zambia."
   },
   donations: {
-    title: "Donations and Support — Mwata Kazembe Kingdom",
-    description: "How to support cultural preservation, heritage archives, and education in the Mwata Kazembe Kingdom through the Royal Protocol Office."
+    title: "Support the Kingdom — Mwata Kazembe Kingdom",
+    description: "Sponsor Umutomboko, give to the Kingdom, or share an old photograph with the Royal Protocol Office at Mwansabombwe."
   },
-  membership: {
-    title: "Supporter Certificate — Mwata Kazembe Kingdom",
-    description: "Create and print a commemorative certificate celebrating your support for the heritage of the Mwata Kazembe Kingdom."
+  credits: {
+    title: "Credits — Mwata Kazembe Kingdom",
+    description: "The books, reports, photographers, and websites behind the Mwata Kazembe Kingdom website."
   }
 };
 

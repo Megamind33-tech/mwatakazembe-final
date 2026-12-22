@@ -83,11 +83,7 @@ a:hover {
 }
 
 /* Buttons and line links */
-.btn,
-.btn-checkout,
-.btn-add-cart,
-.cert-print-btn,
-.cart-toggle-btn {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -107,11 +103,7 @@ a:hover {
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.btn:hover,
-.btn-checkout:hover,
-.btn-add-cart:hover,
-.cert-print-btn:hover,
-.cart-toggle-btn:hover {
+.btn:hover {
   background: var(--royal-blue-mid);
   border-color: var(--royal-blue-mid);
   color: var(--white);
@@ -127,33 +119,6 @@ a:hover {
   background: #e3b64e;
   border-color: #e3b64e;
   color: #14205f;
-}
-
-.btn-quiet {
-  background: transparent;
-  color: var(--royal-blue);
-}
-
-.btn-quiet:hover {
-  background: var(--parchment);
-  border-color: var(--royal-blue);
-  color: var(--royal-blue);
-}
-
-.kingdom-modal-card {
-  border: 0;
-  border-top: 4px solid var(--gold);
-  border-radius: var(--radius);
-}
-
-.kingdom-modal-card h3,
-.cart-header h3 {
-  color: var(--ink);
-}
-
-.btn-add-cart {
-  min-height: 44px;
-  padding: 10px 18px;
 }
 
 .link-arrow {
@@ -1370,8 +1335,7 @@ article:hover .news-media img,
   margin-bottom: 26px;
 }
 
-.head-row h2,
-.home-agencies h2 {
+.head-row h2 {
   margin: 0;
   font-size: clamp(26px, 2.3vw, 32px);
 }
@@ -1619,12 +1583,7 @@ article:hover .news-media img,
   -webkit-line-clamp: 2;
 }
 
-/* Agencies */
-.home-agencies h2 {
-  margin-bottom: 24px;
-  text-align: center;
-}
-
+/* A moving row of logos */
 .marquee {
   overflow: hidden;
   -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -1667,26 +1626,6 @@ article:hover .news-media img,
   text-align: center;
   text-decoration: none;
   color: var(--ink);
-}
-
-.agency-seal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  background: var(--royal-blue);
-  color: #f0c566;
-  font-size: 30px;
-}
-
-.agency-seal::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 3px dotted var(--gold);
-  border-radius: 50%;
 }
 
 /* Sponsors */
@@ -1989,8 +1928,7 @@ article:hover .news-media img,
   font-size: 25px;
 }
 
-.section-deck,
-.donations-deck {
+.section-deck {
   max-width: 68ch;
   margin: 10px 0 24px;
   font-size: 17px;
@@ -2023,28 +1961,11 @@ article:hover .news-media img,
 /* ——— Cards ——— */
 .news-card,
 .publication-card,
-.archive-card,
-.pillar-card,
-.agency-card,
-.gov-institution-card,
-.clan-role-card,
-.royal-family-card,
 .history-chapter,
-.ruler-profile-card,
-.contact-card,
 .symbol-card,
-.museum-item,
-.product-card,
-.donation-tier-card,
-.donation-form-panel,
-.membership-form-wrap,
-.certificate-preview-panel,
 .baluunda-card,
 .built-card,
 .ceremony-step,
-.media-sources-panel,
-.timeline-entry,
-.timeline-detail,
 .gallery-item {
   border: 0;
   border-radius: var(--radius);
@@ -2054,31 +1975,15 @@ article:hover .news-media img,
 
 /* Written cards open with a short gold bar. */
 .publication-card,
-.archive-card,
-.pillar-card,
-.agency-card,
-.gov-institution-card,
-.clan-role-card,
-.royal-family-card,
 .history-chapter,
-.ruler-profile-card,
-.ceremony-step,
-.donation-tier-card {
+.ceremony-step {
   position: relative;
   padding: 26px 22px 22px;
 }
 
 .publication-card::before,
-.archive-card::before,
-.pillar-card::before,
-.agency-card::before,
-.gov-institution-card::before,
-.clan-role-card::before,
-.royal-family-card::before,
 .history-chapter::before,
-.ruler-profile-card::before,
-.ceremony-step::before,
-.donation-tier-card::before {
+.ceremony-step::before {
   content: "";
   position: absolute;
   top: 0;
@@ -2089,7 +1994,7 @@ article:hover .news-media img,
   background: var(--gold);
 }
 
-.page-body :is(.publication-card, .archive-card, .pillar-card, .agency-card, .gov-institution-card, .clan-role-card, .royal-family-card, .history-chapter, .ruler-profile-card, .ceremony-step, .symbol-card, .contact-card, .timeline-entry) h3 {
+.page-body :is(.publication-card, .history-chapter, .ceremony-step, .symbol-card) h3 {
   margin: 0 0 10px;
   font-size: 18.5px;
   font-weight: 600;
@@ -2097,7 +2002,7 @@ article:hover .news-media img,
   color: var(--ink);
 }
 
-.page-body :is(.publication-card, .archive-card, .pillar-card, .agency-card, .gov-institution-card, .clan-role-card, .royal-family-card, .history-chapter, .ruler-profile-card, .ceremony-step, .symbol-card, .timeline-entry) p {
+.page-body :is(.publication-card, .history-chapter, .ceremony-step, .symbol-card) p {
   margin: 0 0 8px;
   font-size: 15.5px;
   line-height: 1.6;
@@ -2105,11 +2010,7 @@ article:hover .news-media img,
 }
 
 .chapter-marker,
-.archive-type,
 .step-day,
-.timeline-reign,
-.museum-era,
-.product-category,
 .lineage-reign {
   font-size: 12px;
   font-weight: 600;
@@ -2118,8 +2019,7 @@ article:hover .news-media img,
   color: var(--gold-text);
 }
 
-.confidence,
-.verification-badge {
+.confidence {
   display: inline-block;
   width: fit-content;
   justify-self: start;
@@ -2135,11 +2035,7 @@ article:hover .news-media img,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pillar-card,
-  .agency-card,
   .publication-card,
-  .museum-item,
-  .product-card,
   .baluunda-card,
   .built-card,
   .gallery-item,
@@ -2147,18 +2043,13 @@ article:hover .news-media img,
     transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease), opacity 1s ease 0.15s;
   }
 
-  :is(.pillar-card, .agency-card, .publication-card, .museum-item, .product-card, .baluunda-card, .built-card, .gallery-item, .symbol-card):hover {
+  :is(.publication-card, .baluunda-card, .built-card, .gallery-item, .symbol-card):hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(18, 18, 57, 0.13);
   }
 }
 
-.page-body :is(.museum-item, .product-card, .baluunda-card, .chart-node:not(.node-root), .chart-seat, .lineage-detail, .media-records) :is(h3, h4),
-.store-header-title,
-.page-body .form-panel-title,
 .gallery-item-title,
-.media-records-title,
-.media-refs-title,
 .cabinet-members-label,
 .chart-seats-label {
   border: 0;
@@ -2166,12 +2057,6 @@ article:hover .news-media img,
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
-}
-
-.page-body .form-panel-title {
-  margin: 0 0 14px;
-  padding: 0;
-  font-size: 22px;
 }
 
 .premium-gallery .gallery-item {
@@ -2198,8 +2083,6 @@ article:hover .news-media img,
 }
 
 .symbol-card,
-.museum-item,
-.product-card,
 .gallery-item {
   overflow: hidden;
 }
@@ -2217,10 +2100,6 @@ article:hover .news-media img,
 }
 
 /* Reign tables: the title keeps to one line */
-.ruler-table td:first-child {
-  font-weight: 600;
-  white-space: nowrap;
-}
 
 /* Kingdom at a glance */
 .facts-strip {
@@ -2494,14 +2373,12 @@ article:hover .news-media img,
   display: none;
 }
 
-.publication-grid,
-.archive-grid {
+.publication-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
-.news-grid + .subsection,
-.pillar-grid + .subsection {
+.news-grid + .subsection {
   margin-top: 64px;
 }
 
@@ -2523,63 +2400,88 @@ article:hover .news-media img,
   font-family: inherit;
 }
 
-.store-grid,
-.museum-grid {
-  max-width: none;
-  gap: 24px;
-}
-
 /* Development */
-.pillar-grid-page {
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 20px;
-}
 
-/* Contact */
-.contact-layout {
+/* A card led by a photograph: clans, development */
+.photo-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 24px;
-  align-items: start;
+  margin-bottom: 24px;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+.photo-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
 }
 
-.contact-card {
-  display: flex;
-  gap: 16px;
-  padding: 20px;
+.photo-card-media img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: 50% 25%;
 }
 
-.contact-card p {
+.photo-card-body {
+  padding: 20px 22px 24px;
+}
+
+.photo-card-body h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.photo-card-body p,
+.card-facts {
   margin: 0;
+}
+
+.card-facts div {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.card-facts dt {
   color: var(--stone);
 }
 
-.contact-icon {
+.card-facts dd {
+  margin: 0;
+}
+
+/* Credits */
+.credit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit-list li {
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #f8efdb;
-  color: var(--gold-text);
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.credit-list span {
+  color: var(--stone);
   font-size: 16px;
 }
 
-.contact-card h3 {
-  margin-bottom: 2px !important;
+.credit-list a {
+  justify-self: start;
+  font-weight: 600;
 }
 
-.contact-panel,
-.donation-form-panel,
-.membership-form-wrap,
-.certificate-preview-panel {
+/* Contact */
+
+.contact-panel {
   padding: 30px 32px 34px;
   border-top: 4px solid var(--gold);
   border-radius: var(--radius);
@@ -2599,88 +2501,8 @@ article:hover .news-media img,
 }
 
 /* Tables */
-.table-wrap,
-.clan-registry-wrap {
-  overflow-x: auto;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
-}
-
-.ruler-table,
-.clan-registry-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: none;
-  font-size: 15.5px;
-}
-
-:is(.ruler-table, .clan-registry-table) th {
-  padding: 13px 16px;
-  border: 0;
-  background: var(--royal-blue);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-align: left;
-  text-transform: uppercase;
-  color: var(--white);
-}
-
-:is(.ruler-table, .clan-registry-table) td {
-  padding: 13px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-}
 
 /* Folds */
-.accordion-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 18px 20px;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
-  font: 600 18.5px/1.3 var(--font-sans);
-  letter-spacing: 0;
-  text-align: left;
-  text-transform: none;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.accordion-trigger::after {
-  content: "";
-  width: 9px;
-  height: 9px;
-  margin: -5px 4px 0 0;
-  border: solid var(--gold-text);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  transition: transform 0.3s var(--ease);
-}
-
-.accordion-trigger[aria-expanded="true"]::after {
-  margin-top: 5px;
-  transform: rotate(225deg);
-}
-
-.accordion-panel {
-  display: none;
-  padding: 4px 20px 16px;
-  border: 0;
-  background: none;
-}
-
-.accordion-panel.open {
-  display: block;
-}
-
 /* ——— Footer ——— */
 .site-footer {
   position: relative;
@@ -2705,8 +2527,7 @@ article:hover .news-media img,
   animation: frieze 10s linear infinite;
 }
 
-.site-footer,
-.home-agencies {
+.site-footer {
   overflow: hidden;
 }
 
@@ -3076,8 +2897,7 @@ article:hover .news-media img,
   .home-promo,
   .album-grid,
   .news-tiles,
-  .news-grid,
-  .contact-layout {
+  .news-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -3157,10 +2977,7 @@ article:hover .news-media img,
     padding: 18px 18px 22px;
   }
 
-  .contact-panel,
-  .donation-form-panel,
-  .membership-form-wrap,
-  .certificate-preview-panel {
+  .contact-panel {
     padding: 24px 20px 26px;
   }
 

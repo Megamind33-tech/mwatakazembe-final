@@ -1,7 +1,6 @@
 import { getCreditById } from "./image-credits.js";
 import { kings } from "./kingdom-data.js";
 import { enrichKings } from "./ruler-profiles.js";
-import { sourceCitation } from "./ui-helpers.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -33,8 +32,6 @@ function createLightbox() {
         <figcaption class="lightbox-caption">
           <h3 class="lightbox-title"></h3>
           <p class="lightbox-description"></p>
-          <p class="lightbox-credit"></p>
-          <p class="lightbox-usage"></p>
         </figcaption>
       </figure>
     </div>
@@ -50,10 +47,6 @@ function openLightbox(creditId) {
   $(".lightbox-image", box).alt = item.altText;
   $(".lightbox-title", box).textContent = item.title;
   $(".lightbox-description", box).textContent = item.description;
-  $(".lightbox-credit", box).innerHTML = `${esc(item.creditLine)}${
-    item.sourceUrl ? ` · <a href="${esc(item.sourceUrl)}" target="_blank" rel="noreferrer">Source: ${esc(item.sourceName)}</a>` : ""
-  }`;
-  $(".lightbox-usage", box).textContent = item.licenseOrUsageNote;
   box.classList.add("open");
   box.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
@@ -142,16 +135,16 @@ const lineageImages = {
   7: { noPhoto: true, note: NO_PHOTO_EARLY },
   8: { noPhoto: true, note: NO_PHOTO_EARLY },
   9: { noPhoto: true, note: NO_PHOTO_EARLY },
-  10: { src: "assets/images/kazembe/archive/mwata-x-kanyembo-ntemena-1886-1904.jpg", credit: "Mwata Kazembe X, Kanyembo 'Mubanga' Ntemena (1886–1904)" },
-  11: { src: "assets/images/kazembe/archive/mwata-xi-muonga-kapakata-1904-1919.jpg", credit: "Mwata Kazembe XI, Muonga Kapakata (1904–1919)" },
-  12: { src: "assets/images/kazembe/archive/mwata-xii-chinyanta-kasasa-1919-1936.jpg", credit: "Mwata Kazembe XII, Chinyanta 'Kamima' Kasasa (1919–1936)" },
-  13: { src: "assets/images/kazembe/archive/mwata-xiii-chinkonkole-1936-1941.jpg", credit: "Mwata Kazembe XIII, Kanyembo Chibumbu 'Chinkonkole' (1936–1941)" },
-  14: { src: "assets/images/kazembe/archive/mwata-xiv-shadreck-nankula-statue.jpg", credit: "Statue of Mwata Kazembe XIV, Shadreck Chinyanta Nankula (1941–1950)" },
-  15: { src: "assets/images/kazembe/archive/mwata-xv-brown-ngombe-1950-1957.jpg", credit: "Mwata Kazembe XV, Brown Ngombe (1950–1957)" },
-  16: { src: "assets/images/kazembe/archive/mwata-xvi-kanyembo-kapema-1957-1961.jpg", credit: "Mwata Kazembe XVI, Kanyembo Kapema (1957–1961)" },
-  17: { src: "assets/images/kazembe/archive/mwata-xvii-1961.jpg", credit: "Mwata Kazembe XVII, Paul Kanyembo Lutaba (1961)" },
-  18: { noPhoto: true, note: "Portrait pending from the royal archive." },
-  19: { src: "assets/images/kazembe/hero/home-portrait.jpg", credit: "Photo: Office of the Mwata" }
+  10: { src: "assets/images/kazembe/archive/mwata-x-kanyembo-ntemena-1886-1904.jpg" },
+  11: { src: "assets/images/kazembe/archive/mwata-xi-muonga-kapakata-1904-1919.jpg" },
+  12: { src: "assets/images/kazembe/archive/mwata-xii-chinyanta-kasasa-1919-1936.jpg" },
+  13: { src: "assets/images/kazembe/archive/mwata-xiii-chinkonkole-1936-1941.jpg" },
+  14: { src: "assets/images/kazembe/archive/mwata-xiv-shadreck-nankula-statue.jpg" },
+  15: { src: "assets/images/kazembe/archive/mwata-xv-brown-ngombe-1950-1957.jpg" },
+  16: { src: "assets/images/kazembe/archive/mwata-xvi-kanyembo-kapema-1957-1961.jpg" },
+  17: { src: "assets/images/kazembe/archive/mwata-xvii-1961.jpg" },
+  18: { noPhoto: true, note: "We are looking for a portrait of this Mwata." },
+  19: { src: "assets/images/kazembe/hero/home-portrait.jpg" }
 };
 
 function lineageDetailHtml(kingId, btn) {
@@ -169,7 +162,6 @@ function lineageDetailHtml(kingId, btn) {
   } else {
     const p = k.profile;
     const events = (p.keyEvents || []).map((e) => `<li>${esc(e)}</li>`).join("");
-    const sourceIds = k.sources || [];
     infoHtml = `
       <span class="lineage-reign">${esc(k.reign)}</span>
       <h3>${esc(k.title)}</h3>
@@ -179,9 +171,6 @@ function lineageDetailHtml(kingId, btn) {
       ${p.governance ? `<p><strong>Governance:</strong> ${esc(p.governance)}</p>` : ""}
       ${p.warsDiplomacyTrade ? `<p><strong>Trade & diplomacy:</strong> ${esc(p.warsDiplomacyTrade)}</p>` : ""}
       ${p.culturalNote ? `<p><strong>Culture:</strong> ${esc(p.culturalNote)}</p>` : ""}
-      <span class="confidence">${esc(k.confidence)}</span>
-      ${p.sourceNote ? `<p class="source-note"><em>${esc(p.sourceNote)}</em></p>` : ""}
-      ${sourceCitation(sourceIds)}
     `;
   }
 
@@ -193,8 +182,7 @@ function lineageDetailHtml(kingId, btn) {
         <span class="lineage-detail-credit">${esc(imgInfo.note || "No portrait on record.")}</span>`
     : `<div class="lineage-detail-media">
           <img src="${esc(imgInfo.src)}" alt="${esc(k ? k.title : "Mwata Kazembe")}" class="lineage-detail-img">
-        </div>
-        <span class="lineage-detail-credit">${esc(imgInfo.credit)}</span>`;
+        </div>`;
 
   return `
     <div class="lineage-detail-grid">
@@ -258,20 +246,6 @@ function bindHistoryChapters() {
   });
 }
 
-function bindTimelineDetail() {
-  const panel = $("#timeline-detail");
-  if (!panel) return;
-  $$(".timeline-entry[data-king-id]").forEach((entry) => {
-    entry.addEventListener("click", () => {
-      $$(".timeline-entry").forEach((e) => e.classList.remove("selected"));
-      entry.classList.add("selected");
-      const source = entry.querySelector(".timeline-detail-source");
-      panel.innerHTML = source ? source.innerHTML : entry.innerHTML;
-      panel.classList.add("open");
-    });
-  });
-}
-
 // "Facts & Figures" counters: numbers count up from zero when
 // the figures grid scrolls into view.
 function initCountUp() {
@@ -318,18 +292,6 @@ function initCountUp() {
   });
 }
 
-function initImageHoverCredits() {
-  $$(".figure-media img, .gallery-item img, .card-media img, .hero-media img").forEach((img) => {
-    const creditId = img.dataset.creditId;
-    const item = creditId ? getCreditById(creditId) : null;
-    if (!item) return;
-    const wrap = img.closest(".figure-media, .gallery-item-media, .card-media, .hero-media");
-    if (!wrap || wrap.querySelector(".hover-credit")) return;
-    wrap.classList.add("has-hover-credit");
-    wrap.insertAdjacentHTML("beforeend", `<span class="hover-credit">${esc(item.creditLine)}</span>`);
-  });
-}
-
 // Runs a binder once per element, however many pages are rendered afterwards.
 function bindOnce(sel, bind) {
   const el = $(sel);
@@ -350,8 +312,6 @@ export function bindPageControls() {
   bindOnce("#mutomboko-journey", bindCeremonyJourney);
   bindOnce("#lineage-detail", bindLineageRail);
   bindOnce("#history-detail", bindHistoryChapters);
-  bindOnce("#timeline-detail", bindTimelineDetail);
   bindOnce("#home-section-nav", initHomeSectionNav);
   initCountUp();
-  initImageHoverCredits();
 }

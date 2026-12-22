@@ -1,5 +1,4 @@
 import {
-  archiveRecords,
   baluunda,
   bashafumu,
   impembwe,
@@ -8,13 +7,10 @@ import {
   calendar,
   developmentPillars,
   waterProjects,
-  governanceInstitutions,
   governanceStructure,
   seniorChiefSeats,
   subChiefs,
   historyChapters,
-  kingdomAgencies,
-  kingdomAgenciesIntro,
   mwataCabinet,
   spiritualSystem,
   kingdomSections,
@@ -31,19 +27,12 @@ import {
   supportNav,
   symbolsOfAuthority,
   utilityLinks,
-  ceremonySteps,
-  museumItems,
-  storeProducts,
-  externalMediaSources
+  ceremonySteps
 } from "./kingdom-data.js";
-import {
-  clansIntroduction,
-  clanRegistry,
-  clanRegistryNote,
-  royalFamilyOffices
-} from "./clans-data.js";
+import { clansIntroduction } from "./clans-data.js";
 import { getCreditById, galleryCategories, imageCredits } from "./image-credits.js";
-import { supportingReferences, supportingVideos } from "./kazembe-supporting-media.js";
+import { supportingVideos } from "./kazembe-supporting-media.js";
+import { creditsPageHtml } from "./credits-page.js";
 import { bindHeroSlider } from "./hero-slider.js";
 import { icon } from "./icons.js";
 import { bindPageControls } from "./interactions.js";
@@ -52,31 +41,20 @@ import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
 import { filterBar, glanceSectionHtml, lineageSectionHtml, pageHero } from "./page-parts.js";
 import { homePageHtml, newsPicture, sponsorTile } from "./render-home.js";
-import { enrichKings } from "./ruler-profiles.js";
 import { initSiteSearch } from "./site-search.js";
-import { esc, pendingNote, sectionHead, sourceCitation } from "./ui-helpers.js";
+import { esc, sectionHead } from "./ui-helpers.js";
 import { arena, bearers, sponsors, umutomboko2026 } from "./umutomboko-data.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-const enrichedKings = enrichKings(kings);
-
 // The arms of the Kingdom stand in wherever a portrait is owed but not yet
 // supplied — as they already do for the unphotographed Mwatas of the ruler line.
 const KINGDOM_ARMS = "assets/images/kazembe/identity/coat-of-arms.webp";
 
-function cardImage(src, alt, label, creditId = "") {
-  if (creditId) {
-    const item = getCreditById(creditId);
-    if (item) {
-      return `<div class="card-media has-hover-credit"><img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(creditId)}"><span class="hover-credit">${esc(item.creditLine)}</span></div>`;
-    }
-  }
-  if (src) {
-    return `<div class="card-media"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>`;
-  }
-  return `<div class="card-media card-media-placeholder"><span>${esc(label || "Image")}</span></div>`;
+function cardImage(creditId) {
+  const item = getCreditById(creditId);
+  return item ? `<div class="card-media"><img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy"></div>` : "";
 }
 
 function readMore(href, label = "Read more") {
@@ -84,27 +62,14 @@ function readMore(href, label = "Read more") {
 }
 
 function creditFigureCard(id) {
-  const item = getCreditById(id);
-  if (!item) return "";
-  return `
-    <figure class="credited-figure media-figure">
-      <div class="figure-media has-hover-credit">
-        <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(id)}">
-        <span class="hover-credit">${esc(item.creditLine)}</span>
-      </div>
-      <figcaption class="figure-credit"><span class="image-credit"><strong>${esc(item.title)}</strong></span></figcaption>
-    </figure>
-  `;
+  return captionedPlate(id, getCreditById(id)?.title);
 }
 
 /** A picture that opens in the viewer. */
 function galleryTile(item) {
   return `
     <button type="button" class="gallery-item" data-category="${esc(item.category)}" data-lightbox="${esc(item.id)}" aria-label="Open ${esc(item.title)}">
-      <div class="gallery-item-media has-hover-credit">
-        <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(item.id)}">
-        <span class="hover-credit">${esc(item.creditLine)}</span>
-      </div>
+      <div class="gallery-item-media"><img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy"></div>
       <span class="gallery-item-title">${esc(item.title)}</span>
     </button>
   `;
@@ -112,8 +77,7 @@ function galleryTile(item) {
 
 const galleryTiles = (ids) => ids.map(getCreditById).filter(Boolean).map(galleryTile).join("");
 
-// Canonical Kingdom gallery — the single home for the full credited image
-// collection (filters + grid + external media sources). Lives on the
+// The gallery holds every picture on the site. Lives on the
 // Heritage & Culture page; the lightbox is bound globally in interactions.js.
 function heritageGalleryHtml() {
   const filters = galleryCategories
@@ -122,29 +86,12 @@ function heritageGalleryHtml() {
 
   const items = imageCredits.map(galleryTile).join("");
 
-  const mediaSources = externalMediaSources
-    .map(
-      (s) => `
-      <li class="media-source-item">
-        <a href="${esc(s.url)}" target="_blank" rel="noreferrer"><strong>${esc(s.title)}</strong></a>
-        <span>${esc(s.publisher)}</span>
-        <p>${esc(s.note)}</p>
-      </li>
-    `
-    )
-    .join("");
-
   return `
     <section class="subsection section-gallery" id="kingdom-gallery">
-      ${sectionHead("Pictures", "Gallery & Sources")}
-      <p class="section-deck">Every picture on this website, with its credit. Press one to see it larger.</p>
+      ${sectionHead("Pictures", "Gallery")}
+      <p class="section-deck">Press a picture to see it larger.</p>
       <div class="filter-row" id="gallery-filters">${filters}</div>
       <div class="gallery-grid premium-gallery" id="gallery-grid">${items}</div>
-      <div class="media-sources-panel">
-        <h3>More photographs elsewhere</h3>
-        <p class="section-deck">Pictures of the Kingdom on other websites. Ask the owner before you reuse them.</p>
-        <ul class="media-sources-list">${mediaSources}</ul>
-      </div>
     </section>
   `;
 }
@@ -204,7 +151,7 @@ function menuItems(items, prefix, className) {
 function addressBlock() {
   return `
     <address>
-      <p>${esc(siteMeta.contact.royalOffice.label)}<br>${esc(siteMeta.location)}</p>
+      <p>Office of the Mwata Kazembe<br>${esc(siteMeta.location)}</p>
       ${contactLines().map((line) => `<p>${line}</p>`).join("")}
       <p><a href="#contact">Official contact</a></p>
     </address>
@@ -233,7 +180,7 @@ function renderFooter() {
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} Mwata Kazembe Kingdom</span>
-        <a href="assets/ATTRIBUTION.md">Image and source attribution</a>
+        <a href="#credits">Credits</a>
         <button type="button" id="back-to-top" class="back-to-top">To top ${icon("up")}</button>
       </div>
     </div>
@@ -246,26 +193,11 @@ function renderHome() {
   bindHeroSlider(page);
 }
 function renderMwata() {
-  const past = kings
-    .slice()
-    .reverse()
-    .map(
-      (k) => `
-      <tr class="${k.confidence?.includes("uncertain") || k.confidence?.includes("contested") ? "is-uncertain" : ""}">
-        <td>${esc(k.title)}</td>
-        <td>${esc(k.name)}</td>
-        <td>${esc(k.reign)}</td>
-        <td><span class="confidence">${esc(k.confidence)}</span></td>
-      </tr>
-    `
-    )
-    .join("");
-
   const symbols = symbolsOfAuthority
     .map(
       (s) => `
       <article class="symbol-card">
-        ${cardImage(s.src, s.alt, s.title, s.imageCreditId)}
+        ${cardImage(s.imageCreditId)}
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.description)}</p>
       </article>
@@ -288,52 +220,39 @@ function renderMwata() {
         <p>${esc(mwataProfile.role)}</p>
         <ul>${mwataProfile.biography.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
       </section>
-      <section class="subsection accordion-block" id="mwata-household">
-        <button class="accordion-trigger" type="button" aria-expanded="false">Royal Household</button>
-        <div class="accordion-panel"><p>The Royal Household is made up of the officers who run the palace at Ichota, keep the regalia, and receive guests. Write to the Royal Protocol Office on any matter concerning it.</p></div>
-      </section>
       ${lineageSectionHtml()}
-      <section class="subsection" id="mwata-past">
-        ${sectionHead("Names and reigns", "Past Mwatas")}
-        <div class="table-wrap">
-          <table class="ruler-table">
-            <thead><tr><th>Title</th><th>Name</th><th>Reign</th><th>Record</th></tr></thead>
-            <tbody>${past}</tbody>
-          </table>
-        </div>
-      </section>
       <section class="subsection" id="mwata-continuity">
         ${sectionHead("Portraits", "Photographs of Past Mwatas")}
-        <p class="section-deck">Portraits exist from Mwata Kazembe X onward. We have none of the first nine Mwatas, and we are still looking for a confirmed portrait of Mwata Kazembe XVIII. Some of the photographs below have lost their names. If you recognise a Mwata, please tell the Royal Protocol Office.</p>
+        <p class="section-deck">Photographs exist from Mwata Kazembe X onward. The first nine Mwatas reigned before cameras reached the Luapula. We are still looking for a portrait of Mwata Kazembe XVIII.</p>
         <div class="media-figure-grid">
           ${creditFigureCard("archive-mwata-x-kanyembo-ntemena")}
           ${creditFigureCard("archive-mwata-xi-kapakata")}
           ${creditFigureCard("archive-mwata-xii-chinyanta-kasasa")}
           ${creditFigureCard("archive-mwata-xiii-chinkonkole")}
           ${creditFigureCard("archive-mwata-xiv-shadreck-statue")}
+          ${creditFigureCard("archive-mwata-shadreck-and-brother")}
           ${creditFigureCard("archive-mwata-xv-brown-ngombe")}
           ${creditFigureCard("archive-mwata-xvi-kanyembo-kapema")}
           ${creditFigureCard("archive-mwata-xvii-1961")}
-          ${creditFigureCard("archive-mwata-xvii-ceremony")}
           ${creditFigureCard("archive-mwata-xvii-statue")}
-          ${creditFigureCard("archive-past-mwata-checked-jacket")}
-          ${creditFigureCard("archive-past-mwata-seated")}
-          ${creditFigureCard("archive-past-mwata-bow-tie")}
-          ${creditFigureCard("archive-royal-ceremony-colonial")}
-          ${creditFigureCard("mwata-beaded-crown")}
         </div>
       </section>
-      <section class="subsection accordion-block" id="mwata-palace">
-        <button class="accordion-trigger" type="button" aria-expanded="false">Palace and Royal Court</button>
-        <div class="accordion-panel"><p>The palace, Ichota, stands at Mwansabombwe. In its grounds is Nakabutula, the sacred hut the Mwata enters on the morning of Umutomboko, and by its west gate stand the miyombo trees where chiefs are installed. Visitors should read the guidance on the Umutomboko page first.</p></div>
+      <section class="subsection" id="mwata-unnamed">
+        ${sectionHead("Help us", "Do You Know These Mwatas?")}
+        <p class="section-deck">These photographs came to us without names. If you know who is in one of them, please tell the Royal Protocol Office.</p>
+        <div class="media-figure-grid">
+          ${["archive-past-mwata-1", "archive-past-mwata-2", "archive-past-mwata-3", "mwata-beaded-crown", "archive-royal-ceremony-colonial"].map((id) => captionedPlate(id, "")).join("")}
+        </div>
+      </section>
+      <section class="subsection" id="mwata-palace">
+        ${sectionHead("Ichota", "The Palace")}
+        <p>The palace, Ichota, stands at Mwansabombwe. In its grounds is Nakabutula, the sacred hut the Mwata enters on the morning of Umutomboko, and by its west gate stand the miyombo trees where chiefs are installed.</p>
+        <p>Nobody wears a hat in the palace grounds, and nobody smokes there. To greet the Mwata, clap your hands three times.</p>
       </section>
       <section class="subsection" id="mwata-symbols">
         ${sectionHead("Regalia", "Symbols of Authority")}
         <figure class="identity-figure credited-figure">
-          <div class="figure-media has-hover-credit">
-            <img src="${esc(getCreditById("identity-flag")?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(getCreditById("identity-flag")?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
-            <span class="hover-credit">${esc(getCreditById("identity-flag")?.creditLine || "")}</span>
-          </div>
+          <div class="figure-media"><img src="${esc(getCreditById("identity-flag").src)}" alt="${esc(getCreditById("identity-flag").altText)}" loading="lazy"></div>
           <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom shows the crossed axe and sword, the red feathered crown (ingala), and the royal litter on royal blue, above a red, white, and red band.</span></figcaption>
         </figure>
         <div class="symbol-grid">${symbols}</div>
@@ -343,68 +262,37 @@ function renderMwata() {
 }
 
 function renderClans() {
-  const roles = clansIntroduction.roles
-    .map((r) => `<article class="clan-role-card"><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></article>`)
-    .join("");
-
-  const rows = clanRegistry
-    .map(
-      (row) => `
-      <tr>
-        <td data-label="Clan">${row.clanName ? esc(row.clanName) : "—"}</td>
-        <td data-label="Head">${row.clanHead ? esc(row.clanHead) : "—"}</td>
-        <td data-label="Area">${esc(row.area || "—")}</td>
-        <td data-label="Ceremony &amp; Governance">${esc(row.ceremonyRole || "—")}</td>
-        <td data-label="Status"><span class="verification-badge">${esc(row.verification)}</span></td>
-      </tr>
-    `
-    )
-    .join("");
-
-  const family = royalFamilyOffices
-    .map((o) => `<article class="royal-family-card"><h3>${esc(o.title)}</h3><p>${esc(o.function)}</p></article>`)
+  // The clans on record are those of the officers whose clan the Kingdom has given us.
+  const seats = [...baluunda.members, ...spiritualSystem.highPriests].filter((m) => m.clan);
+  const cards = [...new Set(seats.map((m) => m.clan))]
+    .map((clan) => {
+      const holders = seats.filter((m) => m.clan === clan);
+      const shown = holders.find((m) => m.image || portraitFor(m.name)) || holders[0];
+      return photoCard({
+        src: shown.image || portraitFor(shown.name) || KINGDOM_ARMS,
+        alt: shown.name,
+        title: clan,
+        body: `
+          <dl class="card-facts">
+            <div><dt>Emblem</dt><dd>${esc(shown.emblem)}</dd></div>
+            <div><dt>${holders.length > 1 ? "Seats" : "Seat"}</dt><dd>${holders.map((m) => esc(m.name)).join("<br>")}</dd></div>
+          </dl>
+        `
+      });
+    })
     .join("");
 
   $("#page-clans").innerHTML = `
-    ${pageHero({
-      eyebrow: "Clans & People",
-      title: clansIntroduction.title,
-      deck: clansIntroduction.deck,
-      crumb: "Clans"
-    })}
+    ${pageHero({ eyebrow: "Clans & People", title: clansIntroduction.title, deck: clansIntroduction.deck, crumb: "Clans" })}
     <div class="container page-body">
       <section class="subsection" id="clans-roles">
-        ${sectionHead("What a clan does", "Clan roles in the kingdom")}
-        <div class="clan-roles-grid">${roles}</div>
+        ${sectionHead("Family, marriage, and office", "How a Clan Works")}
+        ${clansIntroduction.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
       </section>
-      <section class="subsection" id="clans-register">
-        ${sectionHead("Official register", "Clan register")}
-        <div class="clan-registry-wrap">
-          <table class="clan-registry-table">
-            <thead>
-              <tr>
-                <th>Clan</th>
-                <th>Head / representative</th>
-                <th>Area</th>
-                <th>Ceremony &amp; governance</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows || `<tr class="registry-empty-row"><td colspan="5">${esc(clanRegistryNote)}</td></tr>`}
-            </tbody>
-          </table>
-          ${rows ? `<p class="editorial-note">${esc(clanRegistryNote)}</p>` : ""}
-        </div>
-      </section>
-      <section class="subsection" id="royal-family">
-        ${sectionHead("Royal household", "Royal family and senior offices")}
-        <div class="royal-family-grid">${family}</div>
-      </section>
-      <section class="subsection" id="clans-verify">
-        ${sectionHead("Corrections", "Verify a clan record")}
-        <p>If an entry about your clan is wrong or missing, write to the Royal Protocol Office at Mwansabombwe.</p>
-        <p class="section-cta"><a class="btn btn-primary" href="#contact" data-nav="contact">Official contact</a></p>
+      <section class="subsection" id="clans-list">
+        ${sectionHead("The officers and their clans", "Clans of the High Court and the High Priests")}
+        <div class="photo-grid">${cards}</div>
+        <p>If your clan holds a seat and is missing here, please tell the Royal Protocol Office. <a href="#contact">Official contact</a></p>
       </section>
     </div>
   `;
@@ -433,7 +321,6 @@ function councilChartHtml() {
   const node = (n, extraClass = "") => `
     <article class="chart-node node-${esc(n.id)} ${extraClass}" id="gov-${esc(n.id)}" data-chart-node>
       ${medallion(n.image, n.title)}
-      <span class="chart-node-tier">Tier ${esc(String(n.tier))}</span>
       <h3>${esc(n.title)}</h3>
       <p>${esc(n.description)}</p>
     </article>
@@ -727,13 +614,23 @@ function captionedPlate(creditId, caption) {
   if (!item) return "";
   return `
       <figure class="credited-figure media-figure">
-        <div class="figure-media has-hover-credit">
-          <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(creditId)}">
-          <span class="hover-credit">${esc(item.creditLine)}</span>
-        </div>
-        <figcaption class="figure-credit"><span class="image-credit">${esc(caption)}</span></figcaption>
+        <div class="figure-media"><img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy"></div>
+        ${caption ? `<figcaption class="figure-credit"><span class="image-credit">${esc(caption)}</span></figcaption>` : ""}
       </figure>
     `;
+}
+
+/** A card led by a photograph. */
+function photoCard({ id = "", src, alt, title, body }) {
+  return `
+    <article class="photo-card"${id ? ` id="${esc(id)}"` : ""}>
+      <div class="photo-card-media"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>
+      <div class="photo-card-body">
+        <h3>${esc(title)}</h3>
+        ${body}
+      </div>
+    </article>
+  `;
 }
 
 /** A section told in a few paragraphs with captioned pictures below. */
@@ -743,44 +640,19 @@ function storySectionHtml(id, story) {
       ${sectionHead(story.eyebrow, story.title)}
       ${story.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
       <div class="media-figure-grid">${story.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
-      ${sourceCitation(story.sourceIds)}
     </section>
   `;
 }
 
-function impembweSectionHtml() {
-  const body = impembwe.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-  const plates = impembwe.figureGroups
-    .map(
-      (g) => `
-      <p class="cabinet-members-label">${esc(g.label)}</p>
-      <div class="media-figure-grid">${g.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
-    `
-    )
-    .join("");
+/** A sacred place: what it is, what is done there, and its pictures. */
+function sacredPlaceHtml(id, place) {
   return `
-    <section class="subsection impembwe-section" id="impembwe">
-      ${sectionHead(impembwe.eyebrow, impembwe.title)}
-      <p class="section-deck">${esc(impembwe.intro)}</p>
-      <div class="impembwe-body">${body}</div>
-      ${plates}
-      <p class="editorial-note">${esc(impembwe.note)}</p>
-      ${sourceCitation(impembwe.sourceIds)}
-    </section>
-  `;
-}
-
-function utumboloSectionHtml() {
-  const body = utumbolo.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-  const figures = utumbolo.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("");
-  return `
-    <section class="subsection utumbolo-section" id="utumbolo">
-      ${sectionHead(utumbolo.eyebrow, utumbolo.title)}
-      <p class="section-deck">${esc(utumbolo.intro)}</p>
-      <div class="impembwe-body">${body}</div>
-      <div class="media-figure-grid">${figures}</div>
-      <p class="editorial-note">${esc(utumbolo.note)}</p>
-      ${sourceCitation(utumbolo.sourceIds)}
+    <section class="subsection" id="${esc(id)}">
+      ${sectionHead(place.eyebrow, place.title)}
+      <p class="section-deck">${esc(place.intro)}</p>
+      <div class="impembwe-body">${place.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      <div class="media-figure-grid">${place.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
+      <p class="section-cta"><a class="link-arrow" href="#mutomboko-2026">Pictures from Umutomboko 2026</a></p>
     </section>
   `;
 }
@@ -837,54 +709,21 @@ function bashafumuSectionHtml() {
 }
 
 function renderGovernance() {
-  // Institution cards carry gov-* anchors, matching the chart nodes above and
-  // keeping them clear of the #gov-offices section that wraps them.
-  const govAnchor = (id) => `gov-${id}`;
-  const institutions = governanceInstitutions
-    .map(
-      (g) => `
-      <article class="gov-institution-card" id="${esc(govAnchor(g.id))}">
-        <h3>${esc(g.title)}</h3>
-        <p>${esc(g.function)}</p>
-      </article>
-    `
-    )
-    .join("");
-
-  const agencyCards = kingdomAgencies
-    .map(
-      (a) => `
-      <article class="agency-card" id="${esc(a.id)}">
-        <h3>${esc(a.title)}</h3>
-        <p>${esc(a.function)}</p>
-      </article>
-    `
-    )
-    .join("");
-
   $("#page-governance").innerHTML = `
     ${pageHero({
       eyebrow: "Governance",
-      title: "Royal Governance and Administration",
+      title: "The Government of the Kingdom",
       deck: "Our Mwata presides over two councils: Baluunda, which is our High Court, and the Council of Chiefs. These are the people who serve on them.",
       crumb: "Governance"
     })}
     <div class="container page-body">
       ${councilChartHtml()}
-      <section class="subsection" id="gov-offices">
-        ${sectionHead("The royal seat", "Offices of the Royal Seat")}
-        <div class="gov-institution-grid">${institutions}</div>
-      </section>
       ${royalHouseholdSectionHtml()}
       ${mwataCabinetSectionHtml()}
       ${baluundaSectionHtml()}
       ${bashafumuSectionHtml()}
       ${subChiefsSectionHtml()}
       ${spiritualSystemSectionHtml()}
-      <section class="subsection" id="agencies">
-        ${sectionHead("Kingdom desks", "Kingdom Agencies", kingdomAgenciesIntro)}
-        <div class="agency-grid">${agencyCards}</div>
-      </section>
     </div>
   `;
 }
@@ -917,7 +756,7 @@ function builtHeritageHtml() {
 
   return `
     <section class="subsection built-heritage-section" id="kingdom-built-heritage">
-      ${sectionHead("Built Heritage", "Traditional Homes and Old Administration")}
+      ${sectionHead("Buildings", "Former Courts and Traditional Houses")}
       ${intro}
       ${monument}
       <div class="built-grid">${items}</div>
@@ -946,53 +785,7 @@ function renderKingdom() {
       <section class="subsection history-section" id="${esc(s.id)}">
         ${sectionHead(s.eyebrow || "The record", s.title, s.deck || "")}
         <div class="impembwe-body">${s.paragraphs.map((para) => `<p>${esc(para)}</p>`).join("")}</div>
-        ${sourceCitation(s.sourceIds || [])}
       </section>
-    `
-    )
-    .join("");
-
-  function rulerProfilePanel(k) {
-    const p = k.profile;
-    if (!p) {
-      return `<h3>${esc(k.title)}, ${esc(k.name)}</h3><p><strong>Reign:</strong> ${esc(k.reign)}</p><p>${esc(k.note)}</p><span class="confidence">${esc(k.confidence)}</span>`;
-    }
-    const events = (p.keyEvents || []).map((e) => `<li>${esc(e)}</li>`).join("");
-    return `
-      <h3>${esc(k.title)}, ${esc(k.name)}</h3>
-      <p><strong>Reign:</strong> ${esc(k.reign)}</p>
-      <p>${esc(p.historicalRole)}</p>
-      ${events ? `<ul class="profile-events">${events}</ul>` : ""}
-      ${p.governance ? `<p><strong>Governance:</strong> ${esc(p.governance)}</p>` : ""}
-      ${p.warsDiplomacyTrade ? `<p><strong>Trade & diplomacy:</strong> ${esc(p.warsDiplomacyTrade)}</p>` : ""}
-      ${p.culturalNote ? `<p><strong>Culture:</strong> ${esc(p.culturalNote)}</p>` : ""}
-      <span class="confidence">${esc(k.confidence)}</span>
-      ${p.sourceNote ? `<p class="source-note"><em>${esc(p.sourceNote)}</em></p>` : ""}
-      ${sourceCitation(k.sources || [])}
-    `;
-  }
-
-  const earlyMwatas = enrichedKings
-    .filter((k) => k.id <= 10)
-    .map(
-      (k) => `
-      <article class="ruler-profile-card" id="mwata-${k.id}">
-        ${rulerProfilePanel(k)}
-      </article>
-    `
-    )
-    .join("");
-
-  const timeline = enrichedKings
-    .map(
-      (k) => `
-      <article class="timeline-entry ${k.id === 19 ? "is-current" : ""}" data-king-id="${k.id}" role="button" tabindex="0">
-        <span class="timeline-reign">${esc(k.reign)}</span>
-        <h3>${esc(k.title)}</h3>
-        <p><strong>${esc(k.name)}</strong>. ${esc(k.note)}</p>
-        <span class="confidence">${esc(k.confidence)}</span>
-        <div class="timeline-detail-source hidden">${rulerProfilePanel(k)}</div>
-      </article>
     `
     )
     .join("");
@@ -1001,7 +794,7 @@ function renderKingdom() {
     ${pageHero({
       eyebrow: "Heritage & Culture",
       title: "Our Heritage and Culture",
-      deck: "How we came to the Luapula, the line of Mwatas, our sacred places, the old buildings, and the picture gallery.",
+      deck: "How we came to the Luapula, our sacred places, the old buildings, and the picture gallery.",
       crumb: "Heritage"
     })}
     <div class="container page-body">
@@ -1011,22 +804,8 @@ function renderKingdom() {
         <div class="history-grid">${chapters}</div>
       </section>
       ${sections}
-      <section class="subsection" id="early-mwatas">
-        ${sectionHead("Founding rulers", "The First Ten Mwatas")}
-        <p class="section-deck">The first ten Mwatas, up to 1904. Where the dates are disputed, we say so.</p>
-        <div class="ruler-profiles-grid">${earlyMwatas}</div>
-      </section>
-      <section class="subsection" id="kingdom-timeline">
-        ${sectionHead("Full line", "The Mwata Kazembe Line")}
-        <div class="timeline-layout">
-          <div class="timeline-list">${timeline}</div>
-          <aside class="timeline-detail" id="timeline-detail" aria-live="polite">
-            <p>Choose a Mwata to read about his reign.</p>
-          </aside>
-        </div>
-      </section>
-      ${impembweSectionHtml()}
-      ${utumboloSectionHtml()}
+      ${sacredPlaceHtml("impembwe", impembwe)}
+      ${sacredPlaceHtml("utumbolo", utumbolo)}
       ${builtHeritageHtml()}
       ${storySectionHtml("kingdom-mbereshi", mbereshi)}
       ${heritageGalleryHtml()}
@@ -1035,11 +814,7 @@ function renderKingdom() {
 }
 
 function mutombokoMediaBlock() {
-  const videos = supportingVideos("mutomboko");
-  const refs = supportingReferences("mutomboko");
-  if (!videos.length && !refs.length) return "";
-
-  const videoHtml = videos
+  return supportingVideos("mutomboko")
     .map(
       (v) => `
       <figure class="media-video">
@@ -1049,44 +824,10 @@ function mutombokoMediaBlock() {
             <span class="video-embed-label">Play video</span>
           </button>
         </div>
-        <figcaption class="media-caption">
-          <span>${esc(v.caption)}</span>
-          ${v.sourceUrl ? `<a class="link-arrow" href="${esc(v.sourceUrl)}" target="_blank" rel="noreferrer">Watch on ${esc(v.sourceName || "source platform")}</a>` : ""}
-        </figcaption>
       </figure>
     `
     )
     .join("");
-
-  const refHtml = refs.length
-    ? `
-      <div class="media-refs">
-        <h4 class="media-refs-title">Read more</h4>
-        <ul class="media-ref-list">
-          ${refs
-            .map(
-              (r) => `
-            <li>
-              <a href="${esc(r.sourceUrl)}" target="_blank" rel="noreferrer"><strong>${esc(r.title)}</strong></a>
-              <span class="media-ref-source">${esc(r.sourceName)}</span>
-              <p>${esc(r.caption)}</p>
-            </li>
-          `
-            )
-            .join("")}
-        </ul>
-      </div>
-    `
-    : "";
-
-  return `
-    <div class="media-records" id="mutomboko-records">
-      <h3 class="media-records-title">Video and links</h3>
-      <p class="media-records-deck">A film of the ceremony, and pages about it on other websites.</p>
-      ${videoHtml}
-      ${refHtml}
-    </div>
-  `;
 }
 
 function renderMutomboko() {
@@ -1103,12 +844,13 @@ function renderMutomboko() {
     )
     .join("");
 
-  const gallery = galleryTiles(mutombokoFeature.gallery.map((g) => g.imageCreditId));
+  const gallery = galleryTiles(mutombokoFeature.gallery);
 
   const pictures2026 = umutomboko2026.groups
     .map(
       (g) => `
       <h3 class="gallery-group">${esc(g.label)}</h3>
+      <p>${esc(g.text)}</p>
       <div class="gallery-grid premium-gallery swipe-track" data-swipe="gallery">${galleryTiles(g.imageCreditIds)}</div>
     `
     )
@@ -1165,37 +907,24 @@ function renderMutomboko() {
 }
 
 function renderDevelopment() {
-  const pillars = developmentPillars
-    .map(
-      (d) => `
-      <article class="pillar-card pillar-card-page" id="${esc(d.id)}">
-        <h3>${esc(d.title)}</h3>
-        <p>${esc(d.summary)}</p>
-      </article>
-    `
-    )
-    .join("");
-
-  const water = `
-    <section class="subsection water-section" id="dev-water">
-      ${sectionHead(waterProjects.eyebrow, waterProjects.title)}
-      <p class="section-deck">${esc(waterProjects.intro)}</p>
-      <div class="impembwe-body">${waterProjects.paragraphs.map((para) => `<p>${esc(para)}</p>`).join("")}</div>
-      <div class="media-figure-grid">${waterProjects.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
-      <p class="editorial-note">${esc(waterProjects.note)}</p>
-    </section>
-  `;
+  const cards = developmentPillars.map((d) => photoCard({ ...d, body: `<p>${esc(d.summary)}</p>` })).join("");
 
   $("#page-development").innerHTML = `
-    ${pageHero({
-      eyebrow: "Kingdom Development",
-      title: "Development & Public Life",
-      deck: "Farming, fishing, water, schools, and trade in the villages of the Kingdom.",
-      crumb: "Development"
-    })}
+    ${pageHero({ eyebrow: "Kingdom Development", title: "Development", deck: "Water for the royal seat, farming and fishing, visitors, schools, and the care of our old places.", crumb: "Development" })}
     <div class="container page-body">
-      <div class="pillar-grid pillar-grid-page">${pillars}</div>
-      ${water}
+      <section class="subsection water-section" id="dev-water">
+        ${sectionHead(waterProjects.eyebrow, waterProjects.title)}
+        ${waterProjects.paragraphs.map((para) => `<p>${esc(para)}</p>`).join("")}
+        <div class="media-figure-grid">${waterProjects.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
+      </section>
+      <section class="subsection" id="dev-agriculture">
+        ${sectionHead("The river and the land", "Farming and Fishing")}
+        <p>Cassava, millet, and maize grow on the flood soils of the Luapula. The river, the Mofwe lagoon, and Lake Mweru give us fish to eat and to sell.</p>
+      </section>
+      <section class="subsection" id="dev-work">
+        ${sectionHead("", "Visitors, Old Places, and Schools")}
+        <div class="photo-grid">${cards}</div>
+      </section>
     </div>
   `;
 }
@@ -1225,22 +954,9 @@ function renderNewsroom() {
       (p) => `
       <article class="publication-card">
         <h3>${esc(p.title)}</h3>
-        <p>${esc(p.note || p.type)}</p>
-        ${p.url ? `<a href="${esc(p.url)}" ${p.url.endsWith(".pdf") ? "" : 'target="_blank" rel="noreferrer"'}>Open</a>` : pendingNote("Available through the Royal Protocol Office.")}
-      </article>
-    `
-    )
-    .join("");
-
-  const archives = archiveRecords
-    .map(
-      (a) => `
-      <article class="archive-card ${a.available ? "" : "is-pending"}">
-        <span class="archive-type">${esc(a.type)}</span>
-        <h3>${esc(a.title)}</h3>
-        <time>${esc(a.date)}</time>
-        <p>${esc(a.note)}</p>
-        ${a.available && a.url ? `<a class="link-arrow" href="${esc(a.url)}" ${a.url.startsWith("#") ? "" : a.url.endsWith(".pdf") ? "" : 'target="_blank" rel="noreferrer"'}>Open record</a>` : ""}
+        <p>${esc(p.author)}</p>
+        <p>${esc(p.note)}</p>
+        ${p.url ? `<a class="link-arrow" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(p.action)}</a>` : ""}
       </article>
     `
     )
@@ -1248,62 +964,33 @@ function renderNewsroom() {
 
   $("#page-newsroom").innerHTML = `
     ${pageHero({
-      eyebrow: "Newsroom",
-      title: "Royal Notices and Public Affairs",
-      deck: "News, notices, and publications from the Kingdom.",
+      title: "The Latest",
+      deck: "News from Mwansabombwe, and books about the Kingdom.",
       crumb: "Newsroom"
     })}
     <div class="container page-body">
-      ${filterBar({ searchId: "news-search", searchLabel: "Search the news", filterId: "news-filters", filters, active: "all", noun: "notice" })}
+      ${filterBar({ searchId: "news-search", searchLabel: "Search the news", filterId: "news-filters", filters, active: "all", noun: "story" })}
       <div class="news-grid" id="news-grid">${items}</div>
       <section class="subsection" id="publications">
-        ${sectionHead("Publications", "Kingdom Publications")}
+        ${sectionHead("To read", "Books and Reports about the Kingdom")}
         <div class="publication-grid">${pubs}</div>
-      </section>
-      <section class="subsection" id="archive">
-        ${sectionHead("Records", "Kingdom Archive")}
-        <p class="section-deck">Old books, photographs, and documents about the Kingdom. All our pictures are in the <a href="#kingdom-gallery">gallery</a>.</p>
-        <div class="archive-grid">${archives}</div>
       </section>
     </div>
   `;
 }
 
 function renderContact() {
-  const offices = Object.values(siteMeta.contact)
-    .map(
-      (o) => `
-      <article class="contact-card">
-        <span class="contact-icon">${icon(o.icon)}</span>
-        <div>
-          <h3>${esc(o.label)}</h3>
-          <p>${esc(o.value)}</p>
-          ${o.email ? `<p><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>` : ""}
-        </div>
-      </article>
-    `
-    )
-    .join("");
-  const direct = contactLines();
-
   $("#page-contact").innerHTML = `
-    ${pageHero({
-      eyebrow: "Mwansabombwe, Luapula",
-      title: "Official Contact",
-      deck: "How to reach the royal office at Mwansabombwe.",
-      crumb: "Contact"
-    })}
-    <div class="container page-body contact-layout">
-      <div class="contact-grid">${offices}</div>
+    ${pageHero({ title: "Contact", deck: "How to reach the royal seat.", crumb: "Contact" })}
+    <div class="container page-body">
       <section class="contact-panel">
-        <h2>Visit the Royal Seat</h2>
-        <p class="contact-location">${esc(siteMeta.location)}</p>
-        ${direct.map((line) => `<p class="contact-direct">${line}</p>`).join("")}
-        <p>Write to the Royal Protocol Office, Mwansabombwe.</p>
-        <p>Umutomboko is held on the ${esc(calendar.annualPattern.replace(/^L/, "l"))}. The next is expected ${esc(calendar.nextExpected)}. Please confirm the dates with the Royal Protocol Office before you travel.</p>
+        <h2>Royal Protocol Office</h2>
+        <p class="contact-location">Office of the Mwata Kazembe<br>${esc(siteMeta.location)}</p>
+        ${contactLines().map((line) => `<p class="contact-direct">${line}</p>`).join("")}
+        <p>Write to this office about Umutomboko, sponsorship, visits to the palace, press passes, and corrections to anything on this website.</p>
         <p class="section-cta">
           <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mwansabombwe%2C%20Luapula%20Province%2C%20Zambia" target="_blank" rel="noreferrer">See the map</a>
-          <a class="link-arrow" href="#mutomboko-visitor">Visitor guidance</a>
+          <a class="link-arrow" href="#mutomboko-visitor">Visiting for Umutomboko</a>
         </p>
       </section>
     </div>
@@ -1312,583 +999,73 @@ function renderContact() {
 
 // --- Museum, Store, Donations, Membership Page Renderers ---
 
-function renderMuseum() {
-  $("#page-museum").innerHTML = `
-    ${pageHero({
-      eyebrow: "Royal Museum",
-      title: "The Royal Regalia",
-      deck: "The drum, the headdress, the litter, the sword, and the axe of the Mwata.",
-      crumb: "Royal Museum",
-      parent: { label: "Heritage", href: "#kingdom" }
-    })}
-    <div class="container page-body">
-      <section class="subsection">
-        ${sectionHead("Royal collection", "What the Mwata Wears and Carries")}
-        <p class="donations-deck">These are the objects at the heart of Umutomboko. The pictures here are reconstructions made for this website, not photographs of the objects themselves.</p>
-        <div class="museum-grid">
-          ${museumItems.map(item => `
-            <article class="museum-item">
-              <div class="museum-media">
-                <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="lazy">
-              </div>
-              <div class="museum-body">
-                <span class="museum-era">${esc(item.era)}</span>
-                <h3>${esc(item.title)}</h3>
-                <p>${esc(item.description)}</p>
-                <p class="museum-evidence"><strong>Source:</strong> ${esc(item.evidence)}</p>
-              </div>
-            </article>
-          `).join('')}
-        </div>
-      </section>
-    </div>
-  `;
-}
-
-// Shopping Cart State
-let cart = [];
-
-function renderStore() {
-  $("#page-store").innerHTML = `
-    ${pageHero({
-      eyebrow: "Kingdom Store",
-      title: "Royal Heritage Store",
-      deck: "Books, cloth, and keepsakes from the Kingdom.",
-      crumb: "Heritage Store",
-      parent: { label: "Support", href: "#donations" }
-    })}
-    <div class="container page-body">
-      <section class="subsection">
-        <div class="store-header-bar">
-          <div>
-            <h2 class="store-header-title">What We Sell</h2>
-            <p class="store-header-note">What we earn goes to looking after our heritage and to projects in Mwansabombwe.</p>
-          </div>
-          <button type="button" class="cart-toggle-btn" id="cart-toggle-btn">
-            <span>View cart</span>
-            <span class="cart-badge" id="cart-badge-count">0</span>
-          </button>
-        </div>
-        <div class="store-grid">
-          ${storeProducts.map(p => `
-            <article class="product-card" data-product-id="${esc(p.id)}">
-              <div class="product-media">
-                <img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">
-              </div>
-              <div class="product-body">
-                <span class="product-category">${esc(p.category)}</span>
-                <h3>${esc(p.title)}</h3>
-                <p>${esc(p.description)}</p>
-                <div class="product-footer">
-                  <span class="product-price">$${p.price.toFixed(2)}</span>
-                  <button type="button" class="btn-add-cart" data-id="${esc(p.id)}">Add to Cart</button>
-                </div>
-              </div>
-            </article>
-          `).join('')}
-        </div>
-      </section>
-    </div>
-  `;
-
-  // Inject cart overlay and drawer to body if not already present
-  if (!$("#cart-drawer")) {
-    const overlay = document.createElement("div");
-    overlay.className = "cart-overlay";
-    overlay.id = "cart-overlay";
-    
-    const drawer = document.createElement("div");
-    drawer.className = "cart-drawer";
-    drawer.id = "cart-drawer";
-    drawer.innerHTML = `
-      <div class="cart-header">
-        <h2>Your Cart</h2>
-        <button class="cart-close-btn" id="cart-close-btn" type="button" aria-label="Close cart">&times;</button>
-      </div>
-      <div class="cart-items-container" id="cart-items-container">
-        <div class="cart-empty-msg">Your cart is empty.</div>
-      </div>
-      <div class="cart-footer">
-        <div class="cart-total-row">
-          <span>Subtotal:</span>
-          <span id="cart-subtotal-val">$0.00</span>
-        </div>
-        <button class="btn-checkout" id="btn-checkout" type="button">Prepare Order Enquiry</button>
-      </div>
-    `;
-    
-    document.body.appendChild(overlay);
-    document.body.appendChild(drawer);
-  }
-}
-
-function updateCartUI() {
-  const badge = $("#cart-badge-count");
-  const container = $("#cart-items-container");
-  const subtotalVal = $("#cart-subtotal-val");
-  
-  if (!container || !subtotalVal) return;
-  
-  const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-  if (badge) {
-    badge.textContent = totalCount;
-    badge.style.display = totalCount > 0 ? "grid" : "none";
-  }
-  
-  if (cart.length === 0) {
-    container.innerHTML = `<div class="cart-empty-msg">Your cart is empty.</div>`;
-    subtotalVal.textContent = "$0.00";
-    return;
-  }
-  
-  let subtotal = 0;
-  container.innerHTML = cart.map(item => {
-    const itemTotal = item.product.price * item.qty;
-    subtotal += itemTotal;
-    return `
-      <div class="cart-item" data-id="${esc(item.product.id)}">
-        <div class="cart-item-media">
-          <img src="${esc(item.product.src)}" alt="${esc(item.product.title)}">
-        </div>
-        <div class="cart-item-info">
-          <h4>${esc(item.product.title)}</h4>
-          <div class="cart-item-price">$${item.product.price.toFixed(2)}</div>
-          <div class="cart-item-qty">
-            <button type="button" class="cart-qty-btn btn-qty-minus" data-id="${esc(item.product.id)}">-</button>
-            <span class="cart-item-qty-val">${item.qty}</span>
-            <button type="button" class="cart-qty-btn btn-qty-plus" data-id="${esc(item.product.id)}">+</button>
-            <button type="button" class="cart-item-remove" data-id="${esc(item.product.id)}">Remove</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-  
-  subtotalVal.textContent = `$${subtotal.toFixed(2)}`;
-}
-
-function bindCartEvents() {
-  document.addEventListener("click", (e) => {
-    const addBtn = e.target.closest(".btn-add-cart");
-    if (addBtn) {
-      const id = addBtn.dataset.id;
-      const product = storeProducts.find(p => p.id === id);
-      if (product) {
-        const existing = cart.find(item => item.product.id === id);
-        if (existing) {
-          existing.qty++;
-        } else {
-          cart.push({ product, qty: 1 });
-        }
-        updateCartUI();
-        $("#cart-drawer")?.classList.add("open");
-        $("#cart-overlay")?.classList.add("open");
-      }
-      return;
-    }
-    
-    if (e.target.closest("#cart-toggle-btn")) {
-      $("#cart-drawer")?.classList.add("open");
-      $("#cart-overlay")?.classList.add("open");
-      return;
-    }
-    
-    if (e.target.closest("#cart-close-btn") || e.target.matches("#cart-overlay")) {
-      $("#cart-drawer")?.classList.remove("open");
-      $("#cart-overlay")?.classList.remove("open");
-      return;
-    }
-    
-    const plusBtn = e.target.closest(".btn-qty-plus");
-    if (plusBtn) {
-      const id = plusBtn.dataset.id;
-      const item = cart.find(i => i.product.id === id);
-      if (item) {
-        item.qty++;
-        updateCartUI();
-      }
-      return;
-    }
-    
-    const minusBtn = e.target.closest(".btn-qty-minus");
-    if (minusBtn) {
-      const id = minusBtn.dataset.id;
-      const item = cart.find(i => i.product.id === id);
-      if (item) {
-        item.qty--;
-        if (item.qty <= 0) {
-          cart = cart.filter(i => i.product.id !== id);
-        }
-        updateCartUI();
-      }
-      return;
-    }
-    
-    const removeBtn = e.target.closest(".cart-item-remove");
-    if (removeBtn) {
-      const id = removeBtn.dataset.id;
-      cart = cart.filter(i => i.product.id !== id);
-      updateCartUI();
-      return;
-    }
-    
-    if (e.target.closest("#btn-checkout")) {
-      if (cart.length === 0) return;
-      openOrderEnquiry();
-    }
-  });
-}
-
-// The site takes no payments and sends nothing: it only prepares a list the
-// visitor can take to the Royal Protocol Office.
-function openOrderEnquiry() {
-  const total = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
-  const lines = cart.map((item) => `${item.qty} × ${item.product.title}: $${(item.product.price * item.qty).toFixed(2)}`);
-  const enquiry = ["Order enquiry, Royal Heritage Store", ...lines, `Total listed: $${total.toFixed(2)}`].join("\n");
-
-  const modal = document.createElement("div");
-  modal.className = "kingdom-modal";
-  modal.setAttribute("role", "dialog");
-  modal.setAttribute("aria-modal", "true");
-  modal.setAttribute("aria-labelledby", "enquiry-title");
-  modal.innerHTML = `
-    <div class="kingdom-modal-card">
-      <h3 id="enquiry-title">Order Enquiry</h3>
-      <p>Online payment is not available, and this list has not been sent. Copy it and present it to the Royal Protocol Office, Mwansabombwe, to confirm availability and price.</p>
-      <ul class="enquiry-list">
-        ${lines.map((line) => `<li>${esc(line)}</li>`).join("")}
-        <li><strong>Total listed: $${total.toFixed(2)}</strong></li>
-      </ul>
-      <div class="kingdom-modal-actions">
-        <button type="button" id="enquiry-close" class="btn btn-quiet">Close</button>
-        <button type="button" id="enquiry-copy" class="btn">Copy List</button>
-      </div>
-      <p class="is-fine" id="enquiry-status" role="status"></p>
-    </div>
-  `;
-  document.body.appendChild(modal);
-  modal.querySelector("#enquiry-close").addEventListener("click", () => modal.remove());
-  modal.querySelector("#enquiry-copy").addEventListener("click", async () => {
-    const status = modal.querySelector("#enquiry-status");
-    try {
-      await navigator.clipboard.writeText(enquiry);
-      status.textContent = "List copied.";
-    } catch {
-      status.textContent = "Copying is not available here. Please take a screenshot of the list.";
-    }
-  });
-  modal.querySelector("#enquiry-close").focus();
-}
-
 function renderDonations() {
   $("#page-donations").innerHTML = `
-    ${pageHero({
-      eyebrow: "Support the Kingdom",
-      title: "Donations & Support",
-      deck: "How to help the Kingdom look after its history and its schools.",
-      crumb: "Support"
-    })}
+    ${pageHero({ title: "Support the Kingdom", deck: "Three ways to help.", crumb: "Support" })}
     <div class="container page-body">
-      <section class="subsection">
-        ${sectionHead("Ways to give", "What Your Gift Does")}
-        <p class="donations-deck">Gifts go to keeping the royal records and regalia, to Umutomboko, and to schooling in Mwansabombwe.</p>
-        
-        <div class="donation-tiers-grid">
-          <div class="donation-tier-card">
-            <div class="donation-tier-val">$25</div>
-            <div class="donation-tier-title">Friend of Heritage</div>
-            <p class="donation-tier-desc">Helps to scan and store old documents.</p>
-          </div>
-          <div class="donation-tier-card">
-            <div class="donation-tier-val">$50</div>
-            <div class="donation-tier-title">Cultural Guardian</div>
-            <p class="donation-tier-desc">Helps to repair old records and photographs.</p>
-          </div>
-          <div class="donation-tier-card">
-            <div class="donation-tier-val">$100</div>
-            <div class="donation-tier-title">Royal Custodian</div>
-            <p class="donation-tier-desc">Helps to write down the history of the royal line.</p>
-          </div>
-          <div class="donation-tier-card">
-            <div class="donation-tier-val">$250</div>
-            <div class="donation-tier-title">Mwata Benefactor</div>
-            <p class="donation-tier-desc">Pays towards school visits and guides at Mwansabombwe.</p>
-          </div>
-        </div>
-
-        <div class="donation-form-panel">
-          <h3 class="form-panel-title">Contact the Royal Office to Donate</h3>
-          <p>Donations are not collected through this website. To make a contribution, please speak with the Royal Protocol Office, Mwansabombwe, Luapula Province.</p>
-          <p>This website will never ask for your card number, PIN, or mobile money details.</p>
-          <a class="btn btn-primary" href="#contact" data-nav="contact">Official contact</a>
-        </div>
+      <section class="subsection" id="donations-sponsor">
+        ${sectionHead("For companies", "Sponsor Umutomboko")}
+        <p>${esc(sponsors.intro)}</p>
+        <ul class="sponsor-wall">${sponsors.list.map((s) => `<li>${sponsorTile(s)}</li>`).join("")}</ul>
+      </section>
+      <section class="subsection" id="donations-give">
+        ${sectionHead("For everyone", "Give to the Kingdom")}
+        <p>Gifts are received by the Royal Protocol Office at Mwansabombwe. We do not collect money through this website, and we will never ask here for your card number, your PIN, or your mobile money details.</p>
+      </section>
+      <section class="subsection" id="donations-photographs">
+        ${sectionHead("For families", "Share a Photograph")}
+        <p>Old photographs of the Mwatas and of Umutomboko are still in family albums. We are looking for a portrait of Mwata Kazembe XVIII, and for the names of the Mwatas in <a href="#mwata-unnamed">these photographs</a>.</p>
+        <p class="section-cta"><a class="btn btn-primary" href="#contact">Contact the Royal Protocol Office</a></p>
       </section>
     </div>
   `;
 }
 
-function renderMembership() {
-  $("#page-membership").innerHTML = `
-    ${pageHero({
-      eyebrow: "Supporters",
-      title: "Supporter Certificate",
-      deck: "Make a certificate with your name on it, to keep or print.",
-      crumb: "Supporter Certificate",
-      parent: { label: "Support", href: "#donations" }
-    })}
-    <div class="container page-body">
-      <div class="membership-layout">
-        <div class="membership-form-wrap">
-          <h3 class="form-panel-title">Your Certificate</h3>
-          <p>This is a keepsake. It does not confer membership, title, or office, and your details are not saved or sent.</p>
-          <form id="membership-reg-form">
-            <div class="form-group">
-              <label for="member-fullname">Full Name (to appear on certificate)</label>
-              <input type="text" id="member-fullname" class="form-control" required placeholder="Gift Lukwesa">
-            </div>
-            <div class="form-group">
-              <label for="member-tier">Supporter Category</label>
-              <select id="member-tier" class="form-control" required>
-                <option value="Standard Supporter">Standard Supporter</option>
-                <option value="Cultural Custodian">Cultural Custodian</option>
-                <option value="Archival Contributor">Archival Contributor</option>
-                <option value="Honorary Elder">Honorary Elder</option>
-              </select>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn-checkout btn-royal">Create Certificate</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="certificate-preview-panel">
-          <h3 class="form-panel-title is-centered">Certificate Preview</h3>
-          <div id="certificate-target" class="cert-target">
-            <div class="cert-empty">
-              <p class="cert-empty-title">Your certificate will appear here.</p>
-              <p class="cert-empty-sub">Enter your name to make and print it.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+function renderCredits() {
+  $("#page-credits").innerHTML = creditsPageHtml();
 }
 
-function bindMembershipEvents() {
-  const form = $("#membership-reg-form");
-  const target = $("#certificate-target");
-  
-  if (!form || !target) return;
-  
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    
-    const name = $("#member-fullname").value;
-    const tier = $("#member-tier").value;
-    
-    const today = new Date();
-    const day = today.getDate();
-    let suffix = "th";
-    if (day === 1 || day === 21 || day === 31) suffix = "st";
-    else if (day === 2 || day === 22) suffix = "nd";
-    else if (day === 3 || day === 23) suffix = "rd";
-    
-    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const formattedDate = `${day}${suffix} ${months[today.getMonth()]} ${today.getFullYear()}`;
-    
-    const cardHtml = `
-      <div class="certificate-card">
-        <span class="cert-header">Mwata Kazembe Kingdom</span>
-        <h2 class="cert-title">Commemorative Certificate</h2>
-        <span class="cert-statement">This keepsake celebrates</span>
-        <span class="cert-name" id="cert-display-name">${esc(name)}</span>
-        <span class="cert-statement">in friendship and support, as a</span>
-        <strong class="cert-tier">${esc(tier)}</strong>
-        <p class="cert-desc">
-          With appreciation for supporting the preservation of Lunda-Kazembe history, the protection of sacred cultural regalia, and the support of education and community development across the Luapula valley.
-        </p>
-        <div class="cert-meta-row">
-          <div class="cert-meta-item">
-            <strong>Date</strong>
-            <span>${esc(formattedDate)}</span>
-          </div>
-        </div>
-        <div class="cert-seal">MK</div>
-        <p class="cert-desc">Commemorative keepsake. Not an official record, membership, or title.</p>
-      </div>
-    `;
 
-    const certHtml = `
-      ${cardHtml}
-      <button type="button" class="cert-print-btn" id="cert-print-btn">
-        Print certificate
-      </button>
-    `;
-    
-    target.innerHTML = certHtml;
-    
-    target.querySelector("#cert-print-btn").addEventListener("click", () => {
-      const printWindow = window.open("", "_blank", "width=800,height=600");
-      printWindow.document.write(`
-        <html>
-          <head>
-            <title>Commemorative Certificate - Mwata Kazembe Kingdom</title>
-            <style>
-              body {
-                background: #fff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100vh;
-                margin: 0;
-                padding: 0;
-              }
-              .certificate-card {
-                width: 100%;
-                max-width: 580px;
-                background: linear-gradient(135deg, #fbf7ef 0%, #f4edd8 100%);
-                border: 12px double #a18357;
-                padding: 2rem;
-                box-shadow: none !important;
-                position: relative;
-                text-align: center;
-                color: #3b2f1f;
-                font-family: Georgia, serif;
-                box-sizing: border-box;
-              }
-              .certificate-card::after {
-                content: "";
-                position: absolute;
-                inset: 6px;
-                border: 1px solid rgba(161, 131, 87, 0.4);
-                pointer-events: none;
-              }
-              .cert-header {
-                font-size: 0.8rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.15em;
-                color: #7a603c;
-                margin-bottom: 0.75rem;
-                display: block;
-              }
-              .cert-title {
-                font-size: 2.1rem;
-                font-weight: 700;
-                color: #4a3418;
-                margin: 0 0 1rem 0;
-                line-height: 1.1;
-                border-bottom: 1px solid rgba(161, 131, 87, 0.3);
-                padding-bottom: 0.75rem;
-              }
-              .cert-statement {
-                font-size: 0.95rem;
-                font-style: italic;
-                margin-bottom: 1.25rem;
-                color: #5c4a34;
-                display: block;
-              }
-              .cert-name {
-                font-size: 2rem;
-                font-weight: 700;
-                color: #f71932;
-                margin: 0.75rem 0;
-                text-decoration: underline;
-                text-decoration-thickness: 1px;
-                text-underline-offset: 6px;
-                display: block;
-              }
-              .cert-tier {
-                display: block;
-                font-size: 1.25rem;
-                text-transform: uppercase;
-                color: #4a3418;
-                margin: 0.5rem 0;
-                letter-spacing: 0.05em;
-              }
-              .cert-desc {
-                font-family: sans-serif;
-                font-size: 0.82rem;
-                line-height: 1.5;
-                color: #5c4a34;
-                margin: 1rem auto;
-                max-width: 32rem;
-                display: block;
-              }
-              .cert-meta-row {
-                display: flex;
-                justify-content: space-around;
-                margin-top: 1.75rem;
-                border-top: 1px solid rgba(161, 131, 87, 0.2);
-                padding-top: 1rem;
-                font-family: sans-serif;
-                font-size: 0.78rem;
-              }
-              .cert-meta-item strong {
-                display: block;
-                font-size: 0.82rem;
-                color: #4a3418;
-                margin-bottom: 0.15rem;
-              }
-              .cert-seal {
-                width: 55px;
-                height: 55px;
-                background: radial-gradient(circle, #f71932 0%, #a00617 100%);
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #ffd700;
-                font-weight: 700;
-                font-size: 0.8rem;
-                margin: 1.25rem auto 0;
-                position: relative;
-              }
-              @media print {
-                body {
-                  height: auto;
-                }
-                .certificate-card {
-                  -webkit-print-color-adjust: exact;
-                  print-color-adjust: exact;
-                }
-              }
-            </style>
-          </head>
-          <body>
-            ${cardHtml}
-            <script>
-              window.onload = function() {
-                window.print();
-              };
-            </script>
-          </body>
-        </html>
-      `);
-      printWindow.document.close();
-    });
-  });
-}
+const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-sponsors"]);
 
-const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-agencies", "home-sponsors"]);
+// Sections that moved or were folded into another, so links shared earlier still arrive.
+const MOVED_ANCHORS = {
+  "mutomboko-feature": "mutomboko",
+  "mutomboko-journey": "mutomboko-program",
+  "mutomboko-past": "mutomboko-gallery",
+  "support-kingdom": "donations",
+  store: "donations",
+  membership: "donations",
+  "heritage-hub": "kingdom",
+  "early-mwatas": "mwata-lineage",
+  "kingdom-timeline": "mwata-lineage",
+  "mwata-past": "mwata-lineage",
+  "mwata-household": "royal-household",
+  "gov-household": "royal-household",
+  "royal-family": "royal-household",
+  museum: "mwata-symbols",
+  chiefs: "gov-chiefs",
+  council: "gov-council",
+  agencies: "council-chart",
+  protocol: "council-chart",
+  "gov-offices": "council-chart",
+  "gov-admin": "council-chart",
+  "gov-land": "council-chart",
+  "gov-protocol": "council-chart",
+  "gov-development": "council-chart",
+  "clans-register": "clans-list",
+  "clans-verify": "clans-list",
+  "dev-fisheries": "dev-agriculture",
+  "dev-business": "dev-agriculture",
+  "dev-youth": "dev-education",
+  "dev-land": "development",
+  "development-public": "development",
+  "home-agencies": "home",
+  gallery: "kingdom-gallery",
+  archive: "publications"
+};
 
-// Sections that moved off the home page, so links shared earlier still arrive.
-const MOVED_ANCHORS = { "mutomboko-feature": "mutomboko", "mutomboko-journey": "mutomboko-program", "mutomboko-past": "mutomboko-gallery", "support-kingdom": "donations", "heritage-hub": "kingdom" };
-
-const GOVERNANCE_ANCHORS = new Set([
-  "council",
-  "chiefs",
-  "agencies",
-  "protocol",
-  "baluunda",
-  "council-chart",
-  "mwata-cabinet",
-  "bashafumu",
-  "sub-chiefs",
-  "spiritual-system",
-  "royal-household"
-]);
+const GOVERNANCE_ANCHORS = new Set(["baluunda", "council-chart", "mwata-cabinet", "bashafumu", "sub-chiefs", "spiritual-system", "royal-household"]);
 
 function pageFromHash(hash) {
   if (!hash || hash === "home") return "home";
@@ -1896,22 +1073,19 @@ function pageFromHash(hash) {
   // Explicit home-section anchors win over the broad prefix checks below
   // (e.g. #kingdom-figures is a home section, not the Heritage page).
   if (HOME_ANCHORS.has(hash)) return "home";
-  if (hash.startsWith("clans") || hash === "royal-family") return "clans";
+  if (hash.startsWith("clans")) return "clans";
   // Roster sections of the governance page. Without these, #spiritual-system
   // and #sub-chiefs fall through to the home page, and #mwata-cabinet is
   // caught by the Mwata rule below, so a link to a roster opens the wrong page.
   if (GOVERNANCE_ANCHORS.has(hash) || hash.startsWith("gov")) return "governance";
-  if (/^mwata-\d+$/.test(hash)) return "kingdom"; // founding ruler profiles
   if (hash.startsWith("mwata")) return "mwata";
-  if (hash.startsWith("kingdom") || hash === "early-mwatas" || hash === "impembwe" || hash === "utumbolo") return "kingdom";
+  if (hash.startsWith("kingdom") || hash === "impembwe" || hash === "utumbolo") return "kingdom";
   if (hash.startsWith("mutomboko")) return "mutomboko";
-  if (hash.startsWith("dev") || hash === "development-public") return "development";
-  if (hash.startsWith("news") || hash === "publications" || hash === "gallery" || hash === "archive") return "newsroom";
+  if (hash.startsWith("dev")) return "development";
+  if (hash.startsWith("news") || hash === "publications") return "newsroom";
   if (hash === "contact") return "contact";
-  if (hash === "museum") return "museum";
-  if (hash === "store") return "store";
-  if (hash === "donations") return "donations";
-  if (hash === "membership") return "membership";
+  if (hash.startsWith("donations")) return "donations";
+  if (hash.startsWith("credits")) return "credits";
 
   const top = hash.split("-")[0];
   return navigation.some((n) => n.id === top) ? top : "home";
@@ -1927,10 +1101,8 @@ const pageRenderers = {
   development: renderDevelopment,
   newsroom: renderNewsroom,
   contact: renderContact,
-  museum: renderMuseum,
-  store: renderStore,
   donations: renderDonations,
-  membership: renderMembership
+  credits: renderCredits
 };
 
 const renderedPages = new Set();
@@ -1942,7 +1114,7 @@ const CONTENTS_PAGES = new Set(["mwata", "clans", "governance", "kingdom", "muto
 function addContents(root, pageId) {
   const body = $(".page-body", root);
   const links = $$(":scope > .subsection[id]", body)
-    .map((section) => ({ id: section.id, label: $("h2, .accordion-trigger", section)?.textContent.trim() }))
+    .map((section) => ({ id: section.id, label: $("h2", section)?.textContent.trim() }))
     .filter((l) => l.label);
   const portrait = getCreditById("hero-home-portrait");
   const layout = document.createElement("div");
@@ -1951,7 +1123,7 @@ function addContents(root, pageId) {
     <aside class="page-side">
       ${
         pageId === "mwata"
-          ? `<figure class="side-portrait"><img src="${esc(portrait.src)}" alt="${esc(portrait.altText)}"><figcaption>${esc(portrait.creditLine)}</figcaption></figure>`
+          ? `<figure class="side-portrait"><img src="${esc(portrait.src)}" alt="${esc(portrait.altText)}"><figcaption>${esc(portrait.title)}</figcaption></figure>`
           : ""
       }
       <nav class="page-toc" aria-label="On this page">
@@ -1975,10 +1147,7 @@ function ensureRendered(pageId) {
   const root = $(`#page-${pageId}`);
   if (CONTENTS_PAGES.has(pageId)) addContents(root, pageId);
   useRealLinks(root);
-  bindAccordions(root);
   if (pageId === "newsroom") bindNewsFilters();
-  if (pageId === "membership") bindMembershipEvents();
-  if (pageId === "store") updateCartUI();
   bindPageControls();
   markSwipeTracks();
 }
@@ -2013,15 +1182,11 @@ function updateHead(pageId) {
   $('link[rel="canonical"]')?.setAttribute("href", pageUrl(pageId));
 }
 
-// Pages reached through another section's menu light up that section.
-const SECTION_OF = { museum: "kingdom", store: "donations", membership: "donations" };
-
 function showPage(pageId) {
   ensureRendered(pageId);
   updateHead(pageId);
   $$(".page").forEach((p) => p.classList.toggle("active", p.dataset.page === pageId));
-  const section = SECTION_OF[pageId] || pageId;
-  $$("[data-nav]").forEach((el) => el.classList.toggle("is-active", el.dataset.nav === section));
+  $$("[data-nav]").forEach((el) => el.classList.toggle("is-active", el.dataset.nav === pageId));
   document.body.dataset.page = pageId;
   closeMobileDrawer();
   // Instant jump: the page fade covers the swap. Both the inline override and
@@ -2033,17 +1198,6 @@ function showPage(pageId) {
   rootStyle.scrollBehavior = prevScrollBehavior;
   initPageMotion($(`#page-${pageId}`));
 }
-
-// Anchors kept alive after the repeated governance accordion was removed, so
-// older links and bookmarks still land on the section that now carries the
-// subject.
-const ANCHOR_ALIASES = {
-  chiefs: "gov-chiefs",
-  council: "gov-council",
-  "gov-admin": "agencies",
-  "gov-protocol": "protocol",
-  "gov-development": "agencies"
-};
 
 let stopAnchorScroll = () => {};
 
@@ -2061,8 +1215,14 @@ function scrollToAnchor(hash) {
   stopAnchorScroll = stop;
 
   requestAnimationFrame(() => {
-    const el = document.getElementById(hash) || document.getElementById(MOVED_ANCHORS[hash] || ANCHOR_ALIASES[hash] || "");
+    let el = document.getElementById(hash);
     if (!el) return;
+    if (el.matches(".lineage-rail-item")) {
+      // A link to one Mwata opens his profile in the royal line.
+      el.click();
+      el.parentElement.scrollLeft = el.offsetLeft - el.parentElement.offsetLeft;
+      el = $("#mwata-lineage");
+    }
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
 
@@ -2097,12 +1257,15 @@ function openPage(pageId, hash) {
 }
 
 function resolvePageFromLocation() {
-  const hash = location.hash.slice(1);
+  let hash = location.hash.slice(1);
   let pageId = pageFromPath(location.pathname) || "home";
-  // Links shared before each section had its own address: /#mutomboko
-  if (pageId === "home" && hash && pageFromHash(hash) !== "home") {
+  // Links shared before each section had its own address (/#mutomboko), or
+  // before a section moved (/kingdom#mwata-3)
+  const moved = MOVED_ANCHORS[hash] || /^mwata-\d+$/.test(hash) || pageId === "home";
+  if (hash && moved && pageFromHash(hash) !== "home") {
     pageId = pageFromHash(hash);
     history.replaceState(null, "", urlForHash(hash));
+    hash = location.hash.slice(1);
   }
   openPage(pageId, hash);
 }
@@ -2128,16 +1291,6 @@ function setGroup(item, open) {
 const closeDropdowns = (except = null) =>
   $$(".site-top .nav-item.is-open").forEach((item) => item !== except && setGroup(item, false));
 
-function bindAccordions(root) {
-  $$(".accordion-trigger", root).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!expanded));
-      btn.nextElementSibling?.classList.toggle("open", !expanded);
-    });
-  });
-}
-
 function bindNewsFilters() {
   const grid = $("#news-grid");
   if (!grid) return;
@@ -2158,7 +1311,7 @@ function bindNewsFilters() {
       card.hidden = !(matchCat && matchQ);
       shown += card.hidden ? 0 : 1;
     });
-    $(".filter-total").textContent = `${shown} ${shown === 1 ? "notice" : "notices"}`;
+    $(".filter-total").textContent = `${shown} ${shown === 1 ? "story" : "stories"}`;
   }
 
   $$(".filter-btn", $("#news-filters")).forEach((btn) => {
@@ -2259,7 +1412,6 @@ function init() {
   ["#utility-bar", "#site-header", "#mobile-nav", "#site-footer"].forEach((sel) => useRealLinks($(sel)));
   setMenu(false);
   bindNavigation();
-  bindCartEvents();
   bindVideoEmbeds();
   initSiteSearch({ openers: $$("[data-open-search]"), publishLinks: useRealLinks });
   $("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

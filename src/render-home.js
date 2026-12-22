@@ -2,7 +2,6 @@ import {
   calendar,
   developmentHighlights,
   heroSlides,
-  kingdomAgencies,
   kingdomFigures,
   newsItems,
   promoTiles,
@@ -57,7 +56,7 @@ function heroHtml() {
           <a class="btn btn-primary" href="${esc(s.href)}" aria-label="See more: ${esc(s.title)}">See more</a>
         </div>
         <div class="hero-media">
-          <img ${i === 0 ? 'fetchpriority="high" src' : "data-src"}="${esc(credit.src)}" alt="${esc(credit.altText)}" data-credit-id="${esc(s.imageCreditId)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
+          <img ${i === 0 ? 'fetchpriority="high" src' : "data-src"}="${esc(credit.src)}" alt="${esc(credit.altText)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
         </div>
       </article>
     `;
@@ -190,11 +189,6 @@ export function homePageHtml() {
     )
     .join("");
 
-  const agencyRun = (hidden) =>
-    `<ul class="marquee-run" ${hidden ? 'aria-hidden="true"' : ""}>${kingdomAgencies
-      .map((a) => `<li><a href="#agencies" ${hidden ? 'tabindex="-1"' : ""}><span class="agency-seal">${icon(a.icon)}</span>${esc(a.title)}</a></li>`)
-      .join("")}</ul>`;
-
   const sponsorRun = (hidden) =>
     `<ul class="marquee-run" ${hidden ? 'aria-hidden="true"' : ""}>${sponsors.list.map((s) => `<li>${sponsorTile(s, hidden)}</li>`).join("")}</ul>`;
 
@@ -227,13 +221,6 @@ export function homePageHtml() {
       <div class="container">
         ${headRow("", "The Latest", { href: "#newsroom", label: "All news" })}
         <div class="news-tiles">${newsCards}</div>
-      </div>
-    </section>
-
-    <section class="home-section home-agencies" id="home-agencies">
-      <div class="container"><h2 data-reveal>Kingdom Agencies</h2></div>
-      <div class="marquee" data-reveal>
-        <div class="marquee-track">${agencyRun(false)}${agencyRun(true)}${agencyRun(true)}</div>
       </div>
     </section>
 

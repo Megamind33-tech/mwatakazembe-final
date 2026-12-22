@@ -1,7 +1,6 @@
-import { kings, kingdomGlance, royalMap } from "./kingdom-data.js";
+import { kings, kingdomGlance } from "./kingdom-data.js";
 import { icon } from "./icons.js";
-import { creditCaption, getCreditById } from "./image-credits.js";
-import { enrichKings } from "./ruler-profiles.js";
+import { getCreditById } from "./image-credits.js";
 import { esc, sectionHead } from "./ui-helpers.js";
 
 /** Blue title band and breadcrumb that open every inner page. */
@@ -52,18 +51,12 @@ export function glanceSectionHtml() {
       <div class="facts-strip">${facts}</div>
       <div class="glance-media">
         <figure class="credited-figure glance-flag">
-          <div class="figure-media has-hover-credit">
-            <img src="${esc(flag?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(flag?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
-            <span class="hover-credit">${esc(flag?.creditLine || "")}</span>
-          </div>
+          <div class="figure-media"><img src="${esc(flag.src)}" alt="${esc(flag.altText)}" loading="lazy"></div>
           <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom: the crossed axe and sword, the red feathered crown, and the royal litter.</span></figcaption>
         </figure>
         <figure class="credited-figure glance-map" id="kingdom-map-ref">
-          <div class="figure-media has-hover-credit">
-            <img src="${esc(map?.src || royalMap.image)}" alt="${esc(map?.altText || "Kazembe Kingdom map")}" loading="lazy" data-credit-id="places-kingdom-map-2007">
-            <span class="hover-credit">${esc(map?.creditLine || "")}</span>
-          </div>
-          ${creditCaption("places-kingdom-map-2007")}
+          <div class="figure-media"><img src="${esc(map.src)}" alt="${esc(map.altText)}" loading="lazy"></div>
+          <figcaption class="figure-credit"><span class="image-credit">The Kingdom and its old trade routes.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -72,11 +65,10 @@ export function glanceSectionHtml() {
 
 // Every Mwata from I to the reigning XIX, each opening a profile panel.
 export function lineageSectionHtml() {
-  const rail = enrichKings(kings)
-    .map((k) => {
-      const uncertain = ["uncertain", "contested", "verification"].some((word) => k.confidence.includes(word));
-      return `
-      <button type="button" class="lineage-rail-item ${k.id === 19 ? "is-current" : ""} ${uncertain ? "is-uncertain" : ""}"
+  const rail = kings
+    .map(
+      (k) => `
+      <button type="button" id="mwata-${k.id}" class="lineage-rail-item ${k.id === 19 ? "is-current" : ""}"
         data-king-id="${k.id}"
         data-king-title="${esc(k.title)}"
         data-king-name="${esc(k.name)}"
@@ -87,8 +79,8 @@ export function lineageSectionHtml() {
         <span class="lineage-rail-name">${esc(k.name)}</span>
         <span class="lineage-rail-reign">${esc(k.reign)}</span>
       </button>
-    `;
-    })
+    `
+    )
     .join("");
   return `
     <section class="subsection section-lineage" id="mwata-lineage">
@@ -100,10 +92,6 @@ export function lineageSectionHtml() {
           <p class="lineage-detail-placeholder">Choose a Mwata to read about his reign.</p>
         </aside>
       </div>
-      <p class="section-cta">
-        <a class="link-arrow" href="#early-mwatas">Early Mwata profiles</a>
-        <a class="link-arrow" href="#kingdom-timeline">The full ruler line</a>
-      </p>
     </section>
   `;
 }
