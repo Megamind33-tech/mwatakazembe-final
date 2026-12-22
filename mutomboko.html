@@ -24,13 +24,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
-  <meta name="theme-color" content="#405f8f">
-  <meta name="msapplication-TileColor" content="#405f8f">
+  <meta name="theme-color" content="#20308c">
+  <meta name="msapplication-TileColor" content="#20308c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles.css">
   <link rel="stylesheet" href="src/mobile-editorial.css">
+  <link rel="stylesheet" href="src/theme.css">
   <link rel="stylesheet" href="src/splash.css">
 </head>
 <body>
@@ -51,36 +52,32 @@
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="utility-bar" id="utility-bar" aria-label="Kingdom contact and links"></div>
+  <div class="site-top" id="site-top">
+    <div class="utility-bar" id="utility-bar"></div>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="assets/images/kazembe/identity/coat-of-arms.webp" alt="" width="46" height="46">
+          <strong>Mwata Kazembe <span>Kingdom</span></strong>
+        </a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main"></nav>
+        <div class="header-tools">
+          <a class="tool-btn tool-support" href="#donations" aria-label="Support the Kingdom">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2.200C20 15.300 12 20 12 20Z"/></svg>
+          </a>
+          <button class="tool-btn" type="button" data-open-search aria-label="Search">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>
+          </button>
+          <button class="tool-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
 
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" data-nav="home">
-        <img
-          class="brand-coat-of-arms"
-          src="assets/images/kazembe/identity/coat-of-arms.webp"
-          alt="Mwata Kazembe Coat of Arms"
-          width="44"
-          height="44"
-        >
-        <span class="brand-text">
-          <strong>Mwata Kazembe</strong>
-          <span>Kingdom of Kazembe</span>
-        </span>
-      </a>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation"></nav>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">
-        <span class="menu-toggle-label">Menu</span>
-        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-  </header>
-
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
-    <div class="mobile-drawer-panel">
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
-    </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menu"></nav>
   </div>
 
   <main id="main">
@@ -102,8 +99,6 @@
   <footer class="site-footer" id="site-footer"></footer>
 
   <script src="src/splash.js"></script>
-  <script src="src/vendor/gsap.min.js"></script>
-  <script src="src/vendor/ScrollTrigger.min.js"></script>
   <script type="module" src="src/app.js"></script>
   <script type="module" src="src/mobile-editorial.js"></script>
 </body>

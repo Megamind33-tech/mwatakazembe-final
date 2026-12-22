@@ -19,15 +19,12 @@ import {
   spiritualSystem,
   kingdomSections,
   kings,
-  latestCommunications,
   mutombokoFeature,
   mwataProfile,
   navigation,
-  newsCategories,
   newsItems,
   publications,
   royalHousehold,
-  royalMap,
   siteMeta,
   socialLinks,
   supportNav,
@@ -44,14 +41,18 @@ import {
   clanRegistryNote,
   royalFamilyOffices
 } from "./clans-data.js";
-import { creditCaption, getCreditById, galleryCategories, imageCredits } from "./image-credits.js";
+import { getCreditById, galleryCategories, imageCredits } from "./image-credits.js";
 import { supportingReferences, supportingVideos } from "./kazembe-supporting-media.js";
-import { bindPageControls, initInteractions } from "./interactions.js";
+import { bindHeroSlider } from "./hero-slider.js";
+import { icon } from "./icons.js";
+import { bindPageControls } from "./interactions.js";
 import { markSwipeTracks } from "./mobile-editorial.js";
 import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
-import { homePageHtml } from "./render-home.js";
+import { filterBar, glanceSectionHtml, lineageSectionHtml, pageHero } from "./page-parts.js";
+import { homePageHtml, newsPicture } from "./render-home.js";
 import { enrichKings } from "./ruler-profiles.js";
+import { initSiteSearch } from "./site-search.js";
 import { esc, pendingNote, sectionHead, sourceCitation } from "./ui-helpers.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -144,109 +145,101 @@ function heritageGalleryHtml() {
   `;
 }
 
-function renderUtilityBar() {
-  const links = utilityLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
-  const social = socialLinks
-    .map((s) => `<a href="${esc(s.href)}" title="${esc(s.status)}">${esc(s.label)}</a>`)
+function contactLines() {
+  return [
+    siteMeta.phone && `<a href="tel:${esc(siteMeta.phone.replace(/[^+\d]/g, ""))}">${esc(siteMeta.phone)}</a>`,
+    siteMeta.email && `<a href="mailto:${esc(siteMeta.email)}">${esc(siteMeta.email)}</a>`
+  ].filter(Boolean);
+}
+
+function socialIcons() {
+  return socialLinks
+    .filter((s) => s.url)
+    .map((s) => `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noreferrer" aria-label="${esc(s.label)}">${icon(s.id)}</a>`)
     .join("");
+}
+
+function renderUtilityBar() {
   $("#utility-bar").innerHTML = `
-    <div class="utility-inner">
-      <div class="utility-left">${links}</div>
-      <div class="utility-right">${social}</div>
+    <div class="container utility-inner">
+      <div class="utility-left">
+        ${contactLines().join("")}
+        ${utilityLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}
+      </div>
+      <div class="utility-right">
+        <div class="utility-pill nav-item">
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="pill-menu">${icon("gift")} ${esc(supportNav.label)} ${icon("chevron")}</button>
+          <div class="nav-dropdown" id="pill-menu">${supportNav.children.map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join("")}</div>
+        </div>
+        ${socialIcons()}
+      </div>
     </div>
+  `;
+}
+
+// One list, three places: the bar opens each group as a dropdown, the phone
+// menu and the footer open it as a fold.
+function menuItems(items, prefix, className) {
+  return items
+    .map(
+      (item) => `
+      <li class="${className}">
+        <a href="${esc(item.href)}" data-nav="${esc(item.id)}">${esc(item.label)}</a>
+        ${
+          item.children
+            ? `<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="${prefix}-${esc(item.id)}" aria-label="${esc(item.label)} sections">${icon("chevron")}</button>
+               <div class="nav-dropdown" id="${prefix}-${esc(item.id)}">${item.children.map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join("")}</div>`
+            : ""
+        }
+      </li>
+    `
+    )
+    .join("");
+}
+
+function addressBlock() {
+  return `
+    <address>
+      <p>${esc(siteMeta.contact.royalOffice.label)}<br>${esc(siteMeta.location)}</p>
+      ${contactLines().map((line) => `<p>${line}</p>`).join("")}
+      <p><a href="#contact">Official contact</a></p>
+    </address>
   `;
 }
 
 function renderNav() {
-  const desktopItem = (item, extraClass = "") => {
-    const children = item.children
-      ? `<div class="nav-dropdown">${item.children
-          .map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`)
-          .join("")}</div>`
-      : "";
-    return `
-        <div class="nav-item ${extraClass}">
-          <a href="${esc(item.href)}" data-nav="${esc(item.id)}">${esc(item.label)}</a>
-          ${children}
-        </div>
-      `;
-  };
-  const desktop =
-    navigation.map((item) => desktopItem(item)).join("") +
-    desktopItem(supportNav, "nav-item-support");
-  $("#primary-nav").innerHTML = desktop;
-
-  const mobileItem = (item, extraClass = "") => {
-    const hasChildren = item.children && item.children.length;
-    const sub = hasChildren
-      ? `<div class="mobile-sub" id="msub-${esc(item.id)}" hidden>${item.children
-          .map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`)
-          .join("")}</div>`
-      : "";
-    const toggle = hasChildren
-      ? `<button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="msub-${esc(item.id)}" aria-label="Show ${esc(item.label)} sections"></button>`
-      : "";
-    return `
-        <div class="mobile-nav-group ${extraClass}">
-          <div class="mobile-nav-row">
-            <a class="mobile-nav-top" href="${esc(item.href)}" data-nav="${esc(item.id)}">${esc(item.label)}</a>
-            ${toggle}
-          </div>
-          ${sub}
-        </div>
-      `;
-  };
-  const mobile =
-    navigation.map((item) => mobileItem(item)).join("") +
-    mobileItem(supportNav, "mobile-nav-group-support");
-  $("#mobile-nav").innerHTML = mobile;
+  $("#primary-nav").innerHTML = `<ul>${menuItems(navigation, "bar", "nav-item")}</ul>`;
+  $("#mobile-nav").innerHTML = `<ul class="fold-menu">${menuItems([...navigation, supportNav], "menu", "fold-item")}</ul>${addressBlock()}`;
 }
 
 function renderFooter() {
-  const footerCol = (item) => `
-      <div class="footer-col">
-        <h3><a href="${esc(item.href)}">${esc(item.label)}</a></h3>
-        ${
-          item.children
-            ? `<ul>${item.children.map((c) => `<li><a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join("")}</ul>`
-            : ""
-        }
-      </div>
-    `;
-  const cols = navigation.map(footerCol).join("") + footerCol(supportNav);
   $("#site-footer").innerHTML = `
-    <div class="footer-inner">
+    <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="footer-brand-identity">
-          <img class="footer-coa" src="assets/images/kazembe/identity/coat-of-arms.webp" alt="Mwata Kazembe Coat of Arms" width="44" height="44" loading="lazy">
-          <div>
-            <strong>Mwata Kazembe Kingdom</strong>
-            <p class="footer-tagline">${esc(siteMeta.tagline)}</p>
-          </div>
-        </div>
-        <p>${esc(siteMeta.location)}</p>
+        <a class="footer-identity" href="#home">
+          <img src="assets/images/kazembe/identity/flag.webp" alt="" width="124" height="93" loading="lazy">
+          <strong>Mwata Kazembe Kingdom</strong>
+        </a>
+        <p>${esc(siteMeta.openingStatement)}</p>
       </div>
-      <div class="footer-grid">${cols}</div>
+      <nav class="footer-nav" aria-label="Footer"><ul class="fold-menu">${menuItems([...navigation, supportNav], "foot", "fold-item")}</ul></nav>
+      <div class="footer-contact">
+        ${addressBlock()}
+        <div class="footer-social">${socialIcons()}</div>
+      </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} Mwata Kazembe Kingdom</span>
         <a href="assets/ATTRIBUTION.md">Image and source attribution</a>
+        <button type="button" id="back-to-top" class="back-to-top">To top ${icon("up")}</button>
       </div>
     </div>
   `;
-
-  if (!document.getElementById("back-to-top")) {
-    const btn = document.createElement("button");
-    btn.id = "back-to-top";
-    btn.className = "back-to-top";
-    btn.type = "button";
-    btn.setAttribute("aria-label", "Back to top");
-    btn.textContent = "↑";
-    document.body.appendChild(btn);
-  }
 }
 
 function renderHome() {
-  $("#page-home").innerHTML = homePageHtml();
+  const page = $("#page-home");
+  page.innerHTML = homePageHtml();
+  bindHeroSlider(page);
 }
 function renderMwata() {
   const past = kings
@@ -268,7 +261,7 @@ function renderMwata() {
     .map(
       (s) => `
       <article class="symbol-card">
-        ${s.image || s.verified ? cardImage("", s.title, s.title, "mutomboko-dance-2017-01") : cardImage("", s.title, "Symbol")}
+        ${cardImage(s.src, s.alt, s.title, s.imageCreditId)}
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.description)}</p>
       </article>
@@ -277,37 +270,25 @@ function renderMwata() {
     .join("");
 
   $("#page-mwata").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="page-hero-bg" style="background-image:url('${esc(mwataProfile.image)}')"></div>
-      <div class="container page-hero-content">
-        <p class="eyebrow">The Mwata</p>
-        <h1>Office of the Mwata Kazembe</h1>
-        <p>The centre of our authority, our continuity, our ceremony, and our public leadership.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "The Mwata",
+      title: "Office of the Mwata Kazembe",
+      deck: "The centre of our authority, our continuity, our ceremony, and our public leadership.",
+      crumb: "The Mwata"
+    })}
     <div class="container page-body">
       <section class="subsection" id="mwata-office">
         ${sectionHead("The Royal Seat", "His Royal Highness Mwata Kazembe")}
-        <div class="profile-layout">
-          <figure class="profile-portrait credited-figure">
-            <div class="figure-media has-hover-credit">
-              <img src="${esc(getCreditById("hero-home-portrait")?.src || mwataProfile.image)}" alt="${esc(mwataProfile.name)}" data-credit-id="hero-home-portrait">
-              <span class="hover-credit">${esc(getCreditById("hero-home-portrait")?.creditLine || "")}</span>
-            </div>
-            ${creditCaption("hero-home-portrait")}
-          </figure>
-          <div>
-            <h3>${esc(mwataProfile.title)}, ${esc(mwataProfile.name)}</h3>
-            <p><strong>Reign:</strong> ${esc(mwataProfile.reign)}</p>
-            <p>${esc(mwataProfile.role)}</p>
-            <ul>${mwataProfile.biography.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-          </div>
-        </div>
+        <h3>${esc(mwataProfile.title)}, ${esc(mwataProfile.name)}</h3>
+        <p><strong>Reign:</strong> ${esc(mwataProfile.reign)}</p>
+        <p>${esc(mwataProfile.role)}</p>
+        <ul>${mwataProfile.biography.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
       </section>
       <section class="subsection accordion-block" id="mwata-household">
         <button class="accordion-trigger" type="button" aria-expanded="false">Royal Household</button>
         <div class="accordion-panel"><p>The Royal Household comprises the palace officers, regalia custodians, and protocol staff at Ichota and the royal compound. Formal inquiries regarding royal household matters are directed to the Royal Protocol Office.</p></div>
       </section>
+      ${lineageSectionHtml()}
       <section class="subsection" id="mwata-past">
         ${sectionHead("Continuity of Power", "Past Mwatas")}
         <div class="table-wrap">
@@ -378,13 +359,12 @@ function renderClans() {
     .join("");
 
   $("#page-clans").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Clans & People</p>
-        <h1>${esc(clansIntroduction.title)}</h1>
-        <p>${esc(clansIntroduction.deck)}</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Clans & People",
+      title: clansIntroduction.title,
+      deck: clansIntroduction.deck,
+      crumb: "Clans"
+    })}
     <div class="container page-body">
       <section class="subsection" id="clans-roles">
         ${sectionHead("Custodians of identity", "Clan roles in the kingdom")}
@@ -864,13 +844,12 @@ function renderGovernance() {
     .join("");
 
   $("#page-governance").innerHTML = `
-    <div class="page-hero page-hero-compact page-hero-governance">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Governance</p>
-        <h1>Royal Governance and Administration</h1>
-        <p>Our Mwata presides over two councils, the judiciary of Baluunda and the Council of Chiefs, alongside our court, land, protocol, and public administration.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Governance",
+      title: "Royal Governance and Administration",
+      deck: "Our Mwata presides over two councils, the judiciary of Baluunda and the Council of Chiefs, alongside our court, land, protocol, and public administration.",
+      crumb: "Governance"
+    })}
     <div class="container page-body">
       ${councilChartHtml()}
       <section class="subsection" id="gov-offices">
@@ -1000,26 +979,14 @@ function renderKingdom() {
     .join("");
 
   $("#page-kingdom").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Heritage & Culture</p>
-        <h1>Our Heritage and Culture</h1>
-        <p>How we made a state on the Luapula, our line of Mwatas, our Umutomboko, our sacred places, our museum, and our visual record.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Heritage & Culture",
+      title: "Our Heritage and Culture",
+      deck: "How we made a state on the Luapula, our line of Mwatas, our Umutomboko, our sacred places, our museum, and our visual record.",
+      crumb: "Heritage"
+    })}
     <div class="container page-body">
-      <section class="subsection heritage-hub" id="heritage-hub" aria-label="Heritage sections">
-        <div class="heritage-hub-grid">
-          <a class="heritage-hub-link" href="#kingdom-chapters">History &amp; State Formation</a>
-          <a class="heritage-hub-link" href="#kingdom-timeline">The Ruler Line</a>
-          <a class="heritage-hub-link" href="#mutomboko">Umutomboko Ceremony</a>
-          <a class="heritage-hub-link" href="#impembwe">Impembwe ya Keleka</a>
-          <a class="heritage-hub-link" href="#utumbolo">Utumbolo</a>
-          <a class="heritage-hub-link" href="#kingdom-built-heritage">Built Heritage</a>
-          <a class="heritage-hub-link" href="#museum">Royal Museum</a>
-          <a class="heritage-hub-link" href="#kingdom-gallery">Gallery</a>
-        </div>
-      </section>
+      ${glanceSectionHtml()}
       <section class="subsection" id="kingdom-chapters">
         ${sectionHead("State formation", "The Lunda-Kazembe Story")}
         <div class="history-grid">${chapters}</div>
@@ -1038,14 +1005,6 @@ function renderKingdom() {
             <p>Select a ruler to view the profile panel.</p>
           </aside>
         </div>
-      </section>
-      <section class="subsection" id="kingdom-map-ref">
-        <figure class="map-figure credited-figure">
-          <div class="figure-media">
-            <img src="${esc(getCreditById("places-kingdom-map-2007")?.src || royalMap.image)}" alt="Kazembe Kingdom map" data-credit-id="places-kingdom-map-2007">
-          </div>
-          ${creditCaption("places-kingdom-map-2007")}
-        </figure>
       </section>
       ${impembweSectionHtml()}
       ${utumboloSectionHtml()}
@@ -1143,14 +1102,12 @@ function renderMutomboko() {
     .join("");
 
   $("#page-mutomboko").innerHTML = `
-    <div class="page-hero page-hero-mutomboko">
-      <div class="page-hero-bg" style="background-image:url('${esc(siteMeta.ceremonyImage)}')"></div>
-      <div class="container page-hero-content">
-        <p class="eyebrow">State Ceremony</p>
-        <h1>Umutomboko, the Dance of Conquest</h1>
-        <p>Our ceremonial power, our identity, and our unity at Mwansabombwe.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "State Ceremony",
+      title: "Umutomboko, the Dance of Conquest",
+      deck: "Our ceremonial power, our identity, and our unity at Mwansabombwe.",
+      crumb: "Umutomboko"
+    })}
     <div class="container page-body">
       <section class="subsection" id="mutomboko-meaning">
         ${sectionHead("Ceremonial Protocol", "Meaning of Mutomboko")}
@@ -1208,13 +1165,12 @@ function renderDevelopment() {
   `;
 
   $("#page-development").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Kingdom Development</p>
-        <h1>Development & Public Life</h1>
-        <p>Our work in agriculture, fisheries, water, tourism, youth, business, and the building of our communities.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Kingdom Development",
+      title: "Development & Public Life",
+      deck: "Our work in agriculture, fisheries, water, tourism, youth, business, and the building of our communities.",
+      crumb: "Development"
+    })}
     <div class="container page-body">
       <div class="pillar-grid pillar-grid-page">${pillars}</div>
       ${water}
@@ -1223,18 +1179,20 @@ function renderDevelopment() {
 }
 
 function renderNewsroom() {
-  const filters = newsCategories
-    .map((c) => `<button type="button" class="filter-btn ${c === "all" ? "active" : ""}" data-filter="${esc(c)}">${esc(c === "all" ? "All" : c)}</button>`)
-    .join("");
+  const filters = ["all", ...new Set(newsItems.map((n) => n.category))]
+    .map((c) => ({ id: c, label: c === "all" ? "All" : c, count: c === "all" ? newsItems.length : newsItems.filter((n) => n.category === c).length }));
 
   const items = newsItems
     .map(
       (n) => `
       <article class="news-card" data-category="${esc(n.category)}">
-        <span class="comm-category">${esc(n.category)}</span>
-        <h3>${esc(n.title)}</h3>
-        <time>${esc(n.date)}</time>
-        <p>${esc(n.excerpt)}</p>
+        ${newsPicture(n)}
+        <div class="news-card-body">
+          <span class="news-meta"><strong>${esc(n.category)}</strong> <span>${esc(n.date)}</span></span>
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.excerpt)}</p>
+          ${n.href && !n.href.startsWith("#news") ? readMore(n.href, "Read more") : ""}
+        </div>
       </article>
     `
     )
@@ -1267,19 +1225,14 @@ function renderNewsroom() {
     .join("");
 
   $("#page-newsroom").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Newsroom</p>
-        <h1>Royal Notices and Public Affairs</h1>
-        <p>Statements, news, speeches, events, and publications from the Kingdom.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Newsroom",
+      title: "Royal Notices and Public Affairs",
+      deck: "Statements, news, speeches, events, and publications from the Kingdom.",
+      crumb: "Newsroom"
+    })}
     <div class="container page-body">
-      <div class="news-tools">
-        <label class="search-label" for="news-search">Search publications and news</label>
-        <input id="news-search" type="search" placeholder="Search by title or category" aria-label="Search news">
-        <div class="filter-row" id="news-filters">${filters}</div>
-      </div>
+      ${filterBar({ searchId: "news-search", searchLabel: "Search the news", filterId: "news-filters", filters, active: "all", noun: "notice" })}
       <div class="news-grid" id="news-grid">${items}</div>
       <section class="subsection" id="publications">
         ${sectionHead("Publications", "Kingdom Publications")}
@@ -1299,25 +1252,38 @@ function renderContact() {
     .map(
       (o) => `
       <article class="contact-card">
-        <h3>${esc(o.label)}</h3>
-        <p>${esc(o.value)}</p>
-        ${o.email ? `<p><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>` : pendingNote("Direct inquiries to the Royal Protocol Office, Mwansabombwe.")}
+        <span class="contact-icon">${icon(o.icon)}</span>
+        <div>
+          <h3>${esc(o.label)}</h3>
+          <p>${esc(o.value)}</p>
+          ${o.email ? `<p><a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>` : ""}
+        </div>
       </article>
     `
     )
     .join("");
+  const direct = contactLines();
 
   $("#page-contact").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Contact</p>
-        <h1>Official Contact</h1>
-        <p>Royal office, media, events, and visitor inquiries.</p>
-      </div>
-    </div>
-    <div class="container page-body">
-      <p class="contact-location"><strong>Location:</strong> ${esc(siteMeta.location)}</p>
+    ${pageHero({
+      eyebrow: "Mwansabombwe, Luapula",
+      title: "Official Contact",
+      deck: "Royal office, media, events, and visitor inquiries.",
+      crumb: "Contact"
+    })}
+    <div class="container page-body contact-layout">
       <div class="contact-grid">${offices}</div>
+      <section class="contact-panel">
+        <h2>Visit the Royal Seat</h2>
+        <p class="contact-location">${esc(siteMeta.location)}</p>
+        ${direct.map((line) => `<p class="contact-direct">${line}</p>`).join("")}
+        <p>Direct inquiries to the Royal Protocol Office, Mwansabombwe.</p>
+        <p>Umutomboko is held on the ${esc(calendar.annualPattern.replace(/^L/, "l"))}. The next is expected ${esc(calendar.nextExpected)}. Confirm final arrangements through the Royal Protocol Office before travel.</p>
+        <p class="section-cta">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mwansabombwe%2C%20Luapula%20Province%2C%20Zambia" target="_blank" rel="noreferrer">See the map</a>
+          <a class="link-arrow" href="#mutomboko-visitor">Visitor guidance</a>
+        </p>
+      </section>
     </div>
   `;
 }
@@ -1326,13 +1292,13 @@ function renderContact() {
 
 function renderMuseum() {
   $("#page-museum").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Royal Museum</p>
-        <h1>Ancestral Regalia & Archives</h1>
-        <p>Preserving the physical heritage, sacred symbols, and documented history of the Lunda-Kazembe state.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Royal Museum",
+      title: "Ancestral Regalia & Archives",
+      deck: "Preserving the physical heritage, sacred symbols, and documented history of the Lunda-Kazembe state.",
+      crumb: "Royal Museum",
+      parent: { label: "Heritage", href: "#kingdom" }
+    })}
     <div class="container page-body">
       <section class="subsection">
         ${sectionHead("Royal Collection", "Sacred Regalia & Artifacts")}
@@ -1362,13 +1328,13 @@ let cart = [];
 
 function renderStore() {
   $("#page-store").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Kingdom Store</p>
-        <h1>Royal Heritage Store</h1>
-        <p>Acquire official publications, traditional textiles, and commemorative heritage collectables.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Kingdom Store",
+      title: "Royal Heritage Store",
+      deck: "Acquire official publications, traditional textiles, and commemorative heritage collectables.",
+      crumb: "Heritage Store",
+      parent: { label: "Support", href: "#donations" }
+    })}
     <div class="container page-body">
       <section class="subsection">
         <div class="store-header-bar">
@@ -1377,7 +1343,7 @@ function renderStore() {
             <p class="store-header-note">All proceeds support historical preservation and Mwansabombwe community projects.</p>
           </div>
           <button type="button" class="cart-toggle-btn" id="cart-toggle-btn">
-            <span>🛒 View Cart</span>
+            <span>View cart</span>
             <span class="cart-badge" id="cart-badge-count">0</span>
           </button>
         </div>
@@ -1572,8 +1538,8 @@ function openOrderEnquiry() {
         <li><strong>Total listed: $${total.toFixed(2)}</strong></li>
       </ul>
       <div class="kingdom-modal-actions">
-        <button type="button" id="enquiry-close" class="btn-add-cart btn-compact">Close</button>
-        <button type="button" id="enquiry-copy" class="btn-checkout btn-compact">Copy List</button>
+        <button type="button" id="enquiry-close" class="btn btn-quiet">Close</button>
+        <button type="button" id="enquiry-copy" class="btn">Copy List</button>
       </div>
       <p class="is-fine" id="enquiry-status" role="status"></p>
     </div>
@@ -1594,13 +1560,12 @@ function openOrderEnquiry() {
 
 function renderDonations() {
   $("#page-donations").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Support & Philanthropy</p>
-        <h1>Donations & Support</h1>
-        <p>Partner with the Kingdom in cultural preservation, heritage archives, and education development.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Support & Philanthropy",
+      title: "Donations & Support",
+      deck: "Partner with the Kingdom in cultural preservation, heritage archives, and education development.",
+      crumb: "Support"
+    })}
     <div class="container page-body">
       <section class="subsection">
         ${sectionHead("Invest in Heritage", "Philanthropic Tiers")}
@@ -1642,13 +1607,13 @@ function renderDonations() {
 
 function renderMembership() {
   $("#page-membership").innerHTML = `
-    <div class="page-hero page-hero-compact">
-      <div class="container page-hero-content">
-        <p class="eyebrow">Supporters</p>
-        <h1>Supporter Certificate</h1>
-        <p>Create a commemorative certificate to celebrate your support for our heritage.</p>
-      </div>
-    </div>
+    ${pageHero({
+      eyebrow: "Supporters",
+      title: "Supporter Certificate",
+      deck: "Create a commemorative certificate to celebrate your support for our heritage.",
+      crumb: "Supporter Certificate",
+      parent: { label: "Support", href: "#donations" }
+    })}
     <div class="container page-body">
       <div class="membership-layout">
         <div class="membership-form-wrap">
@@ -1735,7 +1700,7 @@ function bindMembershipEvents() {
     const certHtml = `
       ${cardHtml}
       <button type="button" class="cert-print-btn" id="cert-print-btn">
-        🖨 Print Certificate
+        Print certificate
       </button>
     `;
     
@@ -1884,16 +1849,10 @@ function bindMembershipEvents() {
   });
 }
 
-const HOME_ANCHORS = new Set([
-  "official-notices",
-  "kingdom-glance",
-  "kingdom-figures",
-  "kingdom-pathways",
-  "mwata-lineage",
-  "mutomboko-feature",
-  "royal-news",
-  "support-kingdom"
-]);
+const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-agencies"]);
+
+// Sections that moved off the home page, so links shared earlier still arrive.
+const MOVED_ANCHORS = { "mutomboko-feature": "mutomboko", "mutomboko-journey": "mutomboko-program", "support-kingdom": "donations", "heritage-hub": "kingdom" };
 
 const GOVERNANCE_ANCHORS = new Set([
   "council",
@@ -1911,15 +1870,17 @@ const GOVERNANCE_ANCHORS = new Set([
 
 function pageFromHash(hash) {
   if (!hash || hash === "home") return "home";
+  if (MOVED_ANCHORS[hash]) return pageFromHash(MOVED_ANCHORS[hash]);
   // Explicit home-section anchors win over the broad prefix checks below
-  // (e.g. #kingdom-glance is a home section, not the Kingdom page).
+  // (e.g. #kingdom-figures is a home section, not the Heritage page).
   if (HOME_ANCHORS.has(hash)) return "home";
   if (hash.startsWith("clans") || hash === "royal-family") return "clans";
   // Roster sections of the governance page. Without these, #spiritual-system
   // and #sub-chiefs fall through to the home page, and #mwata-cabinet is
   // caught by the Mwata rule below, so a link to a roster opens the wrong page.
   if (GOVERNANCE_ANCHORS.has(hash) || hash.startsWith("gov")) return "governance";
-  if (hash.startsWith("mwata") && hash !== "mwata-lineage") return "mwata";
+  if (/^mwata-\d+$/.test(hash)) return "kingdom"; // founding ruler profiles
+  if (hash.startsWith("mwata")) return "mwata";
   if (hash.startsWith("kingdom") || hash === "early-mwatas" || hash === "impembwe" || hash === "utumbolo") return "kingdom";
   if (hash.startsWith("mutomboko")) return "mutomboko";
   if (hash.startsWith("dev") || hash === "development-public") return "development";
@@ -1952,6 +1913,37 @@ const pageRenderers = {
 
 const renderedPages = new Set();
 
+// Long reading pages carry a contents list beside the text. The Mwata's page
+// also carries His portrait, set across the title band.
+const CONTENTS_PAGES = new Set(["mwata", "clans", "governance", "kingdom", "mutomboko"]);
+
+function addContents(root, pageId) {
+  const body = $(".page-body", root);
+  const links = $$(":scope > .subsection[id]", body)
+    .map((section) => ({ id: section.id, label: $("h2, .accordion-trigger", section)?.textContent.trim() }))
+    .filter((l) => l.label);
+  const portrait = getCreditById("hero-home-portrait");
+  const layout = document.createElement("div");
+  layout.className = "container page-layout";
+  layout.innerHTML = `
+    <aside class="page-side">
+      ${
+        pageId === "mwata"
+          ? `<figure class="side-portrait"><img src="${esc(portrait.src)}" alt="${esc(portrait.altText)}"><figcaption>${esc(portrait.creditLine)}</figcaption></figure>`
+          : ""
+      }
+      <nav class="page-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>${links.map((l) => `<li><a href="#${esc(l.id)}">${esc(l.label)}</a></li>`).join("")}</ul>
+      </nav>
+    </aside>
+  `;
+  body.before(layout);
+  body.classList.remove("container");
+  layout.append(body);
+  root.classList.toggle("has-portrait", pageId === "mwata");
+}
+
 // Sections are rendered on first visit, so each address carries only its own
 // content rather than a hidden copy of the whole site.
 function ensureRendered(pageId) {
@@ -1959,6 +1951,7 @@ function ensureRendered(pageId) {
   renderedPages.add(pageId);
   pageRenderers[pageId]();
   const root = $(`#page-${pageId}`);
+  if (CONTENTS_PAGES.has(pageId)) addContents(root, pageId);
   useRealLinks(root);
   bindAccordions(root);
   if (pageId === "newsroom") bindNewsFilters();
@@ -1979,8 +1972,9 @@ function useRealLinks(root) {
 }
 
 function urlForHash(hash) {
-  const pageId = pageFromHash(hash);
-  return pagePath(pageId) + (hash && hash !== pageId ? `#${hash}` : "");
+  const target = MOVED_ANCHORS[hash] || hash;
+  const pageId = pageFromHash(target);
+  return pagePath(pageId) + (target && target !== pageId ? `#${target}` : "");
 }
 
 /** Page id for a site path, or null when the path is not one of our pages. */
@@ -1997,28 +1991,25 @@ function updateHead(pageId) {
   $('link[rel="canonical"]')?.setAttribute("href", pageUrl(pageId));
 }
 
+// Pages reached through another section's menu light up that section.
+const SECTION_OF = { museum: "kingdom", store: "donations", membership: "donations" };
+
 function showPage(pageId) {
   ensureRendered(pageId);
   updateHead(pageId);
   $$(".page").forEach((p) => p.classList.toggle("active", p.dataset.page === pageId));
-  $$("[data-nav]").forEach((el) => {
-    if (el.dataset.nav) el.classList.toggle("is-active", el.dataset.nav === pageId);
-  });
+  const section = SECTION_OF[pageId] || pageId;
+  $$("[data-nav]").forEach((el) => el.classList.toggle("is-active", el.dataset.nav === section));
   document.body.dataset.page = pageId;
   closeMobileDrawer();
-  // Instant jump: the page cross-fade in initPageMotion covers the swap, and
-  // scroll-triggered reveals must be created from the top of the new page.
-  // Both the inline override and behavior:"instant" are needed to beat the
-  // global `scroll-behavior: smooth` — a smooth scroll left in flight gets
-  // cancelled by ScrollTrigger.refresh(), stranding the page mid-scroll.
+  // Instant jump: the page fade covers the swap. Both the inline override and
+  // behavior:"instant" are needed to beat the global `scroll-behavior: smooth`.
   const rootStyle = document.documentElement.style;
   const prevScrollBehavior = rootStyle.scrollBehavior;
   rootStyle.scrollBehavior = "auto";
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   rootStyle.scrollBehavior = prevScrollBehavior;
-  initPageMotion(pageId);
-  if (pageId === "home") initInteractions();
-  if (pageId === "governance") initCouncilChart();
+  initPageMotion($(`#page-${pageId}`));
 }
 
 // Anchors kept alive after the repeated governance accordion was removed, so
@@ -2094,24 +2085,26 @@ function resolvePageFromLocation() {
   openPage(pageId, hash);
 }
 
-function closeMobileDrawer() {
+function setMenu(open) {
+  document.documentElement.classList.toggle("menu-open", open);
   const drawer = $("#mobile-drawer");
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
-  $("#menu-toggle").setAttribute("aria-expanded", "false");
-  document.body.style.overflowX = "";
+  drawer.inert = !open;
+  const toggle = $("#menu-toggle");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 }
 
-function openMobileDrawer() {
-  const header = document.getElementById("site-header");
-  const headerBottom = header ? header.getBoundingClientRect().bottom : 72;
-  document.documentElement.style.setProperty("--drawer-top", headerBottom + "px");
-  const drawer = $("#mobile-drawer");
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden", "false");
-  $("#menu-toggle").setAttribute("aria-expanded", "true");
-  document.body.style.overflowX = "hidden";
+const closeMobileDrawer = () => setMenu(false);
+
+/** Opens one group of a menu and closes its neighbours. */
+function setGroup(item, open) {
+  if (open) $$(":scope > .is-open", item.parentElement).forEach((other) => other !== item && setGroup(other, false));
+  item.classList.toggle("is-open", open);
+  $(".nav-toggle", item).setAttribute("aria-expanded", String(open));
 }
+
+const closeDropdowns = (except = null) =>
+  $$(".site-top .nav-item.is-open").forEach((item) => item !== except && setGroup(item, false));
 
 function bindAccordions(root) {
   $$(".accordion-trigger", root).forEach((btn) => {
@@ -2132,34 +2125,41 @@ function bindNewsFilters() {
   function applyFilters() {
     const q = (search?.value || "").toLowerCase();
     const active = $(".filter-btn.active", $("#news-filters"))?.dataset.filter || "all";
+    let shown = 0;
+    // The lead story stands large only while the list is unfiltered.
+    grid.classList.toggle("has-lead", active === "all" && !q);
     cards.forEach((card) => {
       const cat = card.dataset.category;
       const text = card.textContent.toLowerCase();
       const matchCat = active === "all" || cat === active;
       const matchQ = !q || text.includes(q);
       card.hidden = !(matchCat && matchQ);
+      shown += card.hidden ? 0 : 1;
     });
+    $(".filter-total").textContent = `${shown} ${shown === 1 ? "notice" : "notices"}`;
   }
 
   $$(".filter-btn", $("#news-filters")).forEach((btn) => {
     btn.addEventListener("click", () => {
-      $$(".filter-btn", $("#news-filters")).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      $$(".filter-btn", $("#news-filters")).forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       applyFilters();
     });
   });
   search?.addEventListener("input", applyFilters);
+  applyFilters();
 }
 
 function bindNavigation() {
   document.addEventListener("click", (e) => {
-    // Mobile drawer: chevron toggles a section's sub-links without navigating.
-    const subToggle = e.target.closest(".mobile-sub-toggle");
-    if (subToggle) {
-      const expanded = subToggle.getAttribute("aria-expanded") === "true";
-      subToggle.setAttribute("aria-expanded", String(!expanded));
-      const panel = document.getElementById(subToggle.getAttribute("aria-controls"));
-      if (panel) panel.hidden = expanded;
+    // A chevron opens its group without leaving the page.
+    const toggle = e.target.closest(".nav-toggle");
+    const group = toggle?.parentElement;
+    closeDropdowns(group);
+    if (group) {
+      setGroup(group, !group.classList.contains("is-open"));
       return;
     }
 
@@ -2181,17 +2181,16 @@ function bindNavigation() {
   // popstate also fires for #anchor changes on the open page.
   window.addEventListener("popstate", resolvePageFromLocation);
 
-  $("#menu-toggle")?.addEventListener("click", () => {
-    if ($("#mobile-drawer").classList.contains("open")) closeMobileDrawer();
-    else openMobileDrawer();
-  });
-  $("#drawer-close")?.addEventListener("click", closeMobileDrawer);
-  $("#mobile-drawer")?.addEventListener("click", (e) => {
-    if (e.target === $("#mobile-drawer")) closeMobileDrawer();
-  });
+  $("#menu-toggle").addEventListener("click", () => setMenu(!document.documentElement.classList.contains("menu-open")));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && $("#mobile-drawer")?.classList.contains("open")) {
+    if (e.key !== "Escape") return;
+    const open = $(".site-top .nav-item.is-open");
+    if (open) {
+      setGroup(open, false);
+      $(".nav-toggle", open).focus();
+    } else if (document.documentElement.classList.contains("menu-open")) {
       closeMobileDrawer();
+      $("#menu-toggle").focus();
     }
   });
 }
@@ -2200,6 +2199,8 @@ function bindVideoEmbeds() {
   // Click-to-load (lazy) facade: third-party video iframes are only injected on
   // user intent, so hidden pages never load external embeds.
   document.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-video]");
+    if (card) openVideo(card.dataset.video, card.dataset.videoTitle);
     const trigger = e.target.closest(".video-embed-play");
     if (!trigger) return;
     const wrap = trigger.closest(".video-embed");
@@ -2213,55 +2214,20 @@ function bindVideoEmbeds() {
   });
 }
 
-function bindBackToTop() {
-  const btn = document.getElementById("back-to-top");
-  if (!btn) return;
-  window.addEventListener("scroll", () => {
-    btn.classList.toggle("is-visible", window.scrollY > 400);
-  }, { passive: true });
-  btn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function openVideo(src, title) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "video-dialog";
+  dialog.setAttribute("aria-label", title);
+  dialog.innerHTML = `
+    <button type="button" class="video-dialog-close" aria-label="Close video">${icon("close")}</button>
+    <iframe src="${esc(src)}?autoplay=1" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  `;
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog || e.target.closest(".video-dialog-close")) dialog.close();
   });
-}
-
-const councilMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function playCouncilChart(chart) {
-  if (chart.dataset.animated === "true") return;
-  chart.dataset.animated = "true";
-  if (!window.gsap || councilMotionQuery.matches) return; // chart is visible by default
-
-  const q = (sel) => Array.from(chart.querySelectorAll(sel));
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  tl.from(chart.querySelectorAll(".node-root"), { autoAlpha: 0, y: 18, scale: 0.96, duration: 0.6, clearProps: "transform,opacity,visibility" })
-    .from(q("[data-chart-rail]"), { scaleY: 0, transformOrigin: "top center", duration: 0.4, stagger: 0.12, clearProps: "transform" }, "-=0.2")
-    .from(chart.querySelectorAll(".node-branch"), { autoAlpha: 0, y: 22, duration: 0.5, stagger: 0.12, clearProps: "transform,opacity,visibility" }, "-=0.45")
-    .from(chart.querySelectorAll(".chart-level-tier3 .chart-node"), { autoAlpha: 0, y: 22, duration: 0.5, stagger: 0.12, clearProps: "transform,opacity,visibility" }, "-=0.25")
-    .from(q("[data-chart-seat]"), { autoAlpha: 0, y: 16, duration: 0.42, stagger: 0.08, clearProps: "transform,opacity,visibility" }, "-=0.2")
-    .from(chart.querySelectorAll(".chart-level-support .chart-node"), { autoAlpha: 0, y: 22, duration: 0.5, stagger: 0.09, clearProps: "transform,opacity,visibility" }, "-=0.1");
-}
-
-function initCouncilChart() {
-  const chart = document.querySelector("[data-council-chart]");
-  if (!chart || chart.dataset.observed === "true") return;
-  chart.dataset.observed = "true";
-
-  if (!window.gsap || councilMotionQuery.matches) {
-    chart.dataset.animated = "true";
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        playCouncilChart(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.18 }
-  );
-  observer.observe(chart);
+  dialog.addEventListener("close", () => dialog.remove());
+  dialog.showModal();
 }
 
 function init() {
@@ -2269,12 +2235,13 @@ function init() {
   renderNav();
   renderFooter();
   ["#utility-bar", "#site-header", "#mobile-nav", "#site-footer"].forEach((sel) => useRealLinks($(sel)));
+  setMenu(false);
   bindNavigation();
   bindCartEvents();
   bindVideoEmbeds();
-  bindBackToTop();
+  initSiteSearch({ openers: $$("[data-open-search]"), publishLinks: useRealLinks });
+  $("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   resolvePageFromLocation();
-  initInteractions();
 }
 
 init();

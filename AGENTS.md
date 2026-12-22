@@ -33,11 +33,16 @@ Open `http://localhost:8080/` in a browser.
 | `src/app.js` | Navigation, page routing, UI rendering |
 | `src/kingdom-data.js` | IA, copy, governance/home content; imports verified history from `data.js` |
 | `src/data.js` | Verified rulers, ceremony steps, routes, sources, calendar |
-| `src/styles.css` | Institutional design system |
+| `src/theme.css` | Shell (top bar, menus, footer), home page, shared cards, buttons, motion. Loads after `styles.css` |
+| `src/styles.css` | Colour, type and spacing tokens; layouts particular to one section |
+| `src/render-home.js`, `src/hero-slider.js` | Home page sections and the opening slides |
+| `src/page-parts.js` | Parts shared by inner pages: title band, filter bar, Kingdom at a Glance, ruler rail |
+| `src/icons.js` | Line icons, used as `icon("name")` |
+| `src/site-search.js` | Search panel; indexes the data files as the visitor types |
+| `tools/build-patterns.mjs` | Draws `assets/patterns/*.svg` (page ground, cloth, rosette, frieze) from the motifs of the arms and flag |
 | `src/mobile-editorial.js` | Mobile swipe track hints |
-| `src/motion.js` | GSAP motion layer: page transitions, hero entrances, parallax, scroll reveals |
-| `src/vendor/gsap.min.js` | GSAP 3.12.5 core |
-| `src/vendor/ScrollTrigger.min.js` | GSAP ScrollTrigger plugin (scroll-driven motion) |
+| `src/motion.js` | Scroll reveals, picture drift, contents-list marker, compact top bar. No libraries |
+| `src/vendor/`, `src/interaction-dna.*` | Not loaded by any page |
 
 ### Gotchas
 
@@ -47,4 +52,8 @@ Open `http://localhost:8080/` in a browser.
 - Must be served over HTTP (`file://` breaks ES modules).
 - Placeholder copy is marked **content required** where official kingdom text is not yet supplied.
 - Real images: `assets/images/` only for heroes; avoid `assets/generated/` on the public face except where clearly labeled.
+- Phone, email and social links have empty slots in `siteMeta` and `socialLinks` (`kingdom-data.js`). Fill in the value and the line or icon appears in the header, footer and Contact page.
+- Titles of long pages are listed under "On this page" by `addContents` in `app.js`; a new `.subsection` with an id and a heading joins the list by itself.
+- The Mwata's portrait in the governance chart must stay larger than any officer's card.
+- Home page tiles use small copies in `assets/images/kazembe/home/`; opening slides load their pictures one ahead.
 - Google Fonts from CDN; degrades to system fonts offline.

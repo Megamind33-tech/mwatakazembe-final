@@ -8,7 +8,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #0c1f3d;
+  background: radial-gradient(circle, #20308c 18%, rgba(32, 48, 140, 0.45) 75%), url(../assets/patterns/cloth.svg) center / 1200px, #20308c;
   gap: 1.5rem;
   overflow: hidden;
   transition: opacity 0.7s ease, visibility 0.7s ease;
@@ -46,7 +46,7 @@
 }
 
 .splash-msg {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -70,12 +70,12 @@
   color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.18em;
   font-weight: 500;
-  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .splash-msg[data-i="2"] {
   font-size: clamp(1rem, 3.5vw, 1.25rem);
-  color: #c8a85a;
+  color: #e3b64e;
 }
 
 /* Progress bar */
@@ -85,7 +85,7 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: #b5291c;
+  background: #e3b64e;
   transition: width 0.25s ease;
 }
 

@@ -1,28 +1,29 @@
 /* Mwata Kazembe Kingdom — Institutional Design System */
 
 :root {
-  --royal-blue: #405f8f;
-  --royal-blue-mid: #355280;
-  --ceremonial-red: #f71932;
-  --oxblood: #4a0404;
-  --ivory: #f4f0e6;
-  --parchment: #e8e0d0;
-  --ink: #121212;
-  --bronze: #9a7b4f;
-  --river: #3d6b7a;
-  --stone: #4a4f57;
+  /* The Kingdom's blue, deepened from the field of the arms, with ceremonial
+     gold as the second colour. Red is kept for the flag stripe and the seal. */
+  --royal-blue: #20308c;
+  --royal-blue-mid: #18256f;
+  --night: #161f63;
+  --gold: #d3a13a;
+  --gold-text: #876310;
+  --flag-red: #d9121f;
+  --ivory: #f5f6fc;
+  --parchment: #eceef8;
+  --ink: #2e2e2e;
+  --stone: #5b5d6b;
   --white: #ffffff;
-  --surface: #faf9f6;
-  --border: rgba(12, 31, 61, 0.12);
-  --shadow: 0 8px 28px rgba(12, 31, 61, 0.06);
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
-  --header-h: 72px;
-  --utility-h: 36px;
-  --container: min(1200px, 92vw);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --hero-object-position-desktop: center 18%;
-  --hero-object-position-mobile: center top;
+  --surface: #fbfbfd;
+  --border: #e2e3ee;
+  --shadow: 0 4px 18px rgba(18, 18, 57, 0.07);
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 6px;
+  --utility-h: 50px;
+  --header-h: 57px;
+  --gutter: clamp(24px, 3.66vw, 53px);
+  --container: 1416px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -35,7 +36,7 @@ html {
   scroll-behavior: smooth;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  
 }
 
 body {
@@ -43,7 +44,7 @@ body {
   padding-top: var(--header-h);
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
@@ -75,13 +76,13 @@ a {
 }
 
 a:hover {
-  color: var(--ceremonial-red);
+  color: var(--gold-text);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 700;
   line-height: 1.15;
   color: var(--royal-blue);
@@ -104,410 +105,14 @@ h3 {
 
 /* Consistent keyboard focus ring for every interactive element */
 :focus-visible {
-  outline: 2px solid var(--ceremonial-red);
+  outline: 2px solid var(--gold-text);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
 /* On dark / royal-blue grounds a red ring is low-contrast — use a light one */
-.site-header :focus-visible,
-.utility-bar :focus-visible,
-.site-footer :focus-visible,
-.visit-cta-panel :focus-visible,
-.royal-hero :focus-visible,
 .kingdom-modal :focus-visible {
   outline-color: var(--white);
-}
-
-/* Utility bar — ceremonial red: social / contact links */
-.utility-bar {
-  background: var(--ceremonial-red);
-  color: var(--white);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  min-height: var(--utility-h);
-}
-
-.utility-inner {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0.45rem 4vw;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.utility-bar a {
-  color: rgba(255, 255, 255, 0.92);
-  text-decoration: none;
-  text-transform: uppercase;
-  font-weight: 600;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-}
-
-.utility-bar a:hover {
-  color: var(--white);
-}
-
-.utility-left {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.utility-right {
-  display: flex;
-  gap: 1rem;
-}
-
-/* Header — royal blue: coat of arms, brand, navigation */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 300;
-  background: var(--royal-blue);
-  border-bottom: 5px solid var(--white);
-  box-shadow: 0 2px 16px rgba(12, 31, 61, 0.18);
-}
-
-.header-inner {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0.65rem clamp(16px, 4vw, 24px);
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: var(--header-h);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: inherit;
-  flex-shrink: 0;
-  min-width: 0;
-}
-
-.brand:hover {
-  color: inherit;
-}
-
-/* Coat of arms in header — no border/box, transparent background preserved */
-.brand-coat-of-arms {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: block;
-}
-
-/* Fallback text mark (hidden when image loads) */
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  background: var(--royal-blue);
-  color: var(--bronze);
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1rem;
-  border: 1px solid var(--bronze);
-  flex-shrink: 0;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-text strong {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  color: var(--white);
-}
-
-.brand-text span {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--bronze);
-  font-weight: 600;
-}
-
-.primary-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-  margin-left: auto;
-  flex-wrap: wrap;
-}
-
-.nav-item {
-  position: relative;
-}
-
-.nav-item > a {
-  display: block;
-  padding: 0.5rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  color: var(--ivory);
-}
-
-.nav-item > a.is-active,
-.nav-item:hover > a {
-  color: var(--white);
-}
-
-.nav-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 220px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  padding: 0.5rem 0;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(6px);
-  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
-  z-index: 50;
-}
-
-.nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.nav-dropdown a {
-  display: block;
-  padding: 0.45rem 1rem;
-  font-size: 0.85rem;
-  text-decoration: none;
-  color: var(--ink);
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 500;
-}
-
-.nav-dropdown a:hover {
-  background: var(--ivory);
-  color: var(--ceremonial-red);
-}
-
-/* Support the Kingdom — engagement layer, held apart from the institutional nav */
-.nav-item-support {
-  margin-left: 0.35rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid rgba(244, 240, 230, 0.28);
-}
-
-.nav-item-support > a {
-  color: var(--white);
-  border: 1px solid rgba(244, 240, 230, 0.5);
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
-}
-
-.nav-item-support > a.is-active,
-.nav-item-support:hover > a {
-  background: var(--ceremonial-red);
-  border-color: var(--ceremonial-red);
-  color: var(--white);
-}
-
-.nav-item-support .nav-dropdown {
-  left: auto;
-  right: 0;
-}
-
-.menu-toggle {
-  display: none;
-  margin-left: auto;
-  background: var(--white);
-  color: var(--royal-blue);
-  border: none;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.menu-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.menu-bars span {
-  width: 18px;
-  height: 2px;
-  background: currentColor;
-}
-
-/* Mobile drawer — full-width dropdown below sticky header */
-.mobile-drawer {
-  position: fixed;
-  top: var(--drawer-top, var(--header-h));
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(12, 31, 61, 0.45);
-  z-index: 200;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s var(--ease), visibility 0.25s;
-}
-
-.mobile-drawer.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.mobile-drawer-panel {
-  position: relative;
-  width: 100%;
-  max-height: calc(100vh - var(--drawer-top, var(--header-h)));
-  background: var(--white);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  transform: translateY(-8px);
-  opacity: 0;
-  transition: transform 0.28s var(--ease), opacity 0.28s var(--ease);
-  box-shadow: 0 8px 32px rgba(12, 31, 61, 0.18);
-}
-
-.mobile-drawer.open .mobile-drawer-panel {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.drawer-close {
-  position: absolute;
-  top: 0.75rem;
-  right: 1rem;
-  background: none;
-  border: 1px solid var(--border);
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1;
-  color: var(--stone);
-  border-radius: 3px;
-  z-index: 1;
-}
-
-.mobile-nav {
-  padding: 3.25rem clamp(16px, 4vw, 24px) 1.5rem;
-}
-
-.mobile-nav-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-
-.mobile-nav-top {
-  display: block;
-  flex: 1 1 auto;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.7rem 0;
-  color: var(--royal-blue);
-  text-decoration: none;
-}
-
-/* Collapsible sub-menu toggle — a CSS chevron that flips when expanded */
-.mobile-sub-toggle {
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  color: var(--royal-blue);
-}
-
-.mobile-sub-toggle::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  margin-top: -3px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.2s var(--ease), margin-top 0.2s var(--ease);
-}
-
-.mobile-sub-toggle[aria-expanded="true"]::before {
-  margin-top: 3px;
-  transform: rotate(-135deg);
-}
-
-.mobile-sub {
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
-}
-
-.mobile-sub[hidden] {
-  display: none;
-}
-
-.mobile-sub a {
-  display: block;
-  padding: 0.5rem 0 0.5rem 0.75rem;
-  font-size: 0.9rem;
-  color: var(--stone);
-  text-decoration: none;
-}
-
-.mobile-nav-group {
-  margin-bottom: 0.5rem;
-}
-
-/* Support the Kingdom — separated engagement cluster in the mobile drawer */
-.mobile-nav-group-support {
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
-  border-top: 2px solid var(--ceremonial-red);
-}
-
-.mobile-nav-group-support .mobile-nav-top {
-  color: var(--ceremonial-red);
-}
-
-.mobile-nav-group-support .mobile-nav-row {
-  border-bottom-color: transparent;
-}
-
-.mobile-nav-group-support .mobile-sub-toggle {
-  color: var(--ceremonial-red);
 }
 
 /* Pages */
@@ -519,17 +124,6 @@ h3 {
   display: block;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 24px);
-}
-
-.container.narrow {
-  max-width: 780px;
-}
-
 .section {
   padding: 4rem 0;
 }
@@ -538,217 +132,13 @@ h3 {
   background: var(--white);
 }
 
-.eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--bronze);
-  margin: 0 0 0.5rem;
-}
-
-.section-head h2 {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  margin: 0 0 0.75rem;
-}
-
 .section-deck {
   max-width: 62ch;
   color: var(--stone);
   margin: 0 0 2rem;
 }
 
-.lead-statement {
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-  line-height: 1.5;
-  color: var(--royal-blue);
-  text-align: center;
-  margin: 0;
-}
-
-/* Hero */
-.royal-hero {
-  position: relative;
-  color: var(--white);
-}
-
-.royal-hero-split {
-  display: grid;
-  grid-template-columns: 1fr min(48%, 520px);
-  min-height: min(78vh, 720px);
-  background: var(--royal-blue);
-  align-items: stretch;
-}
-
-.royal-hero-split .hero-content {
-  position: relative;
-  z-index: 2;
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 36rem;
-}
-
-.royal-hero-split .hero-media {
-  position: relative;
-  min-height: 280px;
-  overflow: hidden;
-}
-
-.royal-hero-split .hero-media img {
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  object-fit: cover;
-  object-position: var(--hero-object-position-desktop);
-}
-
-.royal-hero-split .hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to left,
-    transparent 0%,
-    rgba(12, 31, 61, 0.15) 30%,
-    rgba(12, 31, 61, 0.45) 100%
-  );
-  pointer-events: none;
-}
-
-.hero-media {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--hero-object-position-desktop);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(12, 31, 61, 0.75) 0%,
-    rgba(12, 31, 61, 0.35) 50%,
-    rgba(12, 31, 61, 0.12) 100%
-  );
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 4rem 4vw 5rem;
-  max-width: 900px;
-}
-
-.hero-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: 1rem;
-}
-
-.royal-hero h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  color: var(--white);
-  margin: 0 0 1rem;
-  max-width: 16ch;
-}
-
-.hero-sub {
-  font-size: 1.05rem;
-  max-width: 52ch;
-  opacity: 0.92;
-  margin-bottom: 1.75rem;
-}
-
-.hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-  cursor: pointer;
-}
-
-.btn-primary {
-  background: var(--ceremonial-red);
-  color: var(--white);
-  border-color: var(--ceremonial-red);
-}
-
-.btn-primary:hover {
-  background: var(--oxblood);
-  color: var(--white);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--white);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--royal-blue);
-  border-color: var(--royal-blue);
-  font-size: 0.75rem;
-  padding: 0.5rem 1rem;
-}
-
-.link-arrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  color: var(--ceremonial-red);
-}
-
-.link-arrow::after {
-  content: " →";
-}
-
 /* Cards */
-.authority-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1.25rem;
-}
-
-.authority-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-}
 
 .card-media {
   aspect-ratio: 4/3;
@@ -771,28 +161,6 @@ h3 {
   letter-spacing: 0.08em;
 }
 
-.authority-card-body {
-  padding: 1.25rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.office-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--bronze);
-  margin: 0;
-}
-
-.authority-card h3 {
-  font-size: 1.25rem;
-  margin: 0;
-}
-
 /* Facts strip */
 .facts-strip {
   display: grid;
@@ -813,93 +181,15 @@ h3 {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--bronze);
+  color: var(--gold-text);
   margin-bottom: 0.35rem;
 }
 
 .fact-cell strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--white);
-}
-
-/* Governance panel */
-.governance-panel {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.gov-node {
-  background: var(--white);
-  border-left: 4px solid var(--ceremonial-red);
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-}
-
-.gov-node[data-tier="1"] {
-  border-left-color: var(--bronze);
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-blue-mid) 100%);
-  color: var(--ivory);
-}
-
-.gov-node[data-tier="1"] h3 {
-  color: var(--white);
-  font-size: 1.5rem;
-}
-
-.gov-tier {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0.7;
-}
-
-.gov-node h3 {
-  margin: 0.35rem 0 0.5rem;
-  font-size: 1.1rem;
-}
-
-/* Communications */
-.comm-grid,
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.comm-card,
-.news-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 1.25rem;
-}
-
-.comm-category {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--river);
-}
-
-.comm-card h3,
-.news-card h3 {
-  font-size: 1.1rem;
-  margin: 0.5rem 0;
-}
-
-.comm-card time,
-.news-card time {
-  font-size: 0.8rem;
-  color: var(--stone);
-}
-
-.is-placeholder {
-  border-style: dashed;
-  opacity: 0.92;
 }
 
 /* Pillars */
@@ -921,30 +211,11 @@ h3 {
 }
 
 /* Split feature */
-.split-feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.split-media img {
-  border: 1px solid var(--border);
-}
 
 .caption {
   font-size: 0.78rem;
   color: var(--stone);
   margin-top: 0.5rem;
-}
-
-.ceremony-stages {
-  padding-left: 1.1rem;
-  margin: 1rem 0;
-}
-
-.ceremony-stages li {
-  margin-bottom: 0.35rem;
 }
 
 /* History */
@@ -958,7 +229,7 @@ h3 {
   background: var(--white);
   border: 1px solid var(--border);
   padding: 1.25rem;
-  border-top: 3px solid var(--bronze);
+  border-top: 3px solid var(--gold-text);
 }
 
 .chapter-marker {
@@ -966,64 +237,10 @@ h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--ceremonial-red);
-}
-
-.triumph-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.triumph-card {
-  background: var(--royal-blue);
-  color: var(--ivory);
-  padding: 1.25rem;
-}
-
-.triumph-card h3 {
-  color: var(--white);
-  font-size: 1.1rem;
+  color: var(--gold-text);
 }
 
 /* Map */
-.map-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.map-figure {
-  margin: 0;
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 0.5rem;
-}
-
-.map-figure figcaption {
-  font-size: 0.78rem;
-  color: var(--stone);
-  padding: 0.75rem 0.5rem 0;
-}
-
-.map-aside ul {
-  padding-left: 1.1rem;
-}
-
-.agency-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 0.75rem;
-}
-
-.agency-list li {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 1rem;
-}
 
 .badge {
   display: inline-block;
@@ -1035,50 +252,7 @@ h3 {
   margin-top: 0.35rem;
 }
 
-.badge-required {
-  background: var(--parchment);
-  color: var(--ceremonial-red);
-  border: 1px dashed var(--ceremonial-red);
-}
-
 /* Page heroes */
-.page-hero {
-  position: relative;
-  background: var(--royal-blue);
-  color: var(--white);
-  padding: 3.5rem 0;
-}
-
-.page-hero-compact {
-  padding: 3rem 0;
-}
-
-.page-hero-mutomboko,
-.page-hero .page-hero-bg {
-  min-height: 280px;
-}
-
-.page-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.35;
-}
-
-.page-hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.page-hero h1 {
-  color: var(--white);
-  margin: 0.25rem 0 0.5rem;
-}
-
-.page-hero .eyebrow {
-  color: rgba(255, 255, 255, 0.88);
-}
 
 .page-body {
   padding: 2.5rem clamp(16px, 4vw, 24px) 4rem;
@@ -1088,18 +262,6 @@ h3 {
   margin-bottom: 3rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--border);
-}
-
-.profile-layout {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 2rem;
-}
-
-.profile-portrait figcaption {
-  font-size: 0.78rem;
-  color: var(--stone);
-  margin-top: 0.5rem;
 }
 
 .table-wrap {
@@ -1128,7 +290,7 @@ h3 {
 }
 
 .is-uncertain {
-  background: rgba(154, 123, 79, 0.08);
+  background: rgba(211, 161, 58, 0.09);
 }
 
 .confidence {
@@ -1143,19 +305,8 @@ h3 {
   gap: 1rem;
 }
 
-.gallery-placeholder {
-  min-height: 180px;
-  display: grid;
-  place-items: center;
-  background: var(--parchment);
-  color: var(--stone);
-  font-size: 0.85rem;
-  text-align: center;
-  padding: 1rem;
-}
-
 .ceremony-step {
-  border-left: 3px solid var(--ceremonial-red);
+  border-left: 3px solid var(--gold-text);
   padding: 0 0 1.25rem 1rem;
   margin-bottom: 1rem;
 }
@@ -1164,7 +315,7 @@ h3 {
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--bronze);
+  color: var(--gold-text);
 }
 
 .timeline-list {
@@ -1180,77 +331,16 @@ h3 {
 }
 
 .timeline-entry.is-current {
-  border-left: 4px solid var(--ceremonial-red);
+  border-left: 4px solid var(--gold-text);
 }
 
 .timeline-reign {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--river);
-}
-
-/* Accordions */
-.accordion-trigger {
-  width: 100%;
-  text-align: left;
-  background: var(--royal-blue);
-  color: var(--white);
-  border: none;
-  padding: 0.85rem 1rem;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-}
-
-.accordion-panel {
-  display: none;
-  padding: 1rem;
-  background: var(--ivory);
-  border: 1px solid var(--border);
-  border-top: none;
-}
-
-.accordion-panel.open {
-  display: block;
+  color: var(--gold-text);
 }
 
 /* Newsroom */
-.news-tools {
-  margin-bottom: 1.5rem;
-}
-
-.news-tools input {
-  width: 100%;
-  max-width: 400px;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid var(--border);
-  font: inherit;
-  margin: 0.5rem 0 1rem;
-}
-
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.filter-btn {
-  border: 1px solid var(--border);
-  background: var(--white);
-  padding: 0.4rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filter-btn.active {
-  background: var(--royal-blue);
-  color: var(--white);
-  border-color: var(--royal-blue);
-}
 
 .publication-grid {
   display: grid;
@@ -1288,7 +378,7 @@ h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--river);
+  color: var(--gold-text);
 }
 
 .archive-card h3 {
@@ -1307,10 +397,6 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1.25rem;
   margin-top: 1.75rem;
-}
-
-.media-figure-grid-3 {
-  margin-top: 1rem;
 }
 
 .media-figure {
@@ -1342,7 +428,7 @@ h3 {
 }
 
 .media-records-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   color: var(--royal-blue-mid);
   font-weight: 600;
@@ -1410,7 +496,7 @@ h3 {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--ceremonial-red);
+  background: var(--royal-blue);
   color: #fff;
   font-size: 1.2rem;
   padding-left: 4px;
@@ -1437,7 +523,7 @@ h3 {
 }
 
 .media-refs-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   color: var(--royal-blue-mid);
   margin: 1.5rem 0 0.75rem;
@@ -1455,7 +541,7 @@ h3 {
 .media-ref-list li {
   background: var(--white);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--river);
+  border-left: 3px solid var(--gold-text);
   padding: 1rem 1.1rem;
 }
 
@@ -1473,161 +559,9 @@ h3 {
   margin: 0.5rem 0 0;
 }
 
-/* Contact */
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.contact-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 1.25rem;
-}
-
-/* Footer */
-.site-footer {
-  background: var(--royal-blue);
-  color: var(--parchment);
-  padding: 3rem 0 1.5rem;
-  margin-top: 2rem;
-}
-
-.footer-inner {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 4vw;
-}
-
-.footer-brand strong {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  color: var(--white);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0;
-}
-
-.footer-col h3 {
-  font-size: 0.85rem;
-  margin: 0 0 0.5rem;
-}
-
-.footer-col h3 a,
-.footer-col ul a {
-  color: var(--parchment);
-  text-decoration: none;
-  font-size: 0.82rem;
-}
-
-.footer-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-col li {
-  margin-bottom: 0.25rem;
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding-top: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: space-between;
-  font-size: 0.8rem;
-}
-
-.footer-bottom a {
-  color: var(--bronze);
-}
-
-.section-cta {
-  margin-top: 1.5rem;
-}
-
 /* Responsive */
-@media (max-width: 960px) {
-  .primary-nav {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-  }
-
-  .split-feature,
-  .map-layout,
-  .profile-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .gov-node[data-tier="1"] {
-    grid-column: auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .brand-text strong {
-    font-size: 1rem;
-  }
-
-  .brand-text span {
-    display: none;
-  }
-
-  .header-inner {
-    gap: 0.75rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .royal-hero-split {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .royal-hero-split .hero-media {
-    order: -1;
-    max-height: 42vh;
-  }
-
-  .royal-hero-split .hero-media img {
-    object-position: var(--hero-object-position-mobile);
-  }
-
-  .royal-hero-split .hero-overlay {
-    background: linear-gradient(
-      to bottom,
-      transparent 30%,
-      rgba(12, 31, 61, 0.5) 100%
-    );
-  }
-
-  .royal-hero-split .hero-content {
-    max-width: none;
-  }
-}
 
 @media (max-width: 640px) {
-  .royal-hero {
-    min-height: auto;
-  }
-
-  .hero-ctas {
-    flex-direction: column;
-  }
-
-  .hero-ctas .btn {
-    width: 100%;
-  }
 
   .facts-strip {
     grid-template-columns: 1fr;
@@ -1635,13 +569,6 @@ h3 {
 }
 
 /* ——— Refinement: credits, motion, interactivity ——— */
-
-.hero-credit {
-  margin-top: 1rem;
-  font-size: 0.72rem;
-  opacity: 0.85;
-  letter-spacing: 0.04em;
-}
 
 .glance-media {
   margin-top: 2rem;
@@ -1698,7 +625,7 @@ h3 {
 }
 
 .figure-credit a {
-  color: var(--river);
+  color: var(--gold-text);
 }
 
 .has-hover-credit {
@@ -1736,45 +663,6 @@ h3 {
   padding: 0.35rem 0 0;
 }
 
-.reveal-block {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-}
-
-.reveal-block.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.story-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.story-chips {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.story-chip {
-  text-align: left;
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 0.85rem 1rem;
-  cursor: pointer;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.story-chip:hover,
-.story-chip:focus-visible {
-  border-color: var(--bronze);
-  box-shadow: var(--shadow);
-}
-
 .history-detail {
   background: var(--ivory);
   border: 1px solid var(--border);
@@ -1782,72 +670,12 @@ h3 {
   min-height: 220px;
 }
 
-.history-detail-placeholder {
-  color: var(--stone);
-  margin: 0;
-}
-
-.lineage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.lineage-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.lineage-card.is-current {
-  border-left: 4px solid var(--ceremonial-red);
-}
-
-.lineage-trigger {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 1rem;
-  cursor: pointer;
-  font: inherit;
-}
-
-.lineage-panel {
-  display: none;
-  padding: 0 1rem 1rem;
-}
-
-.lineage-card.open .lineage-panel {
-  display: block;
-}
-
 .lineage-reign {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--river);
+  color: var(--gold-text);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-}
-
-.verify-note {
-  font-size: 0.82rem;
-  color: var(--ceremonial-red);
-}
-
-.journey-shell {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.journey-rail {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  position: sticky;
-  top: calc(var(--header-h) + 1rem);
 }
 
 .journey-step {
@@ -1865,7 +693,7 @@ h3 {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--bronze);
+  color: var(--gold-text);
 }
 
 .journey-step.active {
@@ -1875,7 +703,7 @@ h3 {
 }
 
 .journey-step.active span {
-  color: var(--bronze);
+  color: var(--gold-text);
 }
 
 .journey-panel {
@@ -1887,21 +715,6 @@ h3 {
 
 .journey-panel.active {
   display: block;
-}
-
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.people-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-}
-
-.people-card-body {
-  padding: 1rem;
 }
 
 .premium-gallery .gallery-item {
@@ -1941,64 +754,9 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
   color: var(--royal-blue);
 }
 
-.visit-cta-panel {
-  background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-blue-mid) 100%);
-  color: var(--ivory);
-  padding: 2.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.visit-cta-panel .section-head h2,
-.visit-cta-panel .eyebrow {
-  color: var(--white);
-}
-
-.visit-cta-panel .section-deck {
-  color: var(--parchment);
-}
-
-.visit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
-}
-
-.visit-note {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
 /* Heritage & Culture hub — quick links to the section's sub-areas */
 .heritage-hub {
   padding-bottom: 0;
-}
-
-.heritage-hub-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.heritage-hub-link {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  color: var(--royal-blue-mid);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.heritage-hub-link:hover,
-.heritage-hub-link:focus-visible {
-  background: var(--royal-blue);
-  border-color: var(--royal-blue);
-  color: var(--white);
 }
 
 /* Baluunda — Judicial Council portrait cards */
@@ -2070,7 +828,7 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 }
 
 .baluunda-body h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.25;
   font-weight: 600;
@@ -2105,7 +863,7 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
   border-top: 1px solid var(--border);
   font-size: 0.68rem;
   line-height: 1.35;
-  color: var(--bronze);
+  color: var(--gold-text);
 }
 
 .baluunda-body:has(.baluunda-note) .baluunda-role {
@@ -2131,7 +889,8 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 .baluunda-row {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: flex-start;
+  /* Centred while the whole line fits; from the left edge once it scrolls. */
+  justify-content: safe center;
   gap: 1.1rem;
   overflow-x: auto;
   padding-bottom: 0.6rem;
@@ -2142,14 +901,6 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 .baluunda-row .baluunda-card {
   flex: 0 0 168px;
   scroll-snap-align: start;
-}
-
-/* Once the whole line fits, it centres and stops scrolling. */
-@media (min-width: 820px) {
-  .baluunda-row {
-    overflow-x: visible;
-    justify-content: center;
-  }
 }
 
 .baluunda-clan {
@@ -2186,7 +937,7 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 }
 
 .baluunda-monogram {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.9rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -2276,106 +1027,7 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
   }
 }
 
-/* Homepage gateway — pathway cards (one per primary section) */
-.pathway-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-}
-
-.pathway-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--royal-blue);
-  padding: 1.6rem 1.5rem 1.4rem;
-  text-decoration: none;
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-top-color 0.25s var(--ease);
-}
-
-.pathway-card:hover,
-.pathway-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 36px rgba(12, 31, 61, 0.12);
-  border-top-color: var(--ceremonial-red);
-}
-
-.pathway-label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ceremonial-red);
-  margin-bottom: 0.5rem;
-}
-
-.pathway-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-  color: var(--royal-blue-mid);
-}
-
-.pathway-card p {
-  margin: 0 0 1.1rem;
-  color: var(--stone);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  flex-grow: 1;
-}
-
-.pathway-go {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--royal-blue);
-  letter-spacing: 0.01em;
-}
-
-.pathway-card:hover .pathway-go {
-  color: var(--ceremonial-red);
-}
-
 /* Homepage gateway — single Umutomboko feature */
-.feature-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-}
-
-.feature-media {
-  margin: 0;
-}
-
-.feature-media .figure-media img {
-  width: 100%;
-  height: 100%;
-  max-height: 460px;
-  object-fit: cover;
-  display: block;
-}
-
-.feature-body {
-  min-width: 0;
-}
-
-.feature-note {
-  font-size: 0.95rem;
-  color: var(--stone);
-  margin: 0 0 1.25rem;
-}
-
-@media (max-width: 760px) {
-  .feature-layout {
-    grid-template-columns: 1fr;
-  }
-}
 
 .timeline-layout {
   display: grid;
@@ -2390,7 +1042,7 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 }
 
 .timeline-entry.selected {
-  border-color: var(--bronze);
+  border-color: var(--gold-text);
   box-shadow: var(--shadow);
 }
 
@@ -2404,29 +1056,11 @@ img[data-credit-id="mutomboko-dance-2017-01"] {
 }
 
 .timeline-detail.open {
-  border-left: 4px solid var(--ceremonial-red);
+  border-left: 4px solid var(--gold-text);
 }
 
 .hidden {
   display: none !important;
-}
-
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 300;
-  background: rgba(12, 31, 61, 0.08);
-}
-
-.scroll-progress span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--bronze), var(--ceremonial-red));
-  transition: width 0.12s linear;
 }
 
 .lightbox {
@@ -2487,17 +1121,8 @@ body.lightbox-open {
 }
 
 @media (max-width: 960px) {
-  .story-layout,
-  .journey-shell,
   .timeline-layout {
     grid-template-columns: 1fr;
-  }
-
-  .journey-rail {
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
   }
 
   .journey-step {
@@ -2506,44 +1131,6 @@ body.lightbox-open {
 }
 
 /* News ticker */
-.news-ticker {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: var(--ceremonial-red);
-  color: var(--white);
-  padding: 0.55rem 0;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.ticker-label {
-  flex-shrink: 0;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0 1rem;
-  color: var(--bronze);
-}
-
-.ticker-track {
-  display: flex;
-  gap: 2.5rem;
-  white-space: nowrap;
-  animation: ticker-scroll 40s linear infinite;
-}
-
-.ticker-track a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.ticker-track a:hover {
-  color: var(--bronze);
-}
 
 @keyframes ticker-scroll {
   from {
@@ -2552,109 +1139,6 @@ body.lightbox-open {
   to {
     transform: translateX(-50%);
   }
-}
-
-/* Home section nav */
-.home-section-nav {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 90;
-  display: flex;
-  gap: 0.35rem;
-  overflow-x: auto;
-  padding: 0.5rem 4vw;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid var(--border);
-  scrollbar-width: none;
-}
-
-.home-section-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.home-section-link {
-  flex-shrink: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  color: var(--royal-blue);
-  padding: 0.4rem 0.65rem;
-  border: 1px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.home-section-link:hover,
-.home-section-link.active {
-  color: var(--ceremonial-red);
-  border-color: var(--border);
-  background: var(--ivory);
-}
-
-/* Stats */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.stat-card {
-  background: var(--royal-blue);
-  color: var(--ivory);
-  padding: 1.35rem;
-  border-top: 3px solid var(--bronze);
-}
-
-.stat-value {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--white);
-  line-height: 1.1;
-}
-
-.stat-label {
-  display: block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--bronze);
-  margin-top: 0.35rem;
-}
-
-.stat-note {
-  font-size: 0.82rem;
-  opacity: 0.88;
-  margin: 0.5rem 0 0;
-}
-
-/* Royal spotlight */
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: 1rem;
-}
-
-.spotlight-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-}
-
-.spotlight-body {
-  padding: 1.15rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.spotlight-person {
-  font-size: 0.85rem;
-  color: var(--stone);
-  margin: 0;
 }
 
 /* Full lineage rail */
@@ -2686,7 +1170,7 @@ body.lightbox-open {
 
 .lineage-rail-item.active,
 .lineage-rail-item.is-current {
-  border-color: var(--ceremonial-red);
+  border-color: var(--gold-text);
   box-shadow: var(--shadow);
 }
 
@@ -2697,12 +1181,12 @@ body.lightbox-open {
 .lineage-rail-num {
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--bronze);
+  color: var(--gold-text);
 }
 
 .lineage-rail-title {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--royal-blue);
   margin-top: 0.25rem;
@@ -2718,7 +1202,7 @@ body.lightbox-open {
 .lineage-detail {
   background: var(--ivory);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--ceremonial-red);
+  border-left: 4px solid var(--gold-text);
   padding: 1.5rem;
   min-height: 200px;
 }
@@ -2759,12 +1243,6 @@ body.lightbox-open {
   line-height: 1.2;
 }
 
-/* The High Priests, the Senior Headmen, and the Chair of the Cabinet are all
-   rendered as portrait cards (.baluunda-card) so every officeholder of the
-   Kingdom carries the same portrait frame, photographed or awaiting a
-   photograph. The bespoke priest, headmen-list, and cabinet-chair blocks that
-   stood here are no longer used. */
-
 /* The account of Impembwe ya Keleka — running text at reading width. */
 .impembwe-body {
   max-width: 70ch;
@@ -2796,34 +1274,6 @@ body.lightbox-open {
    it stands on the same centre line. */
 .cabinet-section .cabinet-members-label {
   text-align: center;
-}
-
-.bashafumu-roster {
-  list-style: none;
-  margin: 1.25rem 0 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0.5rem 1.5rem;
-}
-
-.bashafumu-roster li {
-  position: relative;
-  padding: 0.5rem 0 0.5rem 1rem;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-serif);
-  color: var(--ink);
-}
-
-.bashafumu-roster li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  transform: translateY(-50%) rotate(45deg);
-  background: var(--royal-blue-mid, #1c3d6e);
 }
 
 .lineage-detail-noportrait {
@@ -2867,7 +1317,7 @@ body.lightbox-open {
 
 .lineage-detail-info h3 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.4rem;
   color: var(--royal-blue-mid);
 }
@@ -2920,7 +1370,7 @@ body.lightbox-open {
 .media-source-item span {
   display: block;
   font-size: 0.75rem;
-  color: var(--bronze);
+  color: var(--gold-text);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-top: 0.2rem;
@@ -2932,12 +1382,6 @@ body.lightbox-open {
   color: var(--stone);
 }
 
-@media (max-width: 960px) {
-  .spotlight-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .pending-note {
   font-size: 0.88rem;
   color: var(--stone);
@@ -2945,7 +1389,7 @@ body.lightbox-open {
   margin: 0.5rem 0 0;
   padding: 0.5rem 0.75rem;
   background: var(--parchment);
-  border-left: 3px solid var(--bronze);
+  border-left: 3px solid var(--gold-text);
 }
 
 .editorial-note {
@@ -2953,44 +1397,6 @@ body.lightbox-open {
   color: var(--stone);
   margin-top: 1rem;
   max-width: 65ch;
-}
-
-.official-notice-strip {
-  background: var(--ivory);
-  border-bottom: 1px solid var(--border);
-  padding: 0.75rem 0;
-}
-
-.notice-strip-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 2rem;
-}
-
-.notice-strip-heading {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ceremonial-red);
-}
-
-.notice-strip-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-}
-
-.notice-strip-item {
-  font-size: 0.88rem;
-  color: var(--royal-blue);
-  text-decoration: none;
-}
-
-.notice-strip-item span {
-  font-weight: 700;
-  margin-right: 0.35rem;
 }
 
 .clan-registry-wrap {
@@ -3043,7 +1449,7 @@ body.lightbox-open {
 
 .verification-badge {
   font-size: 0.75rem;
-  color: var(--bronze);
+  color: var(--gold-text);
   font-weight: 600;
 }
 
@@ -3078,7 +1484,7 @@ body.lightbox-open {
 }
 
 .source-citation a {
-  color: var(--river);
+  color: var(--gold-text);
 }
 
 .profile-events {
@@ -3091,22 +1497,12 @@ body.lightbox-open {
   color: var(--stone);
 }
 
-.news-ticker-static .ticker-track {
-  animation: none;
-  flex-wrap: wrap;
-  white-space: normal;
-}
-
-.stats-grid-inline {
-  margin-top: 1.5rem;
-}
-
 .gallery-item-type {
   display: block;
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--bronze);
+  color: var(--gold-text);
   margin-top: 0.25rem;
 }
 
@@ -3175,14 +1571,14 @@ body.lightbox-open {
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--ceremonial-red);
+  color: var(--gold-text);
   letter-spacing: 0.1em;
   margin-bottom: 0.35rem;
 }
 
 .museum-body h3 {
   margin: 0 0 0.5rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--royal-blue-mid);
 }
@@ -3203,7 +1599,6 @@ body.lightbox-open {
   padding-top: 0.6rem;
   margin: 0;
 }
-
 
 /* ——— Store and Cart Styling ——— */
 .store-header-bar {
@@ -3238,7 +1633,7 @@ body.lightbox-open {
 }
 
 .cart-badge {
-  background: var(--ceremonial-red);
+  background: var(--royal-blue);
   color: var(--white);
   font-size: 0.7rem;
   font-weight: 700;
@@ -3303,7 +1698,7 @@ body.lightbox-open {
 
 .product-body h3 {
   margin: 0 0 0.35rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.15rem;
   color: var(--ink);
 }
@@ -3326,26 +1721,10 @@ body.lightbox-open {
 }
 
 .product-price {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--royal-blue-mid);
-}
-
-.btn-add-cart {
-  background: var(--white);
-  border: 1px solid var(--royal-blue);
-  color: var(--royal-blue);
-  padding: 0.4rem 0.88rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s var(--ease);
-}
-
-.btn-add-cart:hover {
-  background: var(--royal-blue);
-  color: var(--white);
 }
 
 /* Cart Slide-out Drawer */
@@ -3395,7 +1774,7 @@ body.lightbox-open {
 
 .cart-header h2 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   color: var(--royal-blue-mid);
 }
@@ -3453,7 +1832,7 @@ body.lightbox-open {
 
 .cart-item-info h4 {
   margin: 0 0 0.15rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--ink);
 }
@@ -3500,7 +1879,7 @@ body.lightbox-open {
 }
 
 .cart-item-remove:hover {
-  color: var(--ceremonial-red);
+  color: var(--gold-text);
 }
 
 .cart-footer {
@@ -3515,27 +1894,10 @@ body.lightbox-open {
 .cart-total-row {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.2rem;
   color: var(--ink);
-}
-
-.btn-checkout {
-  background: var(--ceremonial-red);
-  color: var(--white);
-  border: none;
-  width: 100%;
-  padding: 0.75rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-align: center;
-  transition: background 0.2s var(--ease);
-}
-
-.btn-checkout:hover {
-  background: var(--oxblood);
 }
 
 /* Shared button modifiers (order matters: these follow .btn-checkout so they win) */
@@ -3547,14 +1909,9 @@ body.lightbox-open {
   background: var(--royal-blue-mid);
 }
 
-.btn-compact {
-  width: auto;
-  padding: 0.6rem 1.2rem;
-}
-
 /* Store catalog header */
 .store-header-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   margin: 0;
   color: var(--royal-blue-mid);
   font-size: 1.5rem;
@@ -3568,7 +1925,7 @@ body.lightbox-open {
 
 /* Shared form panel heading (donations, membership) */
 .form-panel-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--royal-blue-mid);
   margin-bottom: 1.25rem;
@@ -3609,14 +1966,8 @@ body.lightbox-open {
   position: relative;
 }
 
-.kingdom-modal-icon {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: 1rem;
-}
-
 .kingdom-modal-card h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   color: var(--royal-blue-mid);
   margin: 0 0 1rem;
@@ -3677,7 +2028,7 @@ body.lightbox-open {
 .cert-empty-title {
   font-size: 1rem;
   margin-bottom: 0.5rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
 }
 
 .cert-empty-sub {
@@ -3693,7 +2044,6 @@ body.lightbox-open {
   margin: 0.5rem 0;
   letter-spacing: 0.05em;
 }
-
 
 /* ——— Donations and Giving Tiers ——— */
 .donations-deck {
@@ -3718,7 +2068,7 @@ body.lightbox-open {
 }
 
 .donation-tier-val {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--royal-blue-mid);
@@ -3739,40 +2089,6 @@ body.lightbox-open {
   margin: 0;
 }
 
-.custom-donation-input-group {
-  max-width: 24rem;
-  margin-bottom: 2rem;
-}
-
-.custom-donation-input-group label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.input-currency-wrap {
-  position: relative;
-}
-
-.input-currency-symbol {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-weight: 600;
-  color: var(--stone);
-}
-
-.custom-amount-field {
-  width: 100%;
-  padding: 0.65rem 0.65rem 0.65rem 24px;
-  border: 1px solid var(--border);
-  font-size: 1rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
-
 .donation-form-panel {
   background: var(--white);
   border: 1px solid var(--border);
@@ -3783,13 +2099,12 @@ body.lightbox-open {
 
 .donation-form-panel h3 {
   margin: 0 0 1.25rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--royal-blue-mid);
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.5rem;
 }
-
 
 /* ——— Membership Forms & Printable Certificates ——— */
 .membership-layout {
@@ -3812,7 +2127,7 @@ body.lightbox-open {
 
 .membership-form-wrap h3 {
   margin: 0 0 1.25rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--royal-blue-mid);
   border-bottom: 1px solid var(--border);
@@ -3859,7 +2174,7 @@ body.lightbox-open {
 
 .certificate-preview-panel h3 {
   margin: 0 0 1.5rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   color: var(--stone);
   text-align: center;
@@ -3876,7 +2191,7 @@ body.lightbox-open {
   position: relative;
   text-align: center;
   color: #3b2f1f;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -3921,9 +2236,9 @@ body.lightbox-open {
 .cert-name {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--ceremonial-red);
+  color: var(--gold-text);
   margin: 0.75rem 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
@@ -4000,9 +2315,6 @@ body.lightbox-open {
 }
 
 /* ——— Card hover lift (desktop pointer devices only) ——— */
-.authority-card,
-.comm-card,
-.news-card,
 .pillar-card,
 .clan-role-card,
 .gov-institution-card,
@@ -4011,81 +2323,12 @@ body.lightbox-open {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .authority-card:hover,
-  .comm-card:hover,
-  .news-card:hover,
   .pillar-card:hover,
   .gov-institution-card:hover,
   .agency-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 28px rgba(12, 31, 61, 0.1);
   }
-}
-
-/* ——— Back to top button ——— */
-.back-to-top {
-  position: fixed;
-  bottom: 1.75rem;
-  right: 1.25rem;
-  z-index: 150;
-  width: 44px;
-  height: 44px;
-  background: var(--royal-blue);
-  color: var(--white);
-  border: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.3s var(--ease), visibility 0.3s, transform 0.3s var(--ease), background 0.2s var(--ease);
-  box-shadow: 0 4px 18px rgba(12, 31, 61, 0.22);
-}
-
-.back-to-top.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.back-to-top:hover {
-  background: var(--ceremonial-red);
-}
-
-/* ——— Footer identity ——— */
-.footer-brand-identity {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.footer-coa {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: block;
-  opacity: 0.9;
-}
-
-.footer-tagline {
-  font-size: 0.72rem;
-  color: var(--bronze);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0.15rem 0 0;
-}
-
-.footer-brand p {
-  font-size: 0.85rem;
-  color: var(--parchment);
-  opacity: 0.75;
-  margin: 0.35rem 0 0;
 }
 
 /* ——— Council of Chiefs leadership chart ——— */
@@ -4119,7 +2362,7 @@ body.lightbox-open {
   background: var(--white);
   border: 1px solid var(--border);
   border-top: 4px solid var(--royal-blue);
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1rem 0.85rem;
   text-align: center;
@@ -4128,7 +2371,7 @@ body.lightbox-open {
 
 .chart-node h3 {
   margin: 0.35rem 0 0.5rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1rem, 0.85rem + 0.5vw, 1.2rem);
   line-height: 1.25;
   color: var(--royal-blue);
@@ -4187,7 +2430,7 @@ body.lightbox-open {
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--bronze);
+  color: var(--gold-text);
   font-weight: 700;
 }
 
@@ -4218,7 +2461,7 @@ body.lightbox-open {
   flex-basis: 460px;
   max-width: 520px;
   padding-top: 1.5rem;
-  border-top: 5px solid #c9a24b;
+  border-top: 5px solid var(--gold);
 }
 
 /* The Mwata's portrait stands above every other portrait in the Kingdom: it is
@@ -4255,12 +2498,12 @@ body.lightbox-open {
 
 /* Branch (tier 2): the Royal Council — the principal office under the Mwata */
 .chart-node.node-branch {
-  border-top-color: var(--ceremonial-red);
+  border-top-color: var(--gold-text);
 }
 
 /* Tier 3: Baluunda and Senior Chiefs — under the Royal Council */
 .chart-node.node-tier3 {
-  border-top-color: #c9a24b;
+  border-top-color: var(--gold);
 }
 
 /* Vertical connector rails between levels */
@@ -4281,10 +2524,10 @@ body.lightbox-open {
 
 .chart-seats-label {
   margin: 0 0 1rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--oxblood);
+  color: var(--royal-blue-mid);
   letter-spacing: 0.01em;
 }
 
@@ -4303,7 +2546,7 @@ body.lightbox-open {
 .chart-seat {
   background: var(--ivory);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 0.85rem 0.6rem;
   text-align: center;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
@@ -4332,7 +2575,7 @@ body.lightbox-open {
 
 .chart-seat h4 {
   margin: 0.4rem 0 0.25rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(0.82rem, 0.7rem + 0.55vw, 1.05rem);
   line-height: 1.25;
   color: var(--royal-blue);
@@ -4391,84 +2634,6 @@ body.lightbox-open {
   }
 }
 
-/* ——— Facts & Figures animated counters ——— */
-.section-figures {
-  background: linear-gradient(135deg, var(--royal-blue) 0%, var(--oxblood) 160%);
-  color: var(--white);
-}
-
-.section-figures .section-head h2 {
-  color: var(--white);
-}
-
-.section-figures .section-head .eyebrow {
-  color: var(--ivory);
-}
-
-.figures-grid {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.figure-cell {
-  text-align: center;
-  padding: 0.5rem;
-}
-
-.figure-number {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.2rem;
-  font-family: var(--font-serif);
-  line-height: 1;
-  color: var(--white);
-}
-
-.figure-value {
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 700;
-}
-
-.figure-affix {
-  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-  font-weight: 600;
-  color: var(--ivory);
-}
-
-.figure-label {
-  display: block;
-  margin-top: 0.6rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.figure-note {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-@media (max-width: 768px) {
-  .figures-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 1rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .figures-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ——— Comprehensive reduced-motion support ——— */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -4479,38 +2644,6 @@ body.lightbox-open {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
-  .reveal-block {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .ticker-track {
-    animation: none;
-  }
-}
-
-
-/* Motion layer (GSAP) — word masks for rising headlines, hero clipping for
-   parallax. Without JS these have no visual effect. */
-.motion-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  /* keep descenders (g, y, p) inside the mask */
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.motion-word-inner {
-  display: inline-block;
-  will-change: transform;
-}
-
-/* Parallaxed hero backgrounds are scaled up; clip the overflow */
-.page-hero {
-  overflow: hidden;
 }
 
 /* Supporter certificate on phones: keep the card and its title inside the screen */

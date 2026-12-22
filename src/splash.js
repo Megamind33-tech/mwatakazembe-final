@@ -1,6 +1,17 @@
 (function () {
   "use strict";
 
+  // The greeting is given once a visit, not again on every page.
+  try {
+    if (sessionStorage.getItem("mk-greeted")) {
+      document.getElementById("splash").remove();
+      return;
+    }
+    sessionStorage.setItem("mk-greeted", "1");
+  } catch (e) {
+    /* storage is off: greet as usual */
+  }
+
   var MIN_DURATION = 3500; // ms — minimum time splash stays visible
   var startTime = Date.now();
   var pageLoaded = false;

@@ -12,11 +12,15 @@ export const siteMeta = {
   ceremonyImage: "assets/images/kazembe/mutomboko/dance-2017-01.webp",
   mapImage: "assets/images/kazembe/places/kingdom-map-2007.jpg",
   location: "Mwansabombwe, Luapula Province, Zambia",
+  // Shown in the top bar, the menu, the footer and Contact once supplied by the
+  // Royal Office. Until then the site gives the location only.
+  phone: null,
+  email: null,
   contact: {
-    royalOffice: { label: "Office of the Mwata", value: "Mwansabombwe, Luapula Province", email: null, pending: true },
-    media: { label: "Media and Communications", value: "Royal Protocol and Communications Office", email: null, pending: true },
-    events: { label: "Ceremony and Events", value: "Ceremony Committee, Umutomboko coordination", email: null, pending: true },
-    visitors: { label: "Visitor Affairs", value: "Visitor guidance published under Umutomboko", email: null, pending: true }
+    royalOffice: { icon: "crown", label: "Office of the Mwata", value: "Mwansabombwe, Luapula Province", email: null, pending: true },
+    media: { icon: "scroll", label: "Media and Communications", value: "Royal Protocol and Communications Office", email: null, pending: true },
+    events: { icon: "drum", label: "Ceremony and Events", value: "Ceremony Committee, Umutomboko coordination", email: null, pending: true },
+    visitors: { icon: "compass", label: "Visitor Affairs", value: "Visitor guidance published under Umutomboko", email: null, pending: true }
   }
 };
 
@@ -26,13 +30,15 @@ export const utilityLinks = [
   { label: "Official Contact", href: "#contact" }
 ];
 
+// A channel appears in the top bar and footer once its official address is set.
 export const socialLinks = [
-  { label: "Facebook", href: "#contact", status: "Kingdom of Kazembe, official channel" },
-  { label: "YouTube", href: "#contact", status: "Kingdom of Kazembe, official channel" },
-  { label: "X / Twitter", href: "#contact", status: "Kingdom of Kazembe, official channel" }
+  { id: "facebook", label: "Facebook", url: null },
+  { id: "youtube", label: "YouTube", url: null },
+  { id: "x", label: "X", url: null }
 ];
 
 export const navigation = [
+  { id: "home", label: "Home", href: "#home" },
   {
     id: "mwata",
     label: "The Mwata",
@@ -53,7 +59,6 @@ export const navigation = [
       { label: "Baluunda Judicial Council", href: "#baluunda" },
       { label: "Royal Council", href: "#gov-council" },
       { label: "Senior Chiefs", href: "#gov-chiefs" },
-      { label: "Clans & People", href: "#clans" },
       { label: "Traditional Court", href: "#gov-court" },
       { label: "Administration & Agencies", href: "#agencies" },
       { label: "Land and Community Affairs", href: "#gov-land" },
@@ -61,17 +66,40 @@ export const navigation = [
     ]
   },
   {
+    id: "clans",
+    label: "Clans",
+    href: "#clans",
+    children: [
+      { label: "Clan Roles in the Kingdom", href: "#clans-roles" },
+      { label: "Clan Register", href: "#clans-register" },
+      { label: "Royal Family and Offices", href: "#royal-family" },
+      { label: "Verify a Clan Record", href: "#clans-verify" }
+    ]
+  },
+  {
     id: "kingdom",
-    label: "Heritage & Culture",
+    label: "Heritage",
     href: "#kingdom",
     children: [
+      { label: "Kingdom at a Glance", href: "#kingdom-glance" },
       { label: "History & State Formation", href: "#kingdom-chapters" },
       { label: "The Ruler Line", href: "#kingdom-timeline" },
-      { label: "Umutomboko Ceremony", href: "#mutomboko" },
       { label: "Impembwe ya Keleka", href: "#impembwe" },
       { label: "Utumbolo", href: "#utumbolo" },
       { label: "Royal Museum", href: "#museum" },
       { label: "Gallery", href: "#kingdom-gallery" }
+    ]
+  },
+  {
+    id: "mutomboko",
+    label: "Umutomboko",
+    href: "#mutomboko",
+    children: [
+      { label: "Meaning of the Ceremony", href: "#mutomboko-meaning" },
+      { label: "Ceremony Stages", href: "#mutomboko-program" },
+      { label: "Photo and Video Gallery", href: "#mutomboko-gallery" },
+      { label: "Visitor Guidance", href: "#mutomboko-visitor" },
+      { label: "Protocol and Dress", href: "#mutomboko-protocol" }
     ]
   },
   {
@@ -120,10 +148,68 @@ export const supportNav = {
   ]
 };
 
-export const heroCtas = [
-  { label: "The Office of the Mwata", href: "#mwata", primary: true },
-  { label: "Heritage & History", href: "#kingdom" },
-  { label: "Umutomboko Ceremony", href: "#mutomboko" }
+// Opening slides of the home page. The text is drawn from the pages they open.
+export const heroSlides = [
+  {
+    label: "The Reigning Mwata",
+    title: "Mwata Kazembe XIX",
+    text: "Paul Mpemba Kanyembo Kapale Mpalumena holds the royal seat at Mwansabombwe as the centre of authority, ceremony, and public leadership.",
+    imageCreditId: "hero-home-portrait",
+    href: "#mwata"
+  },
+  {
+    label: "State Ceremony",
+    title: "Umutomboko, the Dance of Conquest",
+    text: "Two days of ritual at Mwansabombwe, on the last weekend of July, commemorating Lunda arrival and royal authority.",
+    imageCreditId: "mutomboko-dance-2017-01",
+    href: "#mutomboko"
+  },
+  {
+    label: "The Royal Line",
+    title: "Nineteen Recorded Mwatas",
+    text: "From Ng'anga Bilonda, who led our people eastward around 1740, to the Mwata who reigns today.",
+    imageCreditId: "archive-mwata-xiv-shadreck-statue",
+    href: "#mwata-lineage"
+  },
+  {
+    label: "Sacred Places",
+    title: "Impembwe ya Keleka",
+    text: "The trench at Toka-toka that sheltered the Mwata and our people in time of war. The offering made there opens our Umutomboko.",
+    imageCreditId: "impembwe-gathering",
+    focus: "50% 70%",
+    href: "#impembwe"
+  }
+];
+
+export const promoTiles = [
+  { label: "Who We Are", title: "Our History and Heritage", image: "assets/images/kazembe/home/tile-heritage.webp", href: "#kingdom" },
+  { label: "Authority", title: "Governance and the Council of Chiefs", image: "assets/images/kazembe/home/tile-governance.webp", href: "#governance" },
+  { label: "Lineage", title: "Clans and the People of Luapula", image: "assets/images/kazembe/home/tile-clans.webp", href: "#clans" }
+];
+
+// Development priorities shown on the home page, with a photograph of our own.
+export const developmentHighlights = [
+  {
+    title: "Water and Sanitation",
+    text: "An elevated steel tank stands on its tower at our royal seat, holding the supply above the village.",
+    image: "assets/images/kazembe/home/card-water.webp",
+    alt: "The water tower and its tanks at the royal seat",
+    href: "#dev-water"
+  },
+  {
+    title: "Tourism and Cultural Economy",
+    text: "Mutomboko and royal heritage draw visitors to Mwansabombwe, with dignified, protocol-led hospitality.",
+    image: "assets/images/kazembe/home/card-tourism.webp",
+    alt: "Chieftainess Lukwesa at Umutomboko, 2017",
+    href: "#dev-tourism"
+  },
+  {
+    title: "Heritage Protection",
+    text: "Ceremony, regalia, and historical memory are governed as living heritage, not as museum storage.",
+    image: "assets/images/kazembe/home/card-heritage.webp",
+    alt: "The shelter raised at Impembwe for the rite",
+    href: "#dev-heritage"
+  }
 ];
 
 export const homeLeadershipCards = [
@@ -352,6 +438,8 @@ export const kingdomFigures = [
   { value: KINGDOM_FOUNDED, prefix: "c.", noComma: true, label: "Dynasty Founded", note: "Mwata Kazembe I, Ng'anga Bilonda" },
   { value: 19, label: "Recorded Mwatas", note: "Lineage I–XIX on record" },
   { value: 6, label: "Umutomboko Stages", note: "Two-day state ceremony" },
+  { value: 3, label: "Senior Chiefs", note: "Kanyembo, Kambwili, Lukwesa" },
+  { value: 26, label: "Seats of Baluunda", note: "The High Court of the Kingdom" },
   { value: new Date().getFullYear() - KINGDOM_FOUNDED, suffix: "+", label: "Years on Record", note: "Continuity at Mwansabombwe" }
 ];
 
@@ -1124,6 +1212,7 @@ export const royalMap = {
 export const kingdomAgencies = [
   {
     id: "gov-land",
+    icon: "land",
     title: "Land and Community Affairs",
     function:
       "Land, settlement, and community representation, governed through our traditional authority and answering to the royal seat.",
@@ -1132,6 +1221,7 @@ export const kingdomAgencies = [
   },
   {
     id: "heritage-culture",
+    icon: "scroll",
     title: "Heritage and Culture Office",
     function:
       "Custodianship of oral history, regalia memory, museum liaison, and publication of verified cultural records for schools and the public.",
@@ -1140,6 +1230,7 @@ export const kingdomAgencies = [
   },
   {
     id: "ceremony-committee",
+    icon: "drum",
     title: "Ceremony Committee",
     function:
       "Plans Umutomboko stages, procession routes, arena protocol, and coordination with chiefs, dancers, and visitors at Mwansabombwe.",
@@ -1148,6 +1239,7 @@ export const kingdomAgencies = [
   },
   {
     id: "protocol",
+    icon: "crown",
     title: "Protocol and Communications Office",
     function:
       "Issues royal notices, manages press accreditation, and maintains official tone for statements, speeches, and public affairs.",
@@ -1156,6 +1248,7 @@ export const kingdomAgencies = [
   },
   {
     id: "tourism-visitors",
+    icon: "compass",
     title: "Tourism and Visitor Affairs",
     function:
       "Visitor guidance for ceremony weekends, dignified conduct briefings, and liaison with provincial tourism authorities.",
@@ -1164,6 +1257,7 @@ export const kingdomAgencies = [
   },
   {
     id: "youth-community",
+    icon: "people",
     title: "Youth and Community Development",
     function:
       "Skills, education outreach, and community projects linking villages to kingdom development priorities.",
@@ -1172,6 +1266,7 @@ export const kingdomAgencies = [
   },
   {
     id: "development-desk",
+    icon: "growth",
     title: "Development and Investment Desk",
     function:
       "Agriculture, fisheries, business facilitation, and investment inquiries under royal council oversight.",
@@ -1316,16 +1411,6 @@ export const builtHeritage = {
   ]
 };
 
-export const newsCategories = [
-  "all",
-  "Official Statements",
-  "Latest News",
-  "Speeches",
-  "Events",
-  "Media Gallery",
-  "Publications"
-];
-
 /**
  * Newsroom entries.
  * `verification` is an internal record only — it is NOT rendered loudly on the
@@ -1337,6 +1422,7 @@ export const newsCategories = [
 export const newsItems = [
   {
     id: "ceremony-annual",
+    imageCreditId: "mutomboko-dance-2017-01",
     category: "Events",
     title: "Umutomboko, the State Ceremony of Conquest",
     date: calendar.annualPattern,
@@ -1347,6 +1433,7 @@ export const newsItems = [
   },
   {
     id: "ceremony-1",
+    imageCreditId: "mutomboko-muselo-mwata",
     category: "Events",
     title: `Umutomboko, expected ${calendar.nextExpected}`,
     date: calendar.annualPattern,
@@ -1357,6 +1444,7 @@ export const newsItems = [
   },
   {
     id: "ceremony-2025",
+    imageCreditId: "identity-flag",
     category: "Latest News",
     title: "2025 Umutomboko on record",
     date: calendar.confirmed2025,
@@ -1367,6 +1455,7 @@ export const newsItems = [
   },
   {
     id: "notice-contact",
+    imageCreditId: "identity-coat-of-arms",
     category: "Public Notices",
     title: "Official correspondence, Royal Protocol Office",
     date: "Royal Office",
@@ -1377,6 +1466,7 @@ export const newsItems = [
   },
   {
     id: "notice-clans",
+    imageCreditId: "spiritual-kashikayi-procession",
     category: "Public Notices",
     title: "Clan register: submissions and corrections",
     date: "Royal Office",
@@ -1387,6 +1477,7 @@ export const newsItems = [
   },
   {
     id: "stmt-pending",
+    imageCreditId: "identity-coat-of-arms",
     category: "Official Statements",
     title: "Official Statements, Kingdom of Kazembe",
     date: "Royal Office",
@@ -1467,19 +1558,23 @@ export const symbolsOfAuthority = [
     verified: true
   },
   {
+    title: "Chieftainess Lukwesa at Umutomboko",
+    description: "Chieftainess Lukwesa performing the Umutomboko dance at Mwansabombwe in 2017.",
     imageCreditId: "people-lukwesa-umutomboko-2017",
     verified: true
   },
   {
     title: "Talking Drum (Umondo)",
     description:
-      "Ceremony accounts describe the royal drum marking communication and ancestral attention before public movement.",
-    placeholder: true
+      "Ceremony accounts describe the royal drum marking communication and ancestral attention before public movement. The picture is a reconstruction.",
+    src: "assets/generated/reconstruction-umondo-drum.webp",
+    alt: "Reconstruction of the umondo, the royal talking drum"
   },
   {
     title: "Royal Litter (Muselo)",
     description: "Processional carriage transforms the Mwata's movement into public witness of authority.",
-    placeholder: true
+    imageCreditId: "mutomboko-muselo-mwata",
+    verified: true
   }
 ];
 
