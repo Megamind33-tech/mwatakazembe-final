@@ -3,7 +3,7 @@
  *
  * This is NOT an archive system. It holds a small, restrained set of public
  * media references that strengthen existing institutional sections (chiefly the
- * Mutomboko ceremony section). Nothing here is invented.
+ * Umutomboko ceremony section). Nothing here is invented.
  *
  * verificationStatus: "official" | "sourced" | "needs-confirmation"
  *                   | "needs-rights-review" | "replace-before-launch"
@@ -21,7 +21,7 @@ export const kazembeSupportingMedia = [
     id: "mutomboko-public-video-01",
     type: "video",
     platform: "youtube",
-    title: "Umutomboko Ceremony, public video record",
+    title: "Umutomboko at Mwansabombwe",
     year: null,
     section: "mutomboko",
     sourceName: "YouTube",
@@ -30,21 +30,21 @@ export const kazembeSupportingMedia = [
     credit: "Source channel to be confirmed",
     usageNote:
       "Public embed only; do not download or re-upload. Confirm channel attribution and suitability with the Royal Protocol Office before launch.",
-    caption: "Public video record of the Umutomboko ceremony at Mwansabombwe.",
+    caption: "Umutomboko at Mwansabombwe, on YouTube.",
     alt: "Video player for a public record of the Umutomboko ceremony",
     verificationStatus: "needs-confirmation"
   },
   {
     id: "mutomboko-ref-zta",
     type: "reference",
-    title: "Umutomboko Ceremony, official overview",
+    title: "Umutomboko Ceremony",
     year: null,
     section: "mutomboko",
     sourceName: "Zambia Tourism Agency",
     sourceUrl: "https://www.zambia.travel/umutomboko.html",
     credit: "Zambia Tourism Agency",
     usageNote: "External reference link only.",
-    caption: "Official tourism summary of timing, location, and meaning of the ceremony.",
+    caption: "When and where the ceremony is held, and what it means.",
     verificationStatus: "sourced"
   },
   {
@@ -57,7 +57,7 @@ export const kazembeSupportingMedia = [
     sourceUrl: "https://www.lusakatimes.com/2017/07/31/last-week-pictures-5/",
     credit: "Charles Banda / ZANIS",
     usageNote: "External reference link only; image reuse requires publisher permission.",
-    caption: "Press photographs from the 2017 ceremony at Mwansabombwe.",
+    caption: "Press photographs of the 2017 ceremony.",
     verificationStatus: "sourced"
   },
   {
@@ -70,7 +70,7 @@ export const kazembeSupportingMedia = [
     sourceUrl: "https://www.mot.gov.zm/?p=4471",
     credit: "Ministry of Tourism, Zambia",
     usageNote: "External reference link only.",
-    caption: "Government notice recording the 2025 ceremony dates.",
+    caption: "Government notice of the 2025 dates.",
     verificationStatus: "sourced"
   }
 ];

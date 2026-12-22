@@ -174,7 +174,7 @@ function lineageDetailHtml(kingId, btn) {
       <span class="lineage-reign">${esc(k.reign)}</span>
       <h3>${esc(k.title)}</h3>
       <p><strong>${esc(k.name)}</strong></p>
-      <p class="profile-role"><strong>Historical role:</strong> ${esc(p.historicalRole)}</p>
+      <p class="profile-role">${esc(p.historicalRole)}</p>
       ${events ? `<ul class="profile-events">${events}</ul>` : `<p>${esc(k.note)}</p>`}
       ${p.governance ? `<p><strong>Governance:</strong> ${esc(p.governance)}</p>` : ""}
       ${p.warsDiplomacyTrade ? `<p><strong>Trade & diplomacy:</strong> ${esc(p.warsDiplomacyTrade)}</p>` : ""}

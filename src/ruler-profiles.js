@@ -18,26 +18,26 @@ export const rulerProfiles = {
       "Died during the eastern campaigns before the Luapula Valley was fully secured, leaving the conquest to his successor."
     ],
     governance:
-      "Established the office and title of Mwata Kazembe as the eastern arm of the Lunda commonwealth, carrying its ranks, praise names, and court law eastward.",
+      "Took the title Mwata Kazembe and brought the ranks, praise names, and court law of the Lunda east with him.",
     warsDiplomacyTrade:
-      "Led the military expansion that carried Lunda authority across the interior toward the Luapula and Lake Mweru.",
+      "",
     culturalNote:
-      "Umutomboko, the dance of conquest performed each July at Mwansabombwe, commemorates this crossing and the founding campaigns.",
-    sourceNote: "Oral tradition and Luapula historiography: David M. Gordon, Nachituti's Gift; Zambia Tourism Agency."
+      "Umutomboko remembers his march and the battles fought on the way.",
+    sourceNote: "Oral tradition; David M. Gordon, Nachituti's Gift; Zambia Tourism Agency."
   },
   2: {
     historicalRole:
-      "Completed the conquest his predecessor began. He crossed the Luapula and subdued the Shila and Bwilile peoples, founding the kingdom's heartland in the valley.",
+      "Completed the conquest his predecessor began. He crossed the Luapula and subdued the Shila and Bwilile peoples, and made the valley the heart of the Kingdom.",
     keyEvents: [
       "Crossed the Luapula at Matanda and defeated the Shila chief Nkuba, bringing the fisheries and floodplain of the valley under Lunda rule.",
       "Received Nachituti's gift: a basket of earth for the land and a pot of water for the lake and rivers, the charter by which the Lunda hold the Luapula to this day."
     ],
     governance:
-      "Bound conquered communities into a system of tribute, headmen, and royal courts centred on the Mwata.",
+      "",
     warsDiplomacyTrade:
-      "Controlled the fisheries of the Luapula and Lake Mweru and the salt and copper of the interior, the wealth that drew traders from both coasts.",
+      "Held the fisheries of the Luapula and Lake Mweru and the salt and copper of the interior, which drew traders from both coasts.",
     culturalNote:
-      "The story of Nachituti's gift remains the founding charter of Lunda land rights on the Luapula.",
+      "At Umutomboko a woman with the title of Nachituti still sets a basket of soil at the Mwata's feet.",
     sourceNote: "David M. Gordon, Nachituti's Gift; Encyclopaedia Britannica (Kazembe)."
   },
   3: {
@@ -49,245 +49,241 @@ export const rulerProfiles = {
       "Presided over a domain that, around 1800, drew tribute from much of the Luapula-Mweru region and the Katanga copper country."
     ],
     governance:
-      "Maintained an elaborate court of titled officials, tribute-bearers, and provincial governors across a vast interior kingdom.",
+      "Kept a large court of titled officers, and governors over the outlying provinces.",
     warsDiplomacyTrade:
       "Copper, ivory, salt, and cloth linked the court to Portuguese traders from the east coast and to Ovimbundu and Swahili networks to the west.",
     culturalNote:
-      "Lacerda's diary is among the earliest written descriptions of the kingdom, to be read as an outsider's record rather than a royal archive.",
+      "Lacerda's diary is among the earliest written descriptions of the Kingdom.",
     sourceNote: "Lacerda expedition journal (1798); The Lands of Cazembe (Burton, trans.); Gordon."
   },
   4: {
     historicalRole:
       "Held the throne for nearly half a century at the full reach of the Kingdom's trading power, and received the second great Portuguese mission.",
     keyEvents: [
-      "Received the Monteiro and Gamitto expedition of 1831 to 1832, whose record, O Muata Cazembe, is a foundational description of the Lunda court.",
+      "Received the Monteiro and Gamitto expedition of 1831 to 1832, whose record, O Muata Cazembe, describes the Lunda court in detail.",
       "Rebuffed Portuguese proposals for an exclusive alliance that would have handed Lisbon the trade route between the Atlantic and Indian oceans."
     ],
     governance:
-      "Held together an extensive tribute state through titled chiefs and the royal court, even as external trade pressures grew.",
+      "",
     warsDiplomacyTrade:
-      "The Luapula remained a hub of the copper and ivory trade, though Swahili-Arab and Nyamwezi traders were beginning to open rival routes that would later bypass the kingdom.",
+      "Copper and ivory still came through the Luapula, though Swahili-Arab and Nyamwezi traders were starting to open routes round the Kingdom.",
     culturalNote:
-      "Gamitto's account describes the scale, ritual, and discipline of the court in his day.",
+      "Gamitto wrote about the size of the court, its ceremonies, and its discipline.",
     sourceNote: "Monteiro & Gamitto, O Muata Cazembe (1831-32); 'Kazembe and the Portuguese 1798-1832', Journal of African History; Gordon."
   },
   5: {
     historicalRole:
-      "Reigned as new traders and raiders began to press on the Luapula, at the turn into the century in which the Kingdom's trade was slowed by rivals.",
+      "Reigned for about four years, as new traders and raiders reached the Luapula.",
     keyEvents: [
-      "Held a short reign as Swahili-Arab and Nyamwezi rivals began to work the copper and ivory routes that had made Kazembe rich.",
-      "Court and tribute continued at the royal seat amid mounting external pressure."
+      "In his time Swahili-Arab and Nyamwezi traders began to work the copper and ivory routes that had made the Kingdom rich."
     ],
     governance:
-      "Maintained customary courts and tribute at the royal capital.",
+      "",
     warsDiplomacyTrade:
-      "Regional trade continued, with rival networks now competing for the interior routes the Kingdom had held alone.",
+      "",
     culturalNote: "",
     sourceNote: "Lunda lineage record, Office of the Mwata Kazembe; Gordon."
   },
   6: {
     historicalRole:
-      "His reign saw the fateful arrival of Msiri. The decision to admit the Nyamwezi trader reshaped the balance of power across the interior.",
+      "Let the Nyamwezi trader Msiri settle in the west, a decision that cost the Kingdom its copper country.",
     keyEvents: [
       "In 1856 granted the Nyamwezi trader Msiri permission to settle in the Garanganza (Katanga) tributary of the kingdom.",
-      "Msiri used that foothold to build an independent Yeke power base that would seize Kazembe's western trade and tribute."
+      "Msiri built his own Yeke kingdom there and took over our western trade and tribute."
     ],
     governance:
-      "Ruled the Luapula heartland as the western marches came under competing claims.",
+      "",
     warsDiplomacyTrade:
-      "The opening to Msiri and the Swahili-Arab traders drew the copper and ivory routes away from the Kingdom's control.",
+      "",
     culturalNote: "",
-    sourceNote: "David M. Gordon, Nachituti's Gift; Msiri and Yeke Kingdom historiography."
+    sourceNote: "David M. Gordon, Nachituti's Gift; histories of Msiri and the Yeke kingdom."
   },
   7: {
     historicalRole:
-      "Received David Livingstone at the Kazembe capital, giving the court its most famous nineteenth-century European visitor.",
+      "Received David Livingstone at his capital.",
     keyEvents: [
       "In 1867 welcomed the missionary-explorer David Livingstone, then on the last expedition of his life, at the royal capital near the Mofwe Lagoon.",
       "Reigned as Bemba and Ngoni raids and Swahili-Arab traders pressed on the Kingdom's trade and tribute."
     ],
     governance:
-      "The court held as a centre of tribute, adjudication, and regional authority through a season of outside pressure.",
+      "",
     warsDiplomacyTrade:
-      "Livingstone's journals describe a court central to interior trade, with rivals pressing at its edges.",
+      "",
     culturalNote:
-      "Livingstone's account is a key outside record of the mid-century court.",
+      "Livingstone wrote about the court in his Last Journals.",
     sourceNote: "David Livingstone, Last Journals (1867-68); Gordon."
   },
   8: {
     historicalRole:
-      "Held a brief and turbulent reign during the years when Tippu Tip and Msiri were at their most aggressive on the kingdom's borders.",
+      "Reigned for two years, while Tippu Tip and Msiri were raiding on the Kingdom's borders.",
     keyEvents: [
-      "Reigned barely two years amid the succession instability that followed the killing of a Mwata Kazembe in 1870.",
-      "The Swahili-Arab commander Tippu Tip and Msiri's Yeke pressed hard on Kazembe's trade and territory in these years."
+      "Came to the throne after a Mwata Kazembe was killed in 1870.",
+      "Much of the long-distance trade was now in the hands of the Yeke and the Swahili-Arab traders."
     ],
     governance:
-      "Customary authority held at the royal seat through a period of acute external pressure.",
+      "",
     warsDiplomacyTrade:
-      "Yeke and Swahili-Arab networks now carried much of the long-distance trade the Kingdom had once directed.",
+      "",
     culturalNote: "",
-    sourceNote: "Gordon; Tippu Tip and Yeke Kingdom historiography."
+    sourceNote: "Gordon; histories of Tippu Tip and the Yeke kingdom."
   },
   9: {
     historicalRole:
-      "A ruler of contested and interrupted reigns, deposed and later restored, whose tenure falls in the years when the succession itself was under outside pressure.",
+      "Was deposed and later restored, in years when outside traders took sides in the succession.",
     keyEvents: [
-      "Held the throne across disputed periods, deposed and returning as rival factions and outside traders influenced the succession.",
-      "Reigned on the eve of European partition, as the British and the Congo Free State closed in on the Luapula."
+      "Reigned just before the British and the Congo Free State divided the Luapula between them."
     ],
     governance:
-      "Central authority was contested; the rebuilding of the royal seat fell to his successor.",
+      "",
     warsDiplomacyTrade:
-      "Trade continued alongside the Yeke and Swahili-Arab networks then working the routes.",
+      "",
     culturalNote: "",
-    sourceNote: "Contested succession: Gordon; Cunnison, History on the Luapula."
+    sourceNote: "Gordon; Cunnison, History on the Luapula."
   },
   10: {
     historicalRole:
-      "Rebuilt Kazembe authority at Mwansabombwe and met the arrival of European rule, signing the concession that made the kingdom one of the earliest British protectorates in the region.",
+      "Signed the 1890 agreement with the British, fought their Company for four years, and rebuilt the capital at Mwansabombwe.",
     keyEvents: [
       "Signed the 1890 concession with Alfred Sharpe granting protection and mineral rights to the British South Africa Company; Kazembe is recorded as a British protectorate from 1892.",
       "Resisted the Company between 1895 and 1899, until a military expedition from British Central Africa (Nyasaland) imposed colonial administration in 1899.",
-      "Rebuilt the royal capital at Mwansabombwe after the disorder of the late nineteenth century."
+      "Rebuilt the royal capital at Mwansabombwe."
     ],
     governance:
-      "Restored court order, land administration, and tribute while absorbing the shock of colonial overrule.",
+      "",
     warsDiplomacyTrade:
-      "Presided over the transition from independent kingdom to colonial protectorate.",
+      "",
     culturalNote:
-      "Remembered by the praise names Kanyembo 'Mubanga' Ntemena.",
+      "His praise name was Kanyembo 'Mubanga' Ntemena.",
     sourceNote: "Alfred Sharpe concession (1890); BSAC records; Gordon; Cunnison."
   },
   11: {
     historicalRole:
-      "Ruled through the first two decades of colonial administration, when the Mwata's authority was folded into the machinery of indirect rule.",
+      "Reigned for fifteen years under the first colonial administration, through the First World War.",
     keyEvents: [
-      "Reigned as British administration, boundary-making between Northern Rhodesia and the Congo, and mission expansion reshaped the valley.",
-      "Held the customary office through the First World War years and the early native-authority system."
+      "The border between Northern Rhodesia and the Congo was fixed along the Luapula.",
+      "The London Missionary Society opened its girls' school at Mbereshi in 1915, under Mabel Shaw."
     ],
     governance:
-      "Bridged Lunda kingship and the colonial native administration built around chiefly authority.",
+      "",
     warsDiplomacyTrade:
-      "Trade and tribute were now regulated within colonial structures and the new international border on the Luapula.",
+      "",
     culturalNote:
-      "Remembered by the praise names Muonga 'Kamwefu' Kapakata.",
-    sourceNote: "Colonial-period record: Gordon; Cunnison; published Kazembe lineage."
+      "His praise name was Muonga 'Kamwefu' Kapakata.",
+    sourceNote: "Gordon; Cunnison; published Kazembe lineage."
   },
   12: {
     historicalRole:
-      "Maintained the throne through the consolidation of indirect rule between the world wars.",
+      "Reigned for seventeen years between the two world wars.",
     keyEvents: [
-      "Reigned as the Native Authority system formalised the Mwata's role within colonial Northern Rhodesia.",
-      "Oversaw court and ceremony through the interwar decades of growing labour migration to the mines."
+      "The colonial government made the Mwata a Native Authority, with a formal place in the administration of Northern Rhodesia.",
+      "More and more of our men left the valley to work in the mines."
     ],
     governance:
-      "Adjudicated land, lineage, and community disputes through customary structures recognised by the colonial state.",
+      "",
     warsDiplomacyTrade: "",
     culturalNote:
-      "Remembered by the praise names Chinyanta 'Kamima' Kasasa.",
-    sourceNote: "Colonial-period record: Gordon; Cunnison."
+      "His praise name was Chinyanta 'Kamima' Kasasa.",
+    sourceNote: "Gordon; Cunnison."
   },
   13: {
     historicalRole:
-      "Held a short reign immediately before the modernising era of Kazembe XIV.",
+      "Reigned for five years, before Mwata Kazembe XIV.",
     keyEvents: [
-      "Reigned in the years leading up to the Second World War and the reforms of his successor.",
-      "Kept court and ceremony through a period of growing labour migration to the Copperbelt and the Katanga mines."
+      "Many of our people were leaving for the mines of the Copperbelt and Katanga in these years."
     ],
     governance:
-      "Maintained customary authority within the colonial native administration.",
+      "",
     warsDiplomacyTrade: "",
     culturalNote:
-      "Remembered by the praise names Kanyembo Chibumbu 'Chinkonkole'.",
-    sourceNote: "Colonial-period record: Gordon; published Kazembe lineage."
+      "His praise name was Kanyembo Chibumbu 'Chinkonkole'.",
+    sourceNote: "Gordon; published Kazembe lineage."
   },
   14: {
     historicalRole:
-      "The first modernising Mwata. Educated and employed in Elizabethville, he spoke fluent French and English and brought that outlook to the throne in the 1940s.",
+      "Was schooled and worked in Elizabethville, spoke French and English, and rebuilt the capital in the 1940s.",
     keyEvents: [
-      "Galvanised the LNA, renaming it the Lunda National Association and appointing members with an energy for change and development.",
-      "Encouraged the building of schools, clinics, and roads in Mwansabombwe and the expansion of missions such as Mbereshi.",
+      "Renamed and reorganised the Lunda National Association, and put people in it who wanted change.",
+      "Pressed for schools, clinics, and roads in Mwansabombwe, and for the growth of missions such as Mbereshi.",
       "Wrote an account of the chieftainship, edited by the White Father missionary Edouard Labreque and published in Chibemba as Ifikolwe Fyandi na Bantu Bandi (My Ancestors and My People)."
     ],
     governance:
-      "Reorganised the Lunda National Association as an engine of development and expanded the royal office's liaison with civil administration.",
+      "Raised brick offices for the administration, named the streets, and built a permanent two-storey palace.",
     warsDiplomacyTrade: "",
     culturalNote:
-      "Remembered as the modernising Mwata: brick administration buildings, street naming, a permanent two-storey palace, and the written record of Lunda ancestry.",
-    sourceNote: "Documented: Gordon; Ifikolwe Fyandi na Bantu Bandi (Kazembe XIV, ed. E. Labreque)."
+      "",
+    sourceNote: "Gordon; Ifikolwe Fyandi na Bantu Bandi (Kazembe XIV, ed. E. Labreque)."
   },
   15: {
     historicalRole:
-      "Reigned through the early years of mass nationalism, as the copper economy and anti-colonial politics transformed Northern Rhodesia.",
+      "Reigned for seven years, as the movement for independence gathered strength in Northern Rhodesia.",
     keyEvents: [
-      "Held the throne during the rise of the independence movement and the short-lived Central African Federation from 1953.",
-      "Maintained the royal office as labour migration and party politics reached deep into the Luapula."
+      "Northern Rhodesia became part of the Central African Federation in 1953, during his reign."
     ],
     governance:
-      "Sustained customary authority and ceremony through a period of rapid political change.",
+      "",
     warsDiplomacyTrade: "",
     culturalNote: "",
-    sourceNote: "Twentieth-century record: Gordon; Office of the Mwata Kazembe."
+    sourceNote: "Gordon; Office of the Mwata Kazembe."
   },
   16: {
     historicalRole:
-      "Held the final reign before Zambian independence, in the years of decisive nationalist advance.",
+      "Reigned for four years, close to the end of colonial rule.",
     keyEvents: [
-      "Reigned through the last years of colonial rule as the independence movement gathered force.",
-      "His short tenure closed the colonial chapter of the Kazembe kingship."
+      "Zambia became independent three years after his reign ended."
     ],
     governance:
-      "Maintained the royal office and ceremony on the threshold of independence.",
+      "",
     warsDiplomacyTrade: "",
     culturalNote:
-      "Remembered by the praise names Kanyembo Kapema (Kanyembo V).",
-    sourceNote: "Twentieth-century record: Gordon; published Kazembe lineage."
+      "His praise name was Kanyembo Kapema (Kanyembo V).",
+    sourceNote: "Gordon; published Kazembe lineage."
   },
   17: {
     historicalRole:
-      "The Mwata who carried the kingdom into independent Zambia and revived the Umutomboko as a great public ceremony of Lunda identity.",
+      "Led the Kingdom through independence and brought Umutomboko back as a public ceremony.",
     keyEvents: [
-      "Installed in 1961; reigned through Zambian independence in 1964 and the first two decades of the republic, until 1983.",
-      "In 1971, on the tenth anniversary of his installation, revived the Umutomboko in the public form it takes today.",
+      "Installed in 1961 and reigned until 1983. Zambia became independent in 1964.",
+      "In 1971, ten years after his installation, he revived Umutomboko in the form we see today. That first celebration had one hundred and thirty invited guests.",
       "Father of the reigning Mwata Kazembe XIX."
     ],
     governance:
-      "Positioned the traditional throne within the institutions of the independent Zambian state.",
+      "",
     warsDiplomacyTrade:
-      "Sustained the fisheries and farming economy of the Luapula Valley.",
+      "",
     culturalNote:
-      "The modern Umutomboko festival at Mwansabombwe dates its present form to his 1971 revival.",
+      "A bronze statue of him dancing stands at Mwansabombwe.",
     sourceNote: "UNZA dissertation on Umutomboko; Kazembe lineage; photographic record (1961)."
   },
   18: {
     historicalRole:
-      "A scholar-king who set down the history and meaning of the Umutomboko in print, bridging the throne and the academy.",
+      "Francis Xavier Munona Chinyanta, praised as Mwata Kafumbe. He wrote the book on Umutomboko, made the ceremony known across Zambia, and served in government while he reigned.",
     keyEvents: [
       "Reigned from 1983 until his death in June 1998.",
-      "Co-authored Mutomboko Ceremony and the Lunda-Kazembe Dynasty with Chileya J. Chiwale, a standard account of the ceremony's meaning and history.",
-      "Led the kingdom through Zambia's transition from one-party rule to multiparty democracy in 1991."
+      "President Kaunda made him a District Governor. He was sworn in at State House on 13 October 1985.",
+      "Work on the Umutomboko arena was under way in his reign, by 1986.",
+      "Wrote Mutomboko Ceremony and the Lunda-Kazembe Dynasty with Chileya J. Chiwale. It was published in 1989."
     ],
     governance:
-      "Maintained court, council, and ceremony through a period of national political change.",
+      "",
     warsDiplomacyTrade: "",
     culturalNote:
-      "His book remains a principal written source on the Umutomboko.",
+      "The girls' dances chilumwalumwa, ichinkwasa, and amalepeka became famous in his time.",
     sourceNote: "Munona Chinyanta & C. J. Chiwale, Mutomboko Ceremony and the Lunda-Kazembe Dynasty; UNZA."
   },
   19: {
     historicalRole:
-      "The reigning Mwata Kazembe, son of Mwata Kazembe XVII, chosen in 1998 and installed at Mwansabombwe as the living centre of the Lunda-Kazembe kingdom.",
+      "The reigning Mwata Kazembe, son of Mwata Kazembe XVII.",
     keyEvents: [
       "Chosen as Mwata Kazembe XIX in 1998 at the age of thirty-six.",
-      "Presides each July over the Umutomboko, now a major national cultural festival.",
-      "Represents the eastern Lunda in regional and cross-border Lunda relations across Zambia and the Democratic Republic of the Congo."
+      "Leads Umutomboko every July.",
+      "Speaks for the eastern Lunda among the Lunda of Zambia and the Democratic Republic of the Congo."
     ],
     governance:
-      "Centre of royal authority, council deliberation, ceremony, and kingdom communications from Mwansabombwe in Luapula Province.",
+      "",
     warsDiplomacyTrade:
-      "Champions the fisheries, farming, and development of the Luapula Valley.",
+      "",
     culturalNote:
-      "The contemporary Umutomboko is the public climax of Kazembe royal and community identity.",
+      "",
     sourceNote: "Office of the Mwata Kazembe; Zambia Tourism; UNZA; press record."
   }
 };

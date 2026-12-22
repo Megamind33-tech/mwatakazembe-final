@@ -32,6 +32,8 @@ Open `http://localhost:8080/` in a browser.
 | `vercel.json` | Clean addresses (`/mutomboko` serves `mutomboko.html`) |
 | `src/app.js` | Navigation, page routing, UI rendering |
 | `src/kingdom-data.js` | IA, copy, governance/home content; imports verified history from `data.js` |
+| `src/umutomboko-data.js` | Umutomboko 2026 pictures, the Abena Mumba, the arena, and the sponsors (add a sponsor to `sponsors.list`) |
+| `src/image-credits.js` | Every picture: file, caption, credit, alt text |
 | `src/data.js` | Verified rulers, ceremony steps, routes, sources, calendar |
 | `src/theme.css` | Shell (top bar, menus, footer), home page, shared cards, buttons, motion. Loads after `styles.css` |
 | `src/styles.css` | Colour, type and spacing tokens; layouts particular to one section |
@@ -56,4 +58,5 @@ Open `http://localhost:8080/` in a browser.
 - Titles of long pages are listed under "On this page" by `addContents` in `app.js`; a new `.subsection` with an id and a heading joins the list by itself.
 - The Mwata's portrait in the governance chart must stay larger than any officer's card.
 - Home page tiles use small copies in `assets/images/kazembe/home/`; opening slides load their pictures one ahead.
+- The ceremony is written **Umutomboko**; "Mutomboko" stays only in the titles of books and reports, and in addresses.
 - Google Fonts from CDN; degrades to system fonts offline.

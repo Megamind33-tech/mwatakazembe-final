@@ -8,6 +8,7 @@ import {
   kingdomAgencies,
   kingdomSections,
   kings,
+  mbereshi,
   mwataCabinet,
   museumItems,
   navigation,
@@ -19,6 +20,7 @@ import {
   supportNav
 } from "./kingdom-data.js";
 import { icon } from "./icons.js";
+import { arena, bearers, sponsors } from "./umutomboko-data.js";
 import { esc } from "./ui-helpers.js";
 
 const QUICK_LINKS = [
@@ -42,6 +44,9 @@ function buildIndex() {
     (item.children || []).forEach((c) => add(c.label, item.label, c.href));
   });
   add("Royal Museum", "Page", "#museum", "regalia artefacts");
+  [bearers, arena].forEach((s, i) => add(s.title, "Umutomboko", ["#mutomboko-bearers", "#mutomboko-arena"][i], s.paragraphs.join(" ")));
+  sponsors.list.forEach((s) => add(s.name, "Sponsor", "#mutomboko-sponsors"));
+  add(mbereshi.title, "Heritage", "#kingdom-mbereshi", mbereshi.paragraphs.join(" "));
   kings.forEach((k) => add(`${k.title}, ${k.name}`, "Mwata", k.id <= 10 ? `#mwata-${k.id}` : "#kingdom-timeline", `${k.reign} ${k.note}`));
   kingdomSections.forEach((s) => add(s.title, "History", `#${s.id}`, `${s.deck} ${s.paragraphs.join(" ")}`));
   ceremonySteps.forEach((s) => add(s.title, "Umutomboko", "#mutomboko-program", `${s.label} ${s.summary}`));

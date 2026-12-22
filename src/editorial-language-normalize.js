@@ -4,9 +4,6 @@ const replaceEverywhere = (value) => String(value).replaceAll("Mutomboko", "Umut
 
 for (const source of sources) {
   if (source.id === "mot2025") source.title = "2025 Umutomboko notice";
-  if (source.id === "commons") source.note = "Reusable media category containing the Kazembe map, 2017 ceremony photographs, and a 1961 Mwata Kazembe XVII photograph.";
-  if (source.id === "commons-current") source.note = "CC BY-SA 4.0 image by ChaloNiZambia, dated 29 July 2017, showing Mwata Kazembe at the 2017 ceremony.";
-  if (source.id === "smithsonian") source.note = "CC0 public-domain 1873 Royal Geographical Society volume gathering Portuguese expedition material connected to the historical Cazembe source title.";
 }
 
 for (const artifact of artifacts) {

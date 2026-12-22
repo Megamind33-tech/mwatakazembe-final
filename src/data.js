@@ -5,7 +5,7 @@ export const sources = [
     label: "Zambia Tourism Agency",
     title: "Umutomboko Ceremony",
     url: "https://www.zambia.travel/umutomboko.html",
-    note: "Official tourism summary: location, annual timing, two-day structure, Kola migration memory, and the meaning of Umutomboko as a dance of conquest."
+    note: "where and when Umutomboko is held, and what the dance means."
   },
   {
     id: "unza",
@@ -13,7 +13,7 @@ export const sources = [
     label: "UNZA dissertation",
     title: "Cultural Tourism in Zambia: A Case Study of Umutomboko Traditional Ceremony, 1961-2017",
     url: "https://dspace.unza.zm/bitstreams/9ecd9cbe-8b9c-46f5-8b75-3f4b5fce9bb8/download",
-    note: "Caroline Mwiinga's 2023 MA dissertation documents the transformation of Umutomboko, ritual processions, social effects, and ceremony logistics."
+    note: "Caroline Mwiinga's 2023 study of Umutomboko from 1961 to 2017."
   },
   {
     id: "smithsonian",
@@ -21,7 +21,7 @@ export const sources = [
     label: "Smithsonian Libraries",
     title: "The Lands of Cazembe",
     url: "https://library.si.edu/digital-library/book/landsofcazembel00roya",
-    note: "CC0 public-domain 1873 Royal Geographical Society volume gathering Portuguese expedition material connected to Cazembe."
+    note: "The Lands of Cazembe (1873), the Portuguese expeditions in English translation."
   },
   {
     id: "commons",
@@ -29,7 +29,7 @@ export const sources = [
     label: "Wikimedia Commons",
     title: "Kazembe media category",
     url: "https://commons.wikimedia.org/wiki/Category:Kazembe",
-    note: "Reusable media category containing the Kazembe map, 2017 ceremony photographs, and a 1961 Mwata Kazembe XVII photograph."
+    note: "photographs and maps of the Kingdom."
   },
   {
     id: "commons-current",
@@ -37,7 +37,7 @@ export const sources = [
     label: "Commons portrait",
     title: "Mwata Kazembe at Mtomboko 2017 02",
     url: "https://commons.wikimedia.org/wiki/File:Mwata_Kazembe_at_Mtomboko_2017_02.webp",
-    note: "CC BY-SA 4.0 image by ChaloNiZambia, dated 29 July 2017, showing Mwata Kazembe at the Mtomboko Ceremony."
+    note: "photograph of the Mwata at Umutomboko, 29 July 2017."
   },
   {
     id: "user-home-portrait",
@@ -61,7 +61,7 @@ export const sources = [
     label: "Kazembe lineage table",
     title: "Kazembe / Mwata Kazembe lineage",
     url: "https://www.chalochatu.org/Mwata_Kazembe",
-    note: "Outside lineage reference, corroborating the record of the Kingdom for the reigns listed here."
+    note: "list of the Mwatas and their reigns on Chalo Chatu, the Zambian encyclopaedia."
   },
   {
     id: "gordon",
@@ -69,7 +69,7 @@ export const sources = [
     label: "Journal of African History",
     title: "History on the Luapula Retold",
     url: "https://www.cambridge.org/core/journals/journal-of-african-history/article/history-on-the-luapula-retold-landscape-memory-and-identity-in-the-kazembe-kingdom/19989870F232E77A3CB7057EAA8BDABF",
-    note: "David Gordon's study of landscape, memory, identity, and historical retelling in the Kazembe Kingdom."
+    note: "David Gordon on how the Kazembe Kingdom remembers its history."
   },
   {
     id: "britannica",
@@ -77,7 +77,7 @@ export const sources = [
     label: "Britannica",
     title: "Kazembe",
     url: "https://www.britannica.com/place/Kazembe",
-    note: "Reference overview of Kazembe as a highly organized Lunda kingdom and its tribute/trade networks."
+    note: "encyclopaedia article on the Kazembe Kingdom."
   },
   {
     id: "mot2025",
@@ -101,7 +101,7 @@ export const sources = [
     label: "Ministry of Tourism",
     title: "Mwata pays homage to ancestors at Mutomboko, 28 July 2023",
     url: "https://www.mot.gov.zm/?p=2738",
-    note: "Government report of the homage at Toka-toka Village, naming the trench impembwe, its use against intruders, and the beer and seasonal seed carried by the villages."
+    note: "report on the homage at Toka-toka Village, July 2023."
   },
   {
     id: "mot-mutomboko-2024",
@@ -109,7 +109,7 @@ export const sources = [
     label: "Ministry of Tourism",
     title: "2024 Mutomboko Ceremony Report",
     url: "https://www.mot.gov.zm/wp-content/uploads/2024/09/2024-MUTOMBOKO-CEREMONY-REPORT.pdf",
-    note: "Ceremony report recording the homage at the trench as the act that opens Umutomboko, and the restriction of entry at Mpembwe ya Keleka."
+    note: "report on the 2024 ceremony."
   },
   {
     id: "nkwazi-mutomboko",
@@ -117,7 +117,23 @@ export const sources = [
     label: "Nkwazi Magazine",
     title: "Mutomboko Ceremony: An Epic of the Luba-Lunda",
     url: "https://nkwazimagazine.com/mutomboko-ceremony-an-epic-of-the-luba-lunda/",
-    note: "Feature account of the trench as a hidden refuge in time of war, its secrecy, and the visit to Mpembwe within the ceremony sequence."
+    note: "magazine feature on the ceremony."
+  },
+  {
+    id: "mabel-shaw",
+    type: "reference",
+    label: "Wikipedia",
+    title: "Mabel Shaw (missionary)",
+    url: "https://en.wikipedia.org/wiki/Mabel_Shaw_(missionary)",
+    note: "article on Mabel Shaw."
+  },
+  {
+    id: "mabel-shaw-photo",
+    type: "media",
+    label: "Wikimedia Commons",
+    title: "Chief Kazembe with missionary Mabel Shaw",
+    url: "https://commons.wikimedia.org/wiki/File:Chief_Kazembe_with_missionary_Mabel_Shaw.png",
+    note: "the photograph, from the collection of SOAS in London."
   }
 ];
 
@@ -350,10 +366,10 @@ export const ceremonySteps = [
     id: "mpembwe",
     day: "Day 1",
     label: "Mpembwe",
-    title: "Ancestral Ground",
+    title: "Thanks at the Trench",
     location: "Mpembwe ya Keleka",
     objectIds: ["umondo"],
-    summary: "A return to a remembered refuge and ancestral point, treated by the site as sacred landscape rather than spectacle.",
+    summary: "The Mwata goes to the trench that hid our people in time of war. The villages bring beer and seed from the season's harvest, and he gives thanks to the ancestors.",
     evidence: "UNZA records ritual processions prior to the public celebration and names Mpembwe in the ceremony sequence.",
     sources: ["unza"]
   },
@@ -361,10 +377,10 @@ export const ceremonySteps = [
     id: "mutentamo",
     day: "Day 1",
     label: "Mutentamo",
-    title: "Installation and Tribute",
-    location: "Palace grounds / miyombo trees",
+    title: "Chiefs Are Installed",
+    location: "Under the miyombo trees, west gate of the palace",
     objectIds: ["amapango-ulupemba"],
-    summary: "Installation and recognition of hereditary authority, with court hierarchy made public through naming, blessing, and seating.",
+    summary: "A circle is drawn on the ground for each chief or headman to be installed. A Kalunda calls out the names, each one sits in his circle, and the Mwata tells them to care for their people.",
     evidence: "Described in ceremony documentation as part of the pre-arena ritual order.",
     sources: ["unza"]
   },
@@ -372,10 +388,10 @@ export const ceremonySteps = [
     id: "ngona",
     day: "Day 2",
     label: "Ng'ona River",
-    title: "River Offering",
+    title: "Food for the Two Brothers",
     location: "Ng'ona River",
     objectIds: ["umondo", "amapango-ulupemba"],
-    summary: "Food, drink, and ritual action connect water, memory, and the spirits of Chinyanta and Kasombola before public return.",
+    summary: "Dressed in white, the Mwata walks to the river. Food and beer are thrown into the water for Chinyanta and Kasombola, the royal brothers who were drowned.",
     evidence: "UNZA figure list and descriptions identify river offering scenes and ancestral feeding at Ng'ona.",
     sources: ["unza"]
   },
@@ -383,10 +399,10 @@ export const ceremonySteps = [
     id: "ichota",
     day: "Day 2",
     label: "Ichota",
-    title: "Palace Threshold",
+    title: "The Mwata Comes Out",
     location: "Ichota palace",
     objectIds: ["akatasa-cibangula", "umondo"],
-    summary: "The Mwata's emergence from palace space marks a threshold between restricted royal preparation and mass public witness.",
+    summary: "He comes out of the palace in the red ingala, beads, and lion-skin armbands, and shakes the bells on his skirt. Then he beats the umondo drum to speak with his ancestors.",
     evidence: "Ceremony accounts describe palace-to-arena transition, royal regalia, and drumming.",
     sources: ["unza", "commons"]
   },
@@ -394,10 +410,10 @@ export const ceremonySteps = [
     id: "muselo-procession",
     day: "Day 2",
     label: "Muselo",
-    title: "Carried Authority",
-    location: "Palace route",
+    title: "Carried by the Abena Mumba",
+    location: "From the palace to the arena",
     objectIds: ["muselo", "akatasa-cibangula"],
-    summary: "The procession converts route into theatre. The crowd sees authority move through space before the dance.",
+    summary: "The bearers in red lift the Mwata on the muselo and carry him to the arena, dancing and turning it so that everyone can see him.",
     evidence: "UNZA figure list includes the royal carriage and procession imagery.",
     sources: ["unza"]
   },
@@ -408,32 +424,32 @@ export const ceremonySteps = [
     title: "Dance of Conquest",
     location: "Main arena, Mwansabombwe",
     objectIds: ["mpoko-imbafi", "akatasa-cibangula"],
-    summary: "The public dance centers conquest, conquest memory, and continuity. The site avoids flattening it into performance-only tourism.",
+    summary: "A woman with the title of Nachituti sets a basket of soil at the Mwata's feet, giving him the land. Girls and women dance first. Then the Mwata dances alone with sword and axe.",
     evidence: "Zambia Tourism defines Umutomboko as a dance of conquest and places it in the last weekend of July.",
     sources: ["zta", "unza"]
   }
 ];
 
 export const kings = [
-  { id: 1, name: "Ng'anga Bilonda", reign: "c. 1740-1745", title: "Mwata Kazembe I", era: "foundation", confidence: "oral tradition", note: "Founder associated with the Lunda migration and Luapula crossing memory.", sources: ["zta", "gordon"] },
-  { id: 2, name: "Kanyembo Mpemba", reign: "c. 1745-1760", title: "Mwata Kazembe II", era: "expansion", confidence: "secondary synthesis", note: "Expanded territory, tribute, and citizenship networks.", sources: ["britannica"] },
-  { id: 3, name: "Ilunga Lukwesa", reign: "c. 1760-1805", title: "Mwata Kazembe III", era: "trade", confidence: "secondary synthesis", note: "Associated with peak-era diplomacy, Portuguese contact, and the Nachituti memory.", sources: ["smithsonian", "britannica"] },
-  { id: 4, name: "Tishibangu Keleka Mozi", reign: "1805-1850", title: "Mwata Kazembe IV", era: "trade", confidence: "archive-supported", note: "Encouraged contact with Portuguese traders and the copper/ivory trade world.", sources: ["smithsonian"] },
-  { id: 5, name: "Muonga Kapumba Mfwama Kasawo Muonga I", reign: "c. 1850-1854", title: "Mwata Kazembe V", era: "trade", confidence: "lineage record", note: "Short reign at the onset of the mid-century slowdown in Kazembe trade.", sources: ["gordon"] },
-  { id: 6, name: "Chinyanta Munona", reign: "1854-1862", title: "Mwata Kazembe VI", era: "trade", confidence: "oral and colonial record", note: "Granted Msiri leave to settle in Katanga in 1856, a turning point in the kingdom's fortunes.", sources: ["gordon"] },
-  { id: 7, name: "Muonga Nsemba", reign: "1862-1870", title: "Mwata Kazembe VII", era: "trade", confidence: "archive-supported", note: "Associated with David Livingstone's 1867-1868 visit to the Kazembe court.", sources: ["smithsonian"] },
-  { id: 8, name: "Chinkonkole Kafuti", reign: "1870-1872", title: "Mwata Kazembe VIII", era: "trade", confidence: "period record", note: "Brief reign during the instability that followed the killing of a Mwata Kazembe in 1870.", sources: ["gordon"] },
-  { id: 9, name: "Lukwesa Mpanga", reign: "1872-1883 / 1885-1886", title: "Mwata Kazembe IX", era: "colonial", confidence: "contested dates", note: "Disputed reigns reflect succession conflict under mounting outside pressure.", sources: ["gordon"] },
-  { id: 10, name: "Kanyembo Ntemena", reign: "1883-1885 / 1886-1904", title: "Mwata Kazembe X", era: "colonial", confidence: "secondary synthesis", note: "Linked to rebuilding at Mwansabombwe after British punitive pressure.", sources: ["gordon"] },
-  { id: 11, name: "Muonga Kapakata", reign: "1904-1919", title: "Mwata Kazembe XI", era: "colonial", confidence: "colonial period", note: "Ruled during early indirect administration and mission-era change.", sources: ["gordon"] },
-  { id: 12, name: "Chinyanta Kasasa", reign: "1919-1936", title: "Mwata Kazembe XII", era: "colonial", confidence: "colonial period", note: "Maintained chiefly authority inside colonial administrative structures.", sources: ["gordon"] },
-  { id: 13, name: "Chinkonkole", reign: "1936-1941", title: "Mwata Kazembe XIII", era: "colonial", confidence: "limited public record", note: "Short reign preceding the modernizing period.", sources: ["gordon"] },
-  { id: 14, name: "Shadreck Chinyanta Nankula", reign: "1941-1950", title: "Mwata Kazembe XIV", era: "independence", confidence: "documented", note: "Modernizing ruler linked with Ifikolwe Fyandi, palace building, and Lunda associations.", sources: ["gordon"] },
-  { id: 15, name: "Brown Ngombe", reign: "1950-1957", title: "Mwata Kazembe XV", era: "independence", confidence: "twentieth-century record", note: "Reigned through the rise of mass nationalism and the Central African Federation.", sources: ["gordon"] },
-  { id: 16, name: "Kanyembo Kapema", reign: "1957-1961", title: "Mwata Kazembe XVI", era: "independence", confidence: "twentieth-century record", note: "Held the final reign before Zambian independence.", sources: ["gordon"] },
-  { id: 17, name: "Paul Kanyembo Lutaba", reign: "1961-1983", title: "Mwata Kazembe XVII", era: "independence", confidence: "photographic + academic", note: "Crowned in 1961; linked to the emergence of Umutomboko as a national cultural event.", sources: ["unza", "commons"] },
-  { id: 18, name: "Munona Chinyanta", reign: "1983-1998", title: "Mwata Kazembe XVIII", era: "contemporary", confidence: "modern record", note: "Bridged traditional authority and civil administration during late one-party and early multiparty eras.", sources: ["unza"] },
-  { id: 19, name: "Paul Mpemba Kanyembo Kapale Mpalumena", reign: "1998-present", title: "Mwata Kazembe XIX", era: "contemporary", confidence: "current office", note: "Installed in 1998. Presides over Umutomboko and carries the Kingdom in regional and cross-border Lunda relations.", sources: ["kazembe-lineage", "commons-current", "zta", "unza"] }
+  { id: 1, name: "Ng'anga Bilonda", reign: "c. 1740-1745", title: "Mwata Kazembe I", era: "foundation", confidence: "oral tradition", note: "Founder of the line. He led our people east from Kola.", sources: ["zta", "gordon"] },
+  { id: 2, name: "Kanyembo Mpemba", reign: "c. 1745-1760", title: "Mwata Kazembe II", era: "expansion", confidence: "published histories", note: "Crossed the Luapula, defeated the Shila, and won the valley.", sources: ["britannica"] },
+  { id: 3, name: "Ilunga Lukwesa", reign: "c. 1760-1805", title: "Mwata Kazembe III", era: "trade", confidence: "published histories", note: "Received the first Portuguese expedition in 1798, when the Kingdom was at its height.", sources: ["smithsonian", "britannica"] },
+  { id: 4, name: "Tishibangu Keleka Mozi", reign: "1805-1850", title: "Mwata Kazembe IV", era: "trade", confidence: "expedition accounts", note: "Reigned for some forty-five years and received Monteiro and Gamitto in 1831.", sources: ["smithsonian"] },
+  { id: 5, name: "Muonga Kapumba Mfwama Kasawo Muonga I", reign: "c. 1850-1854", title: "Mwata Kazembe V", era: "trade", confidence: "our own record", note: "Reigned for about four years as rival traders moved in on our routes.", sources: ["gordon"] },
+  { id: 6, name: "Chinyanta Munona", reign: "1854-1862", title: "Mwata Kazembe VI", era: "trade", confidence: "oral and colonial records", note: "Let the trader Msiri settle in Katanga in 1856, which cost us the copper trade.", sources: ["gordon"] },
+  { id: 7, name: "Muonga Nsemba", reign: "1862-1870", title: "Mwata Kazembe VII", era: "trade", confidence: "expedition accounts", note: "Received David Livingstone at his court in 1867.", sources: ["smithsonian"] },
+  { id: 8, name: "Chinkonkole Kafuti", reign: "1870-1872", title: "Mwata Kazembe VIII", era: "trade", confidence: "published histories", note: "Reigned for two years after the killing of a Mwata Kazembe in 1870.", sources: ["gordon"] },
+  { id: 9, name: "Lukwesa Mpanga", reign: "1872-1883 / 1885-1886", title: "Mwata Kazembe IX", era: "colonial", confidence: "contested dates", note: "Was deposed and came back to the throne more than once.", sources: ["gordon"] },
+  { id: 10, name: "Kanyembo Ntemena", reign: "1883-1885 / 1886-1904", title: "Mwata Kazembe X", era: "colonial", confidence: "published histories", note: "Rebuilt the capital at Mwansabombwe after the British expedition of 1899.", sources: ["gordon"] },
+  { id: 11, name: "Muonga Kapakata", reign: "1904-1919", title: "Mwata Kazembe XI", era: "colonial", confidence: "colonial records", note: "Reigned while the mission at Mbereshi opened its girls' school in 1915.", sources: ["gordon"] },
+  { id: 12, name: "Chinyanta Kasasa", reign: "1919-1936", title: "Mwata Kazembe XII", era: "colonial", confidence: "colonial records", note: "Reigned for seventeen years between the two world wars.", sources: ["gordon"] },
+  { id: 13, name: "Chinkonkole", reign: "1936-1941", title: "Mwata Kazembe XIII", era: "colonial", confidence: "few written records", note: "Reigned for five years, up to 1941.", sources: ["gordon"] },
+  { id: 14, name: "Shadreck Chinyanta Nankula", reign: "1941-1950", title: "Mwata Kazembe XIV", era: "independence", confidence: "well documented", note: "Built the two-storey palace, named the streets, and wrote Ifikolwe Fyandi na Bantu Bandi.", sources: ["gordon"] },
+  { id: 15, name: "Brown Ngombe", reign: "1950-1957", title: "Mwata Kazembe XV", era: "independence", confidence: "published histories", note: "Reigned during the Central African Federation and the rise of the independence movement.", sources: ["gordon"] },
+  { id: 16, name: "Kanyembo Kapema", reign: "1957-1961", title: "Mwata Kazembe XVI", era: "independence", confidence: "published histories", note: "The last Mwata to reign wholly under colonial rule.", sources: ["gordon"] },
+  { id: 17, name: "Paul Kanyembo Lutaba", reign: "1961-1983", title: "Mwata Kazembe XVII", era: "independence", confidence: "photographs and research", note: "Installed in 1961. Revived Umutomboko in its public form in 1971.", sources: ["unza", "commons"] },
+  { id: 18, name: "Munona Chinyanta", reign: "1983-1998", title: "Mwata Kazembe XVIII", era: "contemporary", confidence: "published histories", note: "Wrote the standard book on Umutomboko and began the arena. Also served as District Governor.", sources: ["unza"] },
+  { id: 19, name: "Paul Mpemba Kanyembo Kapale Mpalumena", reign: "1998-present", title: "Mwata Kazembe XIX", era: "contemporary", confidence: "reigning", note: "Installed in 1998. Leads Umutomboko every July.", sources: ["kazembe-lineage", "commons-current", "zta", "unza"] }
 ];
 
 export const sourceClaims = [

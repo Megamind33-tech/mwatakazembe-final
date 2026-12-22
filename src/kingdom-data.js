@@ -5,9 +5,9 @@ export const siteMeta = {
   tagline: "THE OFFICIAL DIGITAL HOME OF THE MWATA KAZEMBE KINGDOM",
   headline: "The Royal Seat of the Mwata Kazembe",
   subheadline:
-    "From Mwansabombwe, our throne carries a history of migration, conquest, trade, governance, and living culture.",
+    "We are the Lunda of the Luapula. Our people came east from Kola around 1740, and nineteen Mwatas have led us since.",
   openingStatement:
-    "Our council, our senior chiefs, and the Office of the Mwata coordinate public order, land affairs, Umutomboko, and official communication from our royal seat at Mwansabombwe.",
+    "The website of the Mwata Kazembe, his council, and his chiefs, from the royal seat at Mwansabombwe.",
   heroImage: "assets/images/kazembe/hero/home-portrait.jpg",
   ceremonyImage: "assets/images/kazembe/mutomboko/dance-2017-01.webp",
   mapImage: "assets/images/kazembe/places/kingdom-map-2007.jpg",
@@ -48,7 +48,8 @@ export const navigation = [
       { label: "Royal Household", href: "#mwata-household" },
       { label: "Symbols of Authority", href: "#mwata-symbols" },
       { label: "Palace and Royal Court", href: "#mwata-palace" },
-      { label: "Past Mwatas", href: "#mwata-past" }
+      { label: "Past Mwatas", href: "#mwata-past" },
+      { label: "Photographs of Past Mwatas", href: "#mwata-continuity" }
     ]
   },
   {
@@ -86,6 +87,7 @@ export const navigation = [
       { label: "The Ruler Line", href: "#kingdom-timeline" },
       { label: "Impembwe ya Keleka", href: "#impembwe" },
       { label: "Utumbolo", href: "#utumbolo" },
+      { label: "Mabel Shaw and Mbereshi", href: "#kingdom-mbereshi" },
       { label: "Royal Museum", href: "#museum" },
       { label: "Gallery", href: "#kingdom-gallery" }
     ]
@@ -96,8 +98,12 @@ export const navigation = [
     href: "#mutomboko",
     children: [
       { label: "Meaning of the Ceremony", href: "#mutomboko-meaning" },
+      { label: "Umutomboko 2026 in Pictures", href: "#mutomboko-2026" },
       { label: "Ceremony Stages", href: "#mutomboko-program" },
-      { label: "Photo and Video Gallery", href: "#mutomboko-gallery" },
+      { label: "The Abena Mumba, the Bearers", href: "#mutomboko-bearers" },
+      { label: "The Arena", href: "#mutomboko-arena" },
+      { label: "Past Ceremonies", href: "#mutomboko-gallery" },
+      { label: "Our Sponsors", href: "#mutomboko-sponsors" },
       { label: "Visitor Guidance", href: "#mutomboko-visitor" },
       { label: "Protocol and Dress", href: "#mutomboko-protocol" }
     ]
@@ -153,14 +159,14 @@ export const heroSlides = [
   {
     label: "The Reigning Mwata",
     title: "Mwata Kazembe XIX",
-    text: "Paul Mpemba Kanyembo Kapale Mpalumena holds the royal seat at Mwansabombwe as the centre of authority, ceremony, and public leadership.",
+    text: "Paul Mpemba Kanyembo Kapale Mpalumena, son of Mwata Kazembe XVII, has reigned from Mwansabombwe since 1998.",
     imageCreditId: "hero-home-portrait",
     href: "#mwata"
   },
   {
     label: "State Ceremony",
     title: "Umutomboko, the Dance of Conquest",
-    text: "Two days of ritual at Mwansabombwe, on the last weekend of July, commemorating Lunda arrival and royal authority.",
+    text: "On the last weekend of July the Mwata dances with sword and axe at Mwansabombwe, and we remember how our people came from Kola.",
     imageCreditId: "mutomboko-dance-2017-01",
     href: "#mutomboko"
   },
@@ -191,21 +197,21 @@ export const promoTiles = [
 export const developmentHighlights = [
   {
     title: "Water and Sanitation",
-    text: "An elevated steel tank stands on its tower at our royal seat, holding the supply above the village.",
+    text: "A steel tank on a tower at our royal seat holds the water above the village and feeds the standpipes below it.",
     image: "assets/images/kazembe/home/card-water.webp",
     alt: "The water tower and its tanks at the royal seat",
     href: "#dev-water"
   },
   {
     title: "Tourism and Cultural Economy",
-    text: "Mutomboko and royal heritage draw visitors to Mwansabombwe, with dignified, protocol-led hospitality.",
+    text: "Umutomboko brings visitors to Mwansabombwe on the last weekend of July every year.",
     image: "assets/images/kazembe/home/card-tourism.webp",
     alt: "Chieftainess Lukwesa at Umutomboko, 2017",
     href: "#dev-tourism"
   },
   {
     title: "Heritage Protection",
-    text: "Ceremony, regalia, and historical memory are governed as living heritage, not as museum storage.",
+    text: "We look after the trench at Impembwe, the two Utumbolo, and the brick buildings of the old capital.",
     image: "assets/images/kazembe/home/card-heritage.webp",
     alt: "The shelter raised at Impembwe for the rite",
     href: "#dev-heritage"
@@ -409,15 +415,15 @@ export const homeDevelopmentIds = ["dev-agriculture", "dev-fisheries", "dev-tour
 export const kingdomGlance = [
   { label: "Royal Seat", value: "Mwansabombwe" },
   { label: "Region", value: "Luapula Province, Zambia" },
-  { label: "Cultural Identity", value: "Luba-Lunda / Lunda-Kazembe" },
-  { label: "Major Ceremony", value: "Mutomboko (Umutomboko)" },
+  { label: "Cultural Identity", value: "Eastern Lunda (Luba-Lunda)" },
+  { label: "Major Ceremony", value: "Umutomboko, last weekend of July" },
   {
-    label: "Historic Strength",
-    value: "Trade, diplomacy, migration, conquest, governance"
+    label: "Old Trade",
+    value: "Copper, ivory, salt, and fish"
   },
   {
-    label: "Natural Geography",
-    value: "Luapula River, Lake Mweru, fertile lands, fisheries"
+    label: "Land and Water",
+    value: "Luapula River, Lake Mweru, Mofwe lagoon"
   },
   {
     label: "Governance",
@@ -425,7 +431,7 @@ export const kingdomGlance = [
   },
   {
     label: "Recorded Rulers",
-    value: "19 Mwatas (Lineage I–XIX on record)"
+    value: "Nineteen, from Ng'anga Bilonda to Mwata Kazembe XIX"
   }
 ];
 
@@ -436,11 +442,11 @@ export const kingdomGlance = [
 const KINGDOM_FOUNDED = 1740;
 export const kingdomFigures = [
   { value: KINGDOM_FOUNDED, prefix: "c.", noComma: true, label: "Dynasty Founded", note: "Mwata Kazembe I, Ng'anga Bilonda" },
-  { value: 19, label: "Recorded Mwatas", note: "Lineage I–XIX on record" },
-  { value: 6, label: "Umutomboko Stages", note: "Two-day state ceremony" },
+  { value: 19, label: "Recorded Mwatas", note: "From Ng'anga Bilonda to today" },
+  { value: 6, label: "Umutomboko Stages", note: "Over two days in July" },
   { value: 3, label: "Senior Chiefs", note: "Kanyembo, Kambwili, Lukwesa" },
   { value: 26, label: "Seats of Baluunda", note: "The High Court of the Kingdom" },
-  { value: new Date().getFullYear() - KINGDOM_FOUNDED, suffix: "+", label: "Years on Record", note: "Continuity at Mwansabombwe" }
+  { value: new Date().getFullYear() - KINGDOM_FOUNDED, suffix: "+", label: "Years on Record", note: "Since about 1740" }
 ];
 
 // Offices of the royal seat that the governance chart above does not already
@@ -452,13 +458,13 @@ export const governanceInstitutions = [
     id: "mwata",
     title: "Office of the Mwata Kazembe",
     function:
-      "Supreme traditional authority: installation memory, Umutomboko presidency, public leadership, and final customary decisions at Mwansabombwe."
+      "The Mwata leads Umutomboko, installs chiefs and headmen, and has the last word in matters of custom."
   },
   {
     id: "household",
     title: "Royal Household",
     function:
-      "Palace officers, regalia custodians, Ichota protocol, and domestic arrangements for the reigning Mwata and senior royal family."
+      "The officers who run the palace at Ichota, keep the regalia, and look after the Mwata and the senior royal family."
   }
 ];
 
@@ -467,28 +473,28 @@ export const governanceStructure = [
     id: "mwata",
     title: "Mwata Kazembe",
     tier: 1,
-    description: "Supreme traditional authority, ceremonial head of state, and public symbol of the Kingdom."
+    description: "Head of the Kingdom."
   },
   {
     id: "council",
     title: "Royal Council",
     tier: 2,
     description:
-      "The principal council under the Mwata. Its senior advisers and councilors deliberate on kingdom policy, succession memory, land disputes referred upward, public order, and coordination with civil administration.",
+      "The Mwata's senior advisers. They discuss the affairs of the Kingdom, land disputes sent up from the villages, and dealings with the civil authorities.",
     placeholder: true
   },
   {
     id: "baluunda",
     title: "Baluunda Judicial Council",
     tier: 3,
-    description: "The High Court of the Kingdom, whose Kapa judges hear and rule on the matters brought before the throne."
+    description: "The High Court of the Kingdom. Its judges, each titled Kapa, hear and rule on the matters brought before the throne."
   },
   {
     id: "chiefs",
     title: "Senior Chiefs",
     tier: 4,
     description:
-      "Children of the Mwata: the regional traditional leaders who represent communities, carry tribute corridors and ceremony duty across Luapula, and uphold royal directives.",
+      "Children of the Mwata, each governing a part of the Kingdom and speaking for its people.",
     placeholder: true
   },
   {
@@ -510,7 +516,7 @@ export const governanceStructure = [
     title: "Traditional Court",
     tier: 7,
     description:
-      "Customary adjudication for lineage, marriage, land, and community order, with dispute resolution under established court protocol.",
+      "Hears cases on marriage, lineage, land, and disputes in the community.",
     placeholder: true
   },
   {
@@ -518,7 +524,7 @@ export const governanceStructure = [
     title: "Headmen and Village Structures",
     tier: 7,
     description:
-      "Village-level authority linking households to the chiefs and the royal seat through tribute, representation, ceremony, and dispute referral.",
+      "Headmen look after the villages, speak for their households, and send on the disputes they cannot settle.",
     placeholder: true
   },
   {
@@ -526,7 +532,7 @@ export const governanceStructure = [
     title: "Administration and Agencies",
     tier: 7,
     description:
-      "The working desks of the Kingdom: protocol and communications, ceremony, heritage, tourism, youth, and development. Each is listed in the Kingdom Agencies section below.",
+      "The offices for protocol, ceremony, heritage, tourism, youth, and development. They are listed under Kingdom Agencies below.",
     placeholder: true
   }
 ];
@@ -795,7 +801,7 @@ export const impembwe = {
   intro:
     "Impembwe ya Keleka is a trench dug in the earth at Toka-toka, in our lands. We cut it as a work of defence: a hidden refuge that held the Mwata and our people in time of war, and a line that kept intruders from our royal seat.",
   paragraphs: [
-    "The trench runs long, its course put at some fifty-six kilometres in the published record, and we held its whereabouts in secrecy. Only a few close to the Mwata and to the throne knew where it lay. When word came of intruders among us, or of a threat to the life of the Mwata or to the throne itself, the Mwata withdrew to Impembwe, and the trench kept what it was dug to keep.",
+    "The trench runs long, its course put at some fifty-six kilometres in the published record, and we held its whereabouts in secrecy. Only a few close to the Mwata and to the throne knew where it lay. When word came of intruders among us, or of a threat to the life of the Mwata or to the throne itself, the Mwata withdrew to Impembwe.",
     "We guard the ground still. Entry is not open: the Mwata, His aides, and Headman Toka with his aide are the ones who go in. Our Guardian of Mpembwe, Kapa Makwe Toka of the Abena Mfula clan, keeps the place, and the people of Toka-toka Village have kept the heritage of the trench across the generations.",
     "Each year we clean the trench before the ceremony. Through the dry season it lies under grass, fallen leaves, and bush, and the line of it is hard to read; the clearing opens the course again for the rite. Then our villages carry traditional beer and seed harvested from that season's fields, prepared for the impembwe rite, and we make the offering to the ancestral spirits.",
     "At Impembwe we thank our ancestors for the sacrifice they made in that ground, and it is this act that opens our Umutomboko. Nothing of the public ceremony begins before it. The Mwata goes to Mpembwe first, Ba Kashikayi going before Him and awaiting Him at the trench; only then do we turn to the arena and the dance of conquest."
@@ -844,7 +850,7 @@ export const impembwe = {
     }
   ],
   sourceIds: ["mot-impembwe-2023", "mot-mutomboko-2024", "nkwazi-mutomboko", "unza"],
-  note: "Recorded here from the published account. Our own oral history of Impembwe ya Keleka is held by the Office of the Mwata, and its words stand above this record."
+  note: "This account is taken from published sources. The Office of the Mwata keeps our own oral history of Impembwe ya Keleka."
 };
 
 // Utumbolo — the sacred places of the Umutomboko procession, as given by the
@@ -858,11 +864,11 @@ export const utumbolo = {
   intro:
     "Utumbolo are two of our sacred places, kept along the way of our Umutomboko procession. They carry no separate names of their own. At Utumbolo the Mwata meets Ba Kashikayi and thanks them for their work and for the part they carry in the procession.",
   paragraphs: [
-    "Ba Kashikayi are the officers of the spiritual duties of our Throne. They go before the Mwata on the road to Mpembwe and they await Him at the trench, and it is by their hands that the passage of the Mwata to the Land of the Ancestors, the keeping of our royal graveyard, and the care of the places where our ancestors are remembered are in their hands. At Utumbolo the Mwata halts and gives them His word of appreciation. We stop in the middle of our own ceremony to thank the officers who carry it.",
+    "Ba Kashikayi are the officers of the spiritual duties of our Throne. They go before the Mwata on the road to Mpembwe and they await Him at the trench, and the passage of the Mwata to the Land of the Ancestors, the keeping of our royal graveyard, and the care of the places where our ancestors are remembered are in their hands. At Utumbolo the Mwata halts and gives them His word of appreciation.",
     "Of the two, one is the place of the bones. In the past the bones of dangerous animals were kept there, and human bones were kept there also. Today only the bones of animals are kept at that place.",
-    "We set both Utumbolo apart and keep them apart. A fence of brushwood is built close around the ground, a gate is left in the fence, and the earth within is cleared and swept bare. A band of white cloth is bound about the trunk of the tree, and white cloth is tied at the gatepost, so that the place is marked from every side as a place under the care of our throne.",
+    "We set both Utumbolo apart and keep them apart. A fence of brushwood is built close around the ground, a gate is left in the fence, and the earth within is cleared and swept bare. A band of white cloth is bound about the trunk of the tree, and white cloth is tied at the gatepost.",
     "We prepare the ground before the ceremony. The fence is repaired or built again, the earth is cleared, and the cloth is renewed, so that Utumbolo stand ready before the procession comes. We do the work by hand, and we do it every year, at the same places.",
-    "What they mean to us is continuity of place, and the honouring of those who serve. Our Mwatas change and our generations pass, but the procession halts at the same ground, before the same offices, and the same thanks are given. A stranger sees a tree inside a fence. We see the place where the Mwata turns to Ba Kashikayi, and the place where the bones are kept."
+    "Our Mwatas change and our generations pass, but the procession halts at the same ground, before the same offices, and the same thanks are given."
   ],
   figures: [
     {
@@ -872,6 +878,10 @@ export const utumbolo = {
     {
       creditId: "utumbolo-enclosure-prepared",
       caption: "The other Utumbolo, its enclosure built and its ground cleared before the procession."
+    },
+    {
+      creditId: "u2026-utumbolo-ba-kashikayi",
+      caption: "Ba Kashikayi before the enclosure, waiting with ulupemba. Umutomboko 2026."
     }
   ],
   sourceIds: [],
@@ -974,82 +984,82 @@ export const waterProjects = {
   title: "Water and Sanitation",
   eyebrow: "Water for the royal seat",
   intro:
-    "We have water works under development. An elevated steel tank stands on its tower at our royal seat, holding the supply above the village so that it runs to the standpipes and the yards below it.",
+    "We are building water works at our royal seat. A steel tank on a tower holds the supply above the village, and it runs down to the standpipes and yards below.",
   paragraphs: [
-    "Clean water close to the household is the first of our development needs. The Luapula and Lake Mweru carry our fishery and our flood soils, but water drawn from the river and the lagoon for drinking has always cost our villages in labour and in sickness. A tank on a tower changes both: the supply is held, it is above the ground, and it is reticulated to the point of use.",
-    "We count these works among our development priorities alongside agriculture, fisheries, and youth. The Office of the Mwata coordinates with the civil authorities and with partners on the schemes that serve Mwansabombwe and the villages around it."
+    "Clean water close to home is the first thing our villages need. Carrying drinking water from the river or the lagoon has always cost us in labour and in sickness. With the tank, the water is stored above the ground and piped to where people use it.",
+    "The Office of the Mwata works with the civil authorities and with partners on the schemes that serve Mwansabombwe and the villages around it."
   ],
   figures: [
     { creditId: "dev-water-tank-tower", caption: "The tank on its tower at the royal seat." },
     { creditId: "dev-water-tower-road", caption: "The tower and its tanks seen from the road." },
     { creditId: "dev-water-scheme-street", caption: "The walled yard of the scheme, from the street." }
   ],
-  note: "Scheme names, the villages served, the partners, and the dates of construction are held by the Office of the Mwata, and we will publish them here as they are supplied."
+  note: "The names of the schemes, the villages they serve, and the dates of construction will be added when the Office of the Mwata releases them."
 };
 
 export const developmentPillars = [
   {
     id: "dev-agriculture",
     title: "Agriculture and Food Security",
-    summary: "Fertile Luapula corridors support subsistence and market agriculture under kingdom and community coordination.",
+    summary: "Cassava, millet, and maize grow on the flood soils of the Luapula, for our own tables and for market.",
     href: "#dev-agriculture",
     placeholder: true
   },
   {
     id: "dev-fisheries",
     title: "Fisheries and Lake Mweru Economy",
-    summary: "Lake Mweru and river fisheries remain central to livelihood, trade, and regional food supply.",
+    summary: "The Luapula, the Mofwe lagoon, and Lake Mweru feed the valley, and their fish is sold in markets far beyond it.",
     href: "#dev-fisheries",
     placeholder: true
   },
   {
     id: "dev-tourism",
     title: "Tourism and Cultural Economy",
-    summary: "Mutomboko and royal heritage draw visitors to Mwansabombwe while requiring dignified, protocol-led hospitality.",
+    summary: "Umutomboko fills Mwansabombwe with visitors on the last weekend of July. Falls, rock paintings, and the lakes are within reach for the rest of the year.",
     href: "#dev-tourism"
   },
   {
     id: "dev-youth",
     title: "Youth Participation",
-    summary: "Youth skills, education, and cultural participation strengthen the kingdom's future leadership.",
+    summary: "Skills training and schooling, and a place for young people in our dances and ceremonies.",
     href: "#dev-youth",
     placeholder: true
   },
   {
     id: "dev-land",
     title: "Land and Community Order",
-    summary: "Traditional authority guides land use, settlement, and community representation alongside public law.",
+    summary: "Chiefs and headmen settle questions of land and settlement in the villages, alongside the law of the country.",
     href: "#gov-land",
     placeholder: true
   },
   {
     id: "dev-business",
     title: "Business, Trade and Investment",
-    summary: "Historic trade power on the Luapula continues through regional commerce and investment desks.",
+    summary: "Fish, cassava, and maize are our trade today. Investors can write to the Development and Investment Desk.",
     href: "#dev-business",
     placeholder: true
   },
   {
     id: "dev-heritage",
     title: "Heritage Protection",
-    summary: "Ceremony, regalia, and historical memory are governed as living heritage, not as museum storage.",
+    summary: "We look after the trench at Impembwe, the two Utumbolo, the regalia, and the brick buildings of the old capital.",
     href: "#kingdom"
   },
   {
     id: "dev-education",
     title: "Education and Skills",
-    summary: "Schools, skills programmes, and cultural education extend the kingdom's public mission.",
+    summary: "Girls have been taught at Mbereshi since 1915, and Mwata Kazembe XIV pressed for schools at Mwansabombwe in the 1940s. We carry on that work.",
     href: "#dev-youth",
     placeholder: true
   }
 ];
 
 export const mutombokoFeature = {
-  title: "Mutomboko: Dance of Conquest",
+  title: "Umutomboko: Dance of Conquest",
   meaning:
-    "Umutomboko is publicly described as a dance of conquest that commemorates Lunda-Luba arrival from Kola, royal installation, and the continuity of Kazembe authority at Mwansabombwe.",
+    "Umutomboko is our dance of conquest. Our people fought many battles on the way from Kola, and after each victory they danced. The Mwata still dances it, in full regalia, to the beat of the ichinkumbi drums.",
   why:
-    "The ceremony unites ancestry, water offerings, palace emergence, royal procession, and public dance into a state ritual of identity, not a spectacle alone.",
+    "At the end he points his sword, the mpoko, to the east, the west, the north, and the south. Then he lifts soil with its tip and throws it to the sky: no one stands above him but God and death. Mwata Kazembe XVII opened the ceremony to the public in its present form in 1971, ten years after he came to the throne.",
   stages: ceremonySteps.map((step) => ({
     label: step.label,
     title: step.title,
@@ -1059,7 +1069,7 @@ export const mutombokoFeature = {
   })),
   calendar,
   protocolNote:
-    "Visitors should observe ceremonial protocol, dress respectfully, and follow guidance from kingdom officials. Detailed dress guidance will be published by the Ceremony Committee ahead of each Umutomboko.",
+    "Dress modestly, and follow the officers of the Kingdom when they ask you to move, sit, or stop taking pictures. Some of the rites are closed to the public. Never step over the muselo. The Ceremony Committee gives out dress guidance before each Umutomboko.",
   gallery: [
     {
       imageCreditId: "people-lukwesa-umutomboko-2017",
@@ -1086,19 +1096,7 @@ export const mutombokoFeature = {
       verified: true
     },
     {
-      imageCreditId: "mutomboko-muselo-mwata",
-      verified: true
-    },
-    {
       imageCreditId: "mwata-white-ceremonial-dress",
-      verified: true
-    },
-    {
-      imageCreditId: "mutomboko-muselo-procession",
-      verified: true
-    },
-    {
-      imageCreditId: "mutomboko-ceremony-crowd",
       verified: true
     },
     {
@@ -1113,56 +1111,56 @@ export const historyChapters = [
     id: "origins",
     title: "Origins from the Luba-Lunda World",
     summary:
-      "Kazembe authority emerges from the wider Lunda political universe associated with Mwata Yamvo's world. The founding memory ties dynasty to movement, legitimacy, and ancestral law.",
+      "Our Kingdom began in the Lunda country of the Mwata Yamvo, west of the Luapula. Around 1740 its people set out for the east, under a leader who took the title Mwata Kazembe.",
     marker: "c. 1740"
   },
   {
     id: "migration",
     title: "Migration toward Luapula",
     summary:
-      "Oral tradition records Ng'anga Bilonda's movement from Kola toward the Luapula Valley, with the Matanda crossing as a durable landscape memory. It is treated as memory, not as a GPS route.",
+      "Ng'anga Bilonda led our people from Kola toward the Luapula. Our elders name Matanda as the place where we crossed the river.",
     marker: "Migration"
   },
   {
     id: "conquest",
     title: "Conquest and Settlement",
     summary:
-      "Successive Mwatas expanded tribute networks, folded communities into Kazembe citizenship, and consolidated authority across river, lake, and forest corridors.",
+      "Mwata Kazembe II defeated the Shila chief Nkuba and took the valley and its fisheries. The Mwatas after him brought the chiefs around it under tribute.",
     marker: "Expansion"
   },
   {
     id: "trade",
     title: "Trade, Tribute and Diplomacy on the Luapula",
     summary:
-      "Portuguese, Arab, and Swahili networks intersected the Kazembe court. Copper, ivory, and caravan diplomacy made the kingdom an interior node of regional power.",
+      "Copper, ivory, and salt passed through our court. Portuguese expeditions came in 1798 and 1831 to ask for trade, and Arab and Swahili caravans came from the east coast.",
     marker: "18th–19th c."
   },
   {
     id: "foreign",
     title: "Encounters with Foreign Powers",
     summary:
-      "Expedition accounts and missionary presence entered the historical record. The kingdom navigated outsiders while defending court protocol and territorial memory.",
+      "Lacerda came in 1798, Gamitto in 1831, and Livingstone in 1867. What they wrote down is the oldest outside record of our court.",
     marker: "19th c."
   },
   {
     id: "resistance",
-    title: "Resistance, Pressure, and Survival",
+    title: "Colonial Rule and a New Capital",
     summary:
-      "Military pressure, succession conflict, and colonial administration tested Kazembe institutions. Authority was held and rebuilt at Mwansabombwe, and it stands there today.",
+      "The valley was divided between Britain and Belgium, and a British expedition took control of our side in 1899. Mwata Kazembe X rebuilt the capital at Mwansabombwe.",
     marker: "1890s–1920"
   },
   {
     id: "modern",
     title: "Modernisation and Development",
     summary:
-      "From indirect rule through independence to contemporary Zambia, the Mwata's office has bridged customary authority, civil administration, and national cultural recognition.",
+      "Mwata Kazembe XIV gave the capital brick offices, named streets, and a two-storey palace. Mwata Kazembe XVII led us through independence in 1964 and revived Umutomboko in 1971.",
     marker: "20th–21st c."
   },
   {
     id: "present",
-    title: "Present-Day Continuity",
+    title: "The Kingdom Today",
     summary:
-      "Mwata Kazembe XIX presides over Mutomboko, cross-border Lunda diplomacy, and public leadership, keeping the kingdom active in governance, communication, and development.",
+      "Mwata Kazembe XIX has reigned since 1998. He leads Umutomboko every July and speaks for us among the Lunda of Zambia and the Democratic Republic of the Congo.",
     marker: "1998–present"
   }
 ];
@@ -1215,7 +1213,7 @@ export const kingdomAgencies = [
     icon: "land",
     title: "Land and Community Affairs",
     function:
-      "Land, settlement, and community representation, governed through our traditional authority and answering to the royal seat.",
+      "Land, settlement, and the affairs of the villages.",
     href: "#gov-land",
     pending: false
   },
@@ -1224,7 +1222,7 @@ export const kingdomAgencies = [
     icon: "scroll",
     title: "Heritage and Culture Office",
     function:
-      "Custodianship of oral history, regalia memory, museum liaison, and publication of verified cultural records for schools and the public.",
+      "Keeps our oral history and records, and works with museums and schools.",
     href: "#agencies",
     pending: false
   },
@@ -1233,7 +1231,7 @@ export const kingdomAgencies = [
     icon: "drum",
     title: "Ceremony Committee",
     function:
-      "Plans Umutomboko stages, procession routes, arena protocol, and coordination with chiefs, dancers, and visitors at Mwansabombwe.",
+      "Plans Umutomboko: the order of events, the procession, the arena, and the welcome of chiefs, dancers, and visitors.",
     href: "#mutomboko-program",
     pending: false
   },
@@ -1242,7 +1240,7 @@ export const kingdomAgencies = [
     icon: "crown",
     title: "Protocol and Communications Office",
     function:
-      "Issues royal notices, manages press accreditation, and maintains official tone for statements, speeches, and public affairs.",
+      "Issues royal notices, accredits the press, and answers official letters.",
     href: "#protocol",
     pending: true
   },
@@ -1251,7 +1249,7 @@ export const kingdomAgencies = [
     icon: "compass",
     title: "Tourism and Visitor Affairs",
     function:
-      "Visitor guidance for ceremony weekends, dignified conduct briefings, and liaison with provincial tourism authorities.",
+      "Helps visitors on ceremony weekends and works with the provincial tourism office.",
     href: "#mutomboko-visitor",
     pending: false
   },
@@ -1260,7 +1258,7 @@ export const kingdomAgencies = [
     icon: "people",
     title: "Youth and Community Development",
     function:
-      "Skills, education outreach, and community projects linking villages to kingdom development priorities.",
+      "Skills training, schooling, and community projects in the villages.",
     href: "#dev-youth",
     pending: true
   },
@@ -1269,7 +1267,7 @@ export const kingdomAgencies = [
     icon: "growth",
     title: "Development and Investment Desk",
     function:
-      "Agriculture, fisheries, business facilitation, and investment inquiries under royal council oversight.",
+      "Farming, fishing, business, and enquiries from investors.",
     href: "#development-public",
     pending: true
   }
@@ -1283,13 +1281,13 @@ export const mwataProfile = {
   title: "Mwata Kazembe XIX",
   reign: "1998–present",
   image: siteMeta.heroImage,
-  role: "Our Mwata is the centre of our authority, our continuity, our ceremony, our unity, and our public leadership.",
+  role: "The nineteenth Mwata Kazembe, son of Mwata Kazembe XVII, Paul Kanyembo Lutaba.",
   // The Kingdom states its own reign. It is not reported at second hand from
   // outside references: the Mwata was installed in 1998 and reigns today.
   biography: [
     "His Royal Highness Mwata Kazembe XIX, Paul Mpemba Kanyembo Kapale Mpalumena, was installed in 1998 and holds the royal seat at Mwansabombwe.",
     "He presides over Umutomboko and represents the Kingdom in regional Lunda affairs, including relations with the Lunda across the border.",
-    "He carries the duties of authority, ceremony, and public leadership for the Lunda-Kazembe people, and he is the Chief Priest of the Kingdom."
+    "He is also the Chief Priest of the Kingdom, and leads the rites at Impembwe, Utumbolo, and the Ng'ona River."
   ],
   appearances: [
     {
@@ -1306,7 +1304,7 @@ export const mwataProfile = {
 // Kingdom Agencies further up the same page. It has been removed; each subject
 // is now stated once, and the administration line below heads the agencies.
 export const kingdomAgenciesIntro =
-  "Kingdom administration coordinates public services, records, and liaison with civil government where applicable.";
+  "These offices carry out the daily work of the Kingdom and deal with government on its behalf.";
 
 // The history of the Kingdom, written out. These sections carry the account
 // itself, not a summary of it and not a description of the website. Each is
@@ -1319,10 +1317,10 @@ export const kingdomSections = [
     title: "Origin and Migration",
     deck: "How we came from the Lunda world of Kola to the Luapula Valley.",
     paragraphs: [
-      "We come out of the Lunda political world of Kola, in the country of the Mwata Yamvo, west of the Luapula. It was from that world, and under its law, that our first Mwata Kazembe went east.",
-      "We keep the memory of Chinyanta and Kasombola, our royal brothers drowned in the river, and of the expedition that followed. Around 1740 Ng'anga Bilonda led our people eastward from the Lunda heartland, and we remember that movement not as a wandering but as a march with a purpose: to answer what had been done, and to take the land of the Luapula.",
-      "We crossed the Luapula at Matanda. That crossing is the point at which we entered the valley that became our Kingdom, and it is one of the fixed places of our own telling of ourselves. Ng'anga Bilonda took the title Mwata Kazembe, and we have kept that title through nineteen recorded Mwatas.",
-      "The valley was not empty. We established authority over the peoples already settled there, and Lunda and Luba men were placed as chiefs over them. What followed was not their erasure but their incorporation: they were brought under tribute, under the courts of the Mwata, and into our citizenship. One mark of that settlement is our language. We did not impose our own speech on the valley. We took up the speech of our neighbours, and we speak it to this day.",
+      "We come from Kola, the country of the Mwata Yamvo, west of the Luapula. Our first Mwata Kazembe set out from there.",
+      "We keep the memory of Chinyanta and Kasombola, our royal brothers who were drowned, and of the march that followed. Around 1740 Ng'anga Bilonda led our people eastward from the Lunda heartland, to answer for their deaths and to take the land of the Luapula.",
+      "We crossed the Luapula at Matanda and entered the valley that became our Kingdom. Ng'anga Bilonda took the title Mwata Kazembe, and nineteen Mwatas have held it.",
+      "The valley was not empty. We established authority over the peoples already settled there, and Lunda and Luba men were placed as chiefs over them. They paid tribute to the Mwata, brought their cases to his courts, and became one people with us. We did not force our own speech on the valley. We took up the language of our neighbours, and we speak it to this day.",
       "Our royal seat has moved with the reigns, and it stands now at Mwansabombwe, in Luapula Province, where the Mwata Kazembe holds His court."
     ],
     sourceIds: ["zta", "gordon", "britannica"]
@@ -1331,14 +1329,13 @@ export const kingdomSections = [
     id: "kingdom-wars",
     eyebrow: "Statehood and defence",
     title: "Wars and Endurance",
-    deck: "How we defended, consolidated, and hold a state that stands today.",
+    deck: "How we won the valley, what slowed us, and how we held on.",
     paragraphs: [
-      "Our wars are the history of how we made a state, how we held it, and how we hold it still. We record them as statehood and defence, not as a glory of violence.",
-      "The first of them established us in the valley: the conquest that followed the crossing at Matanda, and the placing of the conquered under Lunda authority. From that base the Mwatas who came after Ng'anga Bilonda pressed outward, and by the reign of our second and third Mwatas our tribute network reached across river, lake, and forest, gathering copper, ivory, salt, and fish, and gathering the allegiance of the chiefs who controlled them.",
-      "We grew into the strongest power of the interior in this region. Before the middle of the nineteenth century the greatest challenge to the Bemba came from the Mwata Kazembe, and we stand as the eastern anchor of the Lunda world.",
-      "The slowdown came out of our own hospitality. In 1856 Mwata Kazembe VI, Chinyanta Munona, gave the Nyamwezi trader Msiri leave to settle in the west. Msiri built his own power in Katanga, took the copper country beyond the Luapula, and put himself between us and the Lunda heartland and the trade that had made our court rich. At the same time traders from the east opened routes that went around the Mwata, and drew our tributary chiefs into trading on their own account. We did not fall in those years. Our reach was checked, and the tribute that had run to the court ran more slowly.",
-      "The last quarter of the century brought disputed successions, and then the partition. In 1888 the Luapula Valley was divided between the British and the Belgians, and when Belgian rule was fixed west of the river we were held to the eastern bank, where our seat stands today. Mwata Kazembe X, Kanyembo Ntemena, rebuilt at Mwansabombwe under that pressure, and our throne came through the colonial century unbroken.",
-      "This is what we count. The nineteenth century slowed us; it did not end us. After the rival routes, after the partition, and after a century of administration by others, our Mwata holds court at Mwansabombwe, our courts sit, our Umutomboko is danced, and our work goes on."
+      "Our first wars won us the valley, after the crossing at Matanda. The Mwatas who followed Ng'anga Bilonda pressed outward, and by the time of our second and third Mwatas chiefs across river, lake, and forest were sending tribute in copper, ivory, salt, and fish.",
+      "We became the strongest power in this part of the interior. Until the middle of the nineteenth century the greatest challenge to the Bemba came from the Mwata Kazembe.",
+      "Our own hospitality cost us. In 1856 Mwata Kazembe VI, Chinyanta Munona, gave the Nyamwezi trader Msiri leave to settle in the west. Msiri built his own power in Katanga, took the copper country beyond the Luapula, and put himself between us and the Lunda heartland and the trade that had made our court rich. At the same time traders from the east opened routes that went around the Mwata, and drew our tributary chiefs into trading on their own account. Less and less tribute reached the court.",
+      "The last quarter of the century brought disputed successions, and then the partition. In 1888 the Luapula Valley was divided between the British and the Belgians, and when Belgian rule was fixed west of the river we were held to the eastern bank, where our seat stands today. Mwata Kazembe X, Kanyembo Ntemena, rebuilt at Mwansabombwe under that pressure, and the line of Mwatas went on unbroken through the colonial years.",
+      "Today the Mwata still holds court at Mwansabombwe, our judges still sit, and Umutomboko is danced every July."
     ],
     sourceIds: ["gordon", "britannica", "unza"]
   },
@@ -1350,9 +1347,9 @@ export const kingdomSections = [
     paragraphs: [
       "For the better part of a century our court was one of the great markets of the African interior. Copper from Katanga, ivory from the valley, salt, and the fisheries of Lake Mweru and the Luapula passed through our hands, and the caravans of two oceans came to us to bargain for them.",
       "The Portuguese came first from the east. In 1798 Francisco José de Lacerda e Almeida, governor of the Rios de Sena, reached us from Tete in Mozambique. He died within weeks of his arrival, still waiting for the trade talks to begin, and his journal became the first European record of our Kingdom.",
-      "A second Portuguese expedition arrived in 1831 under Major Monteiro, with António Pires Gamitto as his second. Gamitto's account of our court, its officers, its ceremony, and its administration was published as O Muata Cazembe and remains one of the foundational outside descriptions of us. Neither expedition got what it came for. Portugal wanted an alliance that would have joined its Atlantic and Indian Ocean possessions in one trading route across the continent, and our Mwatas of that era refused it. We kept the terms of trade in our own hands.",
-      "David Livingstone reached us in 1867, in the reign of Mwata Kazembe VII, Muonga Nsemba, already weakened by illness. The expedition accounts gathered in The Lands of Cazembe, published in 1873, carry the Portuguese and British material together, and we hold that volume in our archive as a record made by others about us.",
-      "Diplomacy was not incidental to our power; it was our power. Our court decided who traded, on what terms, and by which road. When Arab and Swahili traders opened routes that bypassed the Mwata, and when Msiri took the copper country in the west, it was that control, more than any battle, that we gave up."
+      "A second Portuguese expedition arrived in 1831 under Major Monteiro, with António Pires Gamitto as his second. Gamitto's account of our court, its officers, its ceremony, and its administration was published as O Muata Cazembe and is still one of the fullest descriptions of the Kingdom by an outsider. Neither expedition got what it came for. Portugal wanted an alliance that would have joined its Atlantic and Indian Ocean possessions in one trading route across the continent, and our Mwatas of that era refused it. We kept the terms of trade in our own hands.",
+      "David Livingstone reached us in 1867, in the reign of Mwata Kazembe VII, Muonga Nsemba, already weakened by illness. The expedition accounts gathered in The Lands of Cazembe, published in 1873, carry the Portuguese and British material together, and we keep that volume in our archive.",
+      "Our power lay in deciding who traded, on what terms, and by which road. We lost it when Arab and Swahili traders opened routes that went round the Mwata, and when Msiri took the copper country in the west."
     ],
     sourceIds: ["smithsonian", "gordon", "britannica"]
   },
@@ -1360,12 +1357,12 @@ export const kingdomSections = [
     id: "kingdom-geography",
     eyebrow: "The valley",
     title: "Luapula and Lake Mweru",
-    deck: "The river, the lake, and the country they make for us.",
+    deck: "The river and the lake we live by.",
     paragraphs: [
-      "We lie along the Luapula River, which runs north out of Lake Bangweulu to Lake Mweru, and it is the river that has shaped everything: where our people settle, what they eat, what they trade, and where our authority reaches.",
-      "Our valley is a country of water. The Luapula floods and falls with the season and lays down soil we work year after year; the Mofwe lagoon and the swamps hold fish through the dry months; Lake Mweru carries the fishery that feeds the valley and supplies markets far beyond it. Cassava, millet, and maize come off the flood soils, and the fish trade of Mweru and the Luapula is our working economy to this day.",
-      "That geography made our politics. Tribute moved along the water. The chiefs who held fishing grounds, crossings, and lagoon shores held something our court needed, and our court held something they needed, and between the two ran our order.",
-      "The river also became a border not of our making. In 1888 the valley was divided between the British and the Belgian spheres, and the Luapula, which had been our spine, was made our western edge. Our Lunda are on both banks still, and our ties across the water are older than the line drawn through them.",
+      "We lie along the Luapula River, which runs north out of Lake Bangweulu to Lake Mweru. Our people settle beside it, eat from it, and trade along it.",
+      "The Luapula floods and falls with the season and lays down soil we work year after year; the Mofwe lagoon and the swamps hold fish through the dry months; Lake Mweru carries the fishery that feeds the valley and supplies markets far beyond it. Cassava, millet, and maize come off the flood soils, and the fish trade of Mweru and the Luapula is our working economy to this day.",
+      "Tribute came to the court by water. The chiefs who held the fishing grounds, the crossings, and the lagoon shores were the ones the Mwata most needed on his side.",
+      "The river also became a border, and not by our choice. In 1888 the valley was divided between the British and the Belgians, and the Luapula was made our western edge. There are Lunda on both banks still, and our families there are older than the border.",
       "Our royal seat stands at Mwansabombwe, on the eastern bank in Luapula Province of Zambia, and we hold our ceremonies in that landscape: at the trench of Impembwe ya Keleka, at Utumbolo, at the Ng'ona River, and in the arena at Mwansabombwe."
     ],
     sourceIds: ["britannica", "gordon", "zta"]
@@ -1374,12 +1371,12 @@ export const kingdomSections = [
     id: "kingdom-clans",
     eyebrow: "The people",
     title: "Clans and People",
-    deck: "Who we are, and how we are held together.",
+    deck: "Who we are, and how a clan works.",
     paragraphs: [
-      "We are the Lunda of the Kazembe, called the Eastern Lunda, and our identity is Luba-Lunda: it comes from the Lunda political world of the west and from the Luba world beside it, and we carried it east and settled it in this valley alongside the peoples already here.",
-      "We are held together by clan. Each clan carries its own name and its own emblem, taken from the creatures and the elements of our country: the elephant, the frog, the fish, the rain. Descent and inheritance run through the mother's line, so that a title passes to the grandchildren of the founding clan through the maternal line and stays within that clan across the generations. This is not a matter of custom only. It is how we fill office: the seats of Baluunda, our High Court, are hereditary in exactly this way.",
-      "Clan is therefore the link between a household in a village and our royal seat. A person belongs to a clan, the clan holds its seats and its offices, the officeholders answer to the Mwata, and through them the village and the throne are joined. It is also our law of marriage and our reckoning of kinship, and it governs who may be installed where.",
-      "Our verified clan register, with the emblems and the seats attached to each clan, is published on the Clans and People section."
+      "We are the Lunda of the Kazembe, called the Eastern Lunda. Our forebears were Lunda and Luba, and they settled in this valley among the peoples already here.",
+      "Each clan has its own name and its own emblem, taken from the creatures and the elements of our country: the elephant, the frog, the fish, the rain. Descent and inheritance run through the mother's line, so that a title passes to the grandchildren of the founding clan through the maternal line and stays within that clan across the generations. The seats of Baluunda, our High Court, are passed down in the same way.",
+      "The clan holds its seats and offices, and the people who sit in them answer to the Mwata. The clan also decides whom a person may marry, and who may be installed where.",
+      "Clan names and emblems recorded so far are shown beside the seats of Baluunda, on the Governance page."
     ],
     sourceIds: ["gordon", "britannica"]
   }
@@ -1392,23 +1389,37 @@ const BUILT_IMG = "assets/images/kazembe/heritage/built-heritage";
 export const builtHeritage = {
   intro: [
     "Mwata Kazembe XIV, Shadreck Chinyanta Nankula (reigned 1941–1950), reshaped the royal capital at Mwansabombwe. In 1941 he had the Kingdom's administration buildings raised in pa brick, introduced the naming of streets, and built a permanent two-storey palace, ending the long custom by which every new Mwata built a new palace of his own.",
-    "The traditional homes and old administration buildings below survive from that period and the village that grew around the royal seat."
+    "The homes and old offices below still stand in the village that grew around the royal seat."
   ],
   monument: {
     src: `${BUILT_IMG}/monument-nankula.jpg`,
     caption:
-      "Monument at Mwansabombwe to Mwata Kazembe XIV, Shadreck Chinyanta Nankula (1941–1950), the reign that brought the two-storey palace, street naming, and the brick administration buildings."
+      "Monument at Mwansabombwe to Mwata Kazembe XIV, Shadreck Chinyanta Nankula (1941–1950), who built the two-storey palace and the brick offices, and named the streets."
   },
   items: [
     { src: `${BUILT_IMG}/admin-flag-building.jpg`, group: "Old administration", caption: "An old administration building at Mwansabombwe, flying the Kingdom flag." },
-    { src: `${BUILT_IMG}/admin-police-station.jpg`, group: "Old administration", caption: "The old Mwansabombwe police station, a public building of the era." },
-    { src: `${BUILT_IMG}/admin-compound.jpg`, group: "Old administration", caption: "The old administration compound, still in public use." },
+    { src: `${BUILT_IMG}/admin-police-station.jpg`, group: "Old administration", caption: "The old Mwansabombwe police station." },
+    { src: `${BUILT_IMG}/admin-compound.jpg`, group: "Old administration", caption: "The old administration compound, still in use." },
     { src: `${BUILT_IMG}/home-thatched-village.jpg`, group: "Traditional homes", caption: "Thatched Lunda homes in the royal village." },
     { src: `${BUILT_IMG}/home-homestead-palms.jpg`, group: "Traditional homes", caption: "A traditional homestead among the palms." },
     { src: `${BUILT_IMG}/home-round-compound.jpg`, group: "Traditional homes", caption: "A round thatched home in a family compound." },
     { src: `${BUILT_IMG}/home-named-street.jpg`, group: "Traditional homes", caption: "Traditional homes along one of the named streets." },
     { src: `${BUILT_IMG}/home-granary-street.jpg`, group: "Traditional homes", caption: "A homestead with reed granary beside a lit street." }
   ]
+};
+
+// Mabel Shaw and the mission at Mbereshi. The Mwata beside her is not named in
+// the caption of the photograph, so the text says only what the date suggests.
+export const mbereshi = {
+  eyebrow: "The mission next door",
+  title: "Mabel Shaw and Mbereshi",
+  paragraphs: [
+    "Mabel Shaw came to Mbereshi with the London Missionary Society in 1915 and opened a school for girls the same year, a short drive north of Mwansabombwe. She was its principal until 1940.",
+    "The photograph shows her seated beside the Mwata Kazembe, who sits under the royal umbrella with his attendants around him. The caption does not name him. Wikimedia Commons dates the picture to 1915, which would make him Mwata Kazembe XI, Muonga Kapakata.",
+    "Mabel Shaw was born in 1888 and died in Guildford, England, on 25 April 1973. Her remains lie in the chapel at Mbereshi Mission, and the girls' secondary school there carries her name."
+  ],
+  figures: [{ creditId: "mbereshi-mabel-shaw", caption: "Mabel Shaw with the Mwata Kazembe." }],
+  sourceIds: ["mabel-shaw", "mabel-shaw-photo", "mot-mutomboko-2024"]
 };
 
 /**
@@ -1421,12 +1432,23 @@ export const builtHeritage = {
  */
 export const newsItems = [
   {
+    id: "ceremony-2026",
+    imageCreditId: "u2026-mwata-raises-maize",
+    category: "Latest News",
+    title: "Umutomboko 2026 in pictures",
+    date: "2026",
+    excerpt: "The Mwata among the people, Ba Kashikayi at Utumbolo, the great slit drum on its pole, and dancers in the arena: photographs from the 2026 ceremony.",
+    placeholder: false,
+    href: "#mutomboko-2026",
+    verification: "sourced"
+  },
+  {
     id: "ceremony-annual",
     imageCreditId: "mutomboko-dance-2017-01",
     category: "Events",
     title: "Umutomboko, the State Ceremony of Conquest",
     date: calendar.annualPattern,
-    excerpt: `Umutomboko is held at ${calendar.location} on the last weekend of July, commemorating Lunda arrival from Kola, royal installation, and the continuity of Kazembe authority.`,
+    excerpt: `Umutomboko is held at ${calendar.location} on the last weekend of July. The Mwata gives thanks to the ancestors, is carried to the arena by the Abena Mumba, and dances the dance of conquest.`,
     placeholder: false,
     href: "#mutomboko",
     verification: "verified"
@@ -1437,29 +1459,29 @@ export const newsItems = [
     category: "Events",
     title: `Umutomboko, expected ${calendar.nextExpected}`,
     date: calendar.annualPattern,
-    excerpt: `Following the annual pattern, the next Umutomboko is expected on ${calendar.nextExpected} at Mwansabombwe. Confirm final dates through the Royal Protocol Office before travel.`,
+    excerpt: `The next Umutomboko is expected on ${calendar.nextExpected} at Mwansabombwe. Please confirm the dates with the Royal Protocol Office before you travel.`,
     placeholder: false,
     href: "#mutomboko-visitor",
     verification: "needs-confirmation"
   },
   {
     id: "ceremony-2025",
-    imageCreditId: "identity-flag",
+    imageCreditId: "arena-entrance-2025",
     category: "Latest News",
-    title: "2025 Umutomboko on record",
+    title: "Umutomboko 2025",
     date: calendar.confirmed2025,
-    excerpt: "The 2025 Umutomboko was held at Mwansabombwe on the dates recorded in the Ministry of Tourism notice. Photographic and press coverage is consolidated in the Gallery and verified media sources.",
+    excerpt: "The 2025 ceremony was held at Mwansabombwe, with the arena walls freshly painted to welcome the crowds.",
     placeholder: false,
-    href: "#kingdom-gallery",
+    href: "#mutomboko-arena",
     verification: "sourced"
   },
   {
     id: "notice-contact",
     imageCreditId: "identity-coat-of-arms",
     category: "Public Notices",
-    title: "Official correspondence, Royal Protocol Office",
+    title: "Writing to the Royal Protocol Office",
     date: "Royal Office",
-    excerpt: "Cultural inquiries, media accreditation, heritage records, and official correspondence are coordinated through the Royal Protocol Office at Mwansabombwe, Luapula Province.",
+    excerpt: "Letters to the Kingdom, press accreditation, and questions about our culture and records go to the Royal Protocol Office at Mwansabombwe.",
     placeholder: false,
     href: "#contact",
     verification: "official"
@@ -1470,7 +1492,7 @@ export const newsItems = [
     category: "Public Notices",
     title: "Clan register: submissions and corrections",
     date: "Royal Office",
-    excerpt: "The clan register is maintained under the authority of the Office of the Mwata Kazembe. Submissions and corrections are directed to the Royal Protocol Office.",
+    excerpt: "The Office of the Mwata keeps the clan register. To add a clan or correct an entry, write to the Royal Protocol Office.",
     placeholder: false,
     href: "#clans-verify",
     verification: "official"
@@ -1479,9 +1501,9 @@ export const newsItems = [
     id: "stmt-pending",
     imageCreditId: "identity-coat-of-arms",
     category: "Official Statements",
-    title: "Official Statements, Kingdom of Kazembe",
+    title: "Official statements",
     date: "Royal Office",
-    excerpt: "Official statements from the Office of the Mwata Kazembe are published in the Newsroom as issued by the Royal Protocol Office.",
+    excerpt: "Statements from the Office of the Mwata Kazembe will appear here when the Royal Protocol Office issues them.",
     placeholder: true,
     href: "#news-statements",
     verification: "official"
@@ -1494,7 +1516,7 @@ export const publications = [
     type: "Official publication",
     url: "",
     placeholder: true,
-    note: "Official documents, policy papers, and cultural records are issued under the authority of the Royal Protocol Office of the Kingdom of Kazembe."
+    note: "The Royal Protocol Office issues the Gazette and the Kingdom's other official documents."
   }
 ];
 
@@ -1509,7 +1531,7 @@ export const archiveRecords = [
     title: "The Lands of Cazembe (1873)",
     type: "Expedition volume (document)",
     date: "1873",
-    note: "Public-domain Royal Geographical Society volume gathering Portuguese expedition material connected to Cazembe. Read critically as an outsider account.",
+    note: "The Portuguese expeditions to our court, translated and published by the Royal Geographical Society. It is an outsider's view of us.",
     url: "assets/archive/the-lands-of-cazembe-1873.pdf",
     available: true
   },
@@ -1518,7 +1540,7 @@ export const archiveRecords = [
     title: "Mwata Kazembe XVII on tour, 1961",
     type: "Documentary photograph",
     date: "1961",
-    note: "Mwata Kazembe XVII Paul Kanyembo Lutaba carried in an open palanquin shortly after installation. Held on Wikimedia Commons.",
+    note: "Mwata Kazembe XVII Paul Kanyembo Lutaba soon after he was installed in 1961.",
     creditId: "archive-mwata-xvii-1961",
     available: true
   },
@@ -1527,7 +1549,7 @@ export const archiveRecords = [
     title: "Umutomboko 2017 photographic record",
     type: "Ceremony photographs",
     date: "2017",
-    note: "Ceremony photography from the 2017 Umutomboko, presented in the Umutomboko gallery with full source credit.",
+    note: "Press photographs of the 2017 ceremony, shown on the Umutomboko page.",
     url: "#mutomboko-gallery",
     available: true
   },
@@ -1536,7 +1558,7 @@ export const archiveRecords = [
     title: "Royal speeches and addresses",
     type: "Speech records",
     date: "In preparation",
-    note: "Speeches and addresses of the Mwata, held by the Office and published here as they are released.",
+    note: "The Mwata's speeches, to be added as the Office releases them.",
     available: false
   },
   {
@@ -1544,16 +1566,16 @@ export const archiveRecords = [
     title: "Royal Gazette and official statements",
     type: "Official document records",
     date: "In preparation",
-    note: "The Royal Gazette and the official statements of the Kingdom, published here as they are issued.",
+    note: "The Gazette and official statements, to be added as they are issued.",
     available: false
   }
 ];
 
 export const symbolsOfAuthority = [
   {
-    title: "Royal Regalia at Ceremony",
+    title: "The Dress of the Dance",
     description:
-      "Crowns, beadwork, red and blue regalia language, sword, and axe appear in Umutomboko performance as symbols of authority and conquest.",
+      "To dance, the Mwata wears the red ingala ya tulongo on his head, strings of beads, bands of lion skin (amapango) on his arms, and the wide mukonso skirt hung with bells. He carries the mpoko, a sword, and the imbafi, an axe.",
     imageCreditId: "mutomboko-dance-2017-01",
     verified: true
   },
@@ -1566,13 +1588,13 @@ export const symbolsOfAuthority = [
   {
     title: "Talking Drum (Umondo)",
     description:
-      "Ceremony accounts describe the royal drum marking communication and ancestral attention before public movement. The picture is a reconstruction.",
+      "The Mwata beats the umondo to speak with his ancestors before he is carried out of the palace. The picture is a reconstruction.",
     src: "assets/generated/reconstruction-umondo-drum.webp",
     alt: "Reconstruction of the umondo, the royal talking drum"
   },
   {
-    title: "Royal Litter (Muselo)",
-    description: "Processional carriage transforms the Mwata's movement into public witness of authority.",
+    title: "The Royal Litter (Muselo)",
+    description: "The Mwata rides to the arena on the muselo, on the shoulders of the Abena Mumba, his bearers in red.",
     imageCreditId: "mutomboko-muselo-mwata",
     verified: true
   }
@@ -1581,34 +1603,34 @@ export const symbolsOfAuthority = [
 export const museumItems = [
   {
     id: "mus-umondo",
-    title: "Umondo Royal Talking Drum",
-    era: "FOUNDATION ERA",
-    description: "The royal slot-drum used for formal court communication, summoning clans, and signaling the emergence of the Mwata. Carved from a single block of dense river wood, its acoustics are tuned to mark royal protocol.",
-    evidence: "UNZA recordings document the unique rhythmic calls of the Umondo during pre-arena rituals.",
+    title: "Umondo, the Talking Drum",
+    era: "Drum",
+    description: "The Mwata beats the umondo himself, seated on the muselo, to speak with his ancestors before he is carried to the arena.",
+    evidence: "Ministry of Tourism report on Umutomboko, 2024; C. Mwiinga, University of Zambia, 2023.",
     src: "assets/generated/reconstruction-umondo-drum.webp"
   },
   {
-    id: "mus-amapango",
-    title: "Amapango Feathered Crown",
-    era: "CEREMONIAL REGALIA",
-    description: "The tall, feathered red crown worn by the Mwata Kazembe during the Umutomboko royal dance of conquest. It symbolizes royal majesty, conquest, and the blessing of ancestral authority.",
-    evidence: "Contemporary photographs and historical sketches from the 1961 and 2017 ceremonies document its central role.",
+    id: "mus-ingala",
+    title: "Ingala ya Tulongo, the Royal Headdress",
+    era: "Regalia",
+    description: "The red headdress with its beaded band, worn by the Mwata when he dances Umutomboko.",
+    evidence: "Ministry of Tourism report on Umutomboko, 2024; photographs of Mwata Kazembe XVII and Mwata Kazembe XIX.",
     src: "assets/generated/reconstruction-crowns.webp"
   },
   {
     id: "mus-muselo",
-    title: "Muselo Royal Processional Litter",
-    era: "TRAVEL & DIPLOMACY",
-    description: "The wooden processional carriage/hammock used by designated royal carriers (*Amapango*) to carry the Mwata Kazembe from the Ichota palace to the main arena during state ceremonies.",
-    evidence: "Dr. John Edward Parry's 1961 photo and contemporary media reports document the carrying of the Mwata in the Muselo.",
+    title: "Muselo, the Royal Litter",
+    era: "Procession",
+    description: "The litter on which the Abena Mumba, the bearers in red, carry the Mwata from the palace at Ichota to the arena. It is taboo to step over it.",
+    evidence: "Ministry of Tourism report on Umutomboko, 2024; C. Mwiinga, University of Zambia, 2023.",
     src: "assets/generated/reconstruction-muselo-litter.webp"
   },
   {
     id: "mus-weapons",
-    title: "Cibangula Ceremonial Swords",
-    era: "MILITARY ERA",
-    description: "Traditional broad swords and combat shields carried by the Mwata during processional displays and used to perform the climax of the Umutomboko dance, where the sword points to the earth, sky, and directions of migration.",
-    evidence: "UNZA historical synthesis documents the military usage of broadswords in Luapula state formation.",
+    title: "Mpoko and Imbafi, the Sword and the Axe",
+    era: "Regalia",
+    description: "The Mwata dances with the mpoko in one hand and the imbafi in the other. At the end he points the sword to the four directions, lifts soil with it, and throws the soil to the sky.",
+    evidence: "Ministry of Tourism report on Umutomboko, 2024.",
     src: "assets/generated/reconstruction-weapons.webp"
   }
 ];
@@ -1619,7 +1641,7 @@ export const storeProducts = [
     title: "The Lands of Cazembe (1873)",
     category: "Books & History",
     price: 35.00,
-    description: "Official public-domain facsimile edition of the Portuguese expedition volume, translated by the Royal Geographical Society in 1873. A valuable resource for interior history researchers.",
+    description: "A facsimile of the 1873 book that brings together the Portuguese expeditions to our court, in English translation.",
     src: "assets/generated/hero-living-archive.webp"
   },
   {
@@ -1627,7 +1649,7 @@ export const storeProducts = [
     title: "Umutomboko: Official Booklet",
     category: "Publications",
     price: 15.00,
-    description: "A comprehensive guide published under the supervision of the Ceremony Committee, outlining the history, timeline, protocols, dress guides, and meanings of the dance of conquest.",
+    description: "The Ceremony Committee's booklet on the dance of conquest: its history, the order of the two days, and how to dress and behave.",
     src: "assets/generated/atlas-parchment-map.webp"
   },
   {
@@ -1635,7 +1657,7 @@ export const storeProducts = [
     title: "Traditional Lunda Sash & Cloth",
     category: "Textiles",
     price: 45.00,
-    description: "High-quality woven ceremonial cloth featuring traditional Lunda geometric patterns and royal blue highlights, suitable for official Umutomboko ceremonial wear.",
+    description: "Woven cloth in Lunda patterns with royal blue, to wear at Umutomboko.",
     src: "assets/images/kazembe/hero/home-portrait.jpg"
   },
   {
@@ -1643,7 +1665,7 @@ export const storeProducts = [
     title: "Heritage Souvenir Coin",
     category: "Collectibles",
     price: 25.00,
-    description: "Limited-edition bronze alloy coin commemorating the lineage of the 19 recorded rulers of the Mwata Kazembe Kingdom. Features the royal seal on the front and lineage list on the back.",
+    description: "A bronze coin with the royal seal on the front and the names of the nineteen Mwatas on the back.",
     src: "assets/generated/reconstruction-crowns.webp"
   }
 ];

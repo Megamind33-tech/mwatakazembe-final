@@ -12,6 +12,7 @@ import { icon } from "./icons.js";
 import { getCreditById } from "./image-credits.js";
 import { supportingVideos } from "./kazembe-supporting-media.js";
 import { esc } from "./ui-helpers.js";
+import { sponsors } from "./umutomboko-data.js";
 
 const EMBLEMS = ["identity-flag", "identity-coat-of-arms"];
 
@@ -20,6 +21,15 @@ export function newsPicture(item) {
   const credit = getCreditById(item.imageCreditId);
   if (!credit) return "";
   return `<span class="news-media ${EMBLEMS.includes(item.imageCreditId) ? "is-emblem" : ""}"><img src="${esc(credit.src)}" alt="" loading="lazy"></span>`;
+}
+
+/** One sponsor's logo on the ground it is drawn for, or the name where we hold no logo. */
+export function sponsorTile({ name, logo, ground, url }, hidden = false) {
+  const style = ground ? ` style="background:${esc(ground)}"` : "";
+  const face = logo ? `<img src="${esc(logo)}" alt="${esc(name)}" loading="lazy">` : `<span class="sponsor-name">${esc(name)}</span>`;
+  return url
+    ? `<a class="sponsor-tile" href="${esc(url)}" target="_blank" rel="noreferrer"${style}${hidden ? ' tabindex="-1"' : ""}>${face}</a>`
+    : `<span class="sponsor-tile"${style}>${face}</span>`;
 }
 
 function headRow(label, title, link) {
@@ -185,6 +195,9 @@ export function homePageHtml() {
       .map((a) => `<li><a href="#agencies" ${hidden ? 'tabindex="-1"' : ""}><span class="agency-seal">${icon(a.icon)}</span>${esc(a.title)}</a></li>`)
       .join("")}</ul>`;
 
+  const sponsorRun = (hidden) =>
+    `<ul class="marquee-run" ${hidden ? 'aria-hidden="true"' : ""}>${sponsors.list.map((s) => `<li>${sponsorTile(s, hidden)}</li>`).join("")}</ul>`;
+
   return `
     <section class="home-hero container" id="home">
       ${heroHtml()}
@@ -222,6 +235,16 @@ export function homePageHtml() {
       <div class="marquee" data-reveal>
         <div class="marquee-track">${agencyRun(false)}${agencyRun(true)}${agencyRun(true)}</div>
       </div>
+    </section>
+
+    <section class="home-section home-sponsors" id="home-sponsors">
+      <div class="container">
+        <h2 data-reveal>Sponsors of Umutomboko</h2>
+      </div>
+      <div class="marquee is-reverse" data-reveal>
+        <div class="marquee-track">${sponsorRun(false)}${sponsorRun(true).repeat(5)}</div>
+      </div>
+      <p class="section-cta" data-reveal><a class="link-arrow" href="#mutomboko-sponsors">Become a sponsor</a></p>
     </section>
   `;
 }

@@ -1497,15 +1497,6 @@ body.lightbox-open {
   color: var(--stone);
 }
 
-.gallery-item-type {
-  display: block;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--gold-text);
-  margin-top: 0.25rem;
-}
-
 .lineage-shell {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(min(280px, 100%), 1fr);

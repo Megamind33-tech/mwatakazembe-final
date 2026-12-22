@@ -56,7 +56,7 @@ export function glanceSectionHtml() {
             <img src="${esc(flag?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(flag?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
             <span class="hover-credit">${esc(flag?.creditLine || "")}</span>
           </div>
-          <figcaption class="figure-credit"><span class="image-credit">The flag of the Mwata Kazembe Kingdom. It carries the crossed axe and sword, the feathered crown, and the royal litter of the Lunda-Kazembe state.</span></figcaption>
+          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom: the crossed axe and sword, the red feathered crown, and the royal litter.</span></figcaption>
         </figure>
         <figure class="credited-figure glance-map" id="kingdom-map-ref">
           <div class="figure-media has-hover-credit">
@@ -92,12 +92,12 @@ export function lineageSectionHtml() {
     .join("");
   return `
     <section class="subsection section-lineage" id="mwata-lineage">
-      ${sectionHead("Continuity of Kingship", "From the Founder to the Reigning Mwata")}
-      <p class="section-deck">Nineteen recorded rulers from Mwata Kazembe I to Mwata Kazembe XIX. Select a ruler to see the reign dates, historical role, and source notes.</p>
+      ${sectionHead("The royal line", "From the Founder to the Reigning Mwata")}
+      <p class="section-deck">Nineteen Mwatas are on record. Choose one to read about his reign.</p>
       <div class="lineage-shell">
         <div class="lineage-rail swipe-track" data-swipe="lineage" aria-label="Mwata Kazembe rulers">${rail}</div>
         <aside class="lineage-detail" id="lineage-detail" aria-live="polite">
-          <p class="lineage-detail-placeholder">Select a ruler to open the profile.</p>
+          <p class="lineage-detail-placeholder">Choose a Mwata to read about his reign.</p>
         </aside>
       </div>
       <p class="section-cta">

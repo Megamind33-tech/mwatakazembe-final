@@ -6,19 +6,19 @@
 export const clansIntroduction = {
   title: "Clans, Lineage and the People of Luapula",
   deck:
-    "Clans carry memory, marriage law, ceremony duty, and community representation under the Mwata Kazembe. The clan register is maintained under the authority of the Office of the Mwata Kazembe as a living record of lineage, identity, and community standing within the Kingdom.",
+    "A clan tells a person who their relatives are, whom they may marry, and which offices their family holds. The Office of the Mwata keeps the register of our clans.",
   roles: [
     {
-      title: "Custodians of identity",
-      body: "Clans bind villages to lineage memory, burial obligation, and the language of kinship spoken at court and in ceremony."
+      title: "Family and marriage",
+      body: "Children belong to the clan of their mother. The clan decides whom a person may marry and who must bury them."
     },
     {
-      title: "Governance and tribute",
-      body: "Headmen and clan representatives link communities to the royal seat for land matters, dispute resolution, and public order."
+      title: "Office and land",
+      body: "The seats of Baluunda, our High Court, belong to clans. Headmen bring questions of land and disputes from the villages to the royal seat."
     },
     {
       title: "Ceremony",
-      body: "Clan elders and royal women participate in Umutomboko as part of the wider Lunda-Kazembe public ritual calendar."
+      body: "Some duties at Umutomboko are passed down in families. The woman titled Nachituti, for one, sets the basket of soil at the Mwata's feet."
     }
   ]
 };
@@ -27,20 +27,20 @@ export const clansIntroduction = {
 export const clanRegistry = [];
 
 export const clanRegistryNote =
-  "The verified clan register is maintained by the Office of the Mwata Kazembe. Submissions and corrections are directed to the Royal Protocol Office at Mwansabombwe.";
+  "The register has not been published yet. To add your clan or correct an entry, write to the Royal Protocol Office at Mwansabombwe.";
 
 export const royalFamilyOffices = [
   {
     title: "Office of the Mwata",
-    function: "Supreme traditional authority, ceremony, and public leadership."
+    function: "The Mwata and the staff who assist him in his duties."
   },
   {
     title: "Royal Household",
-    function: "Palace officers, regalia custodians, and domestic protocol at Ichota and the royal compound."
+    function: "The officers of the palace at Ichota, and those who keep the regalia."
   },
   {
     title: "Royal Women and Senior Titleholders",
     function:
-      "Chieftainesses, princesses, and senior royal titleholders carry ceremonial roles within the Kingdom, including participation at Umutomboko and representation in official Kingdom gatherings."
+      "Chieftainesses, princesses, and other titled members of the royal family. Some of them dance at Umutomboko, as Chieftainess Lukwesa did in 2017."
   }
 ];

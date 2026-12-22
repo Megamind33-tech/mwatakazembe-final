@@ -6,7 +6,7 @@ export const SITE_NAME = "Mwata Kazembe Kingdom";
 export const pageMeta = {
   home: {
     title: "Mwata Kazembe Kingdom — Official Digital Home",
-    description: "The official digital home of the Mwata Kazembe Kingdom — governance, Mutomboko, development, and official communications from Mwansabombwe."
+    description: "The official digital home of the Mwata Kazembe Kingdom — the Mwata, his council, Umutomboko, our history, and news from Mwansabombwe."
   },
   mwata: {
     title: "Office of the Mwata Kazembe — Mwata Kazembe Kingdom",
@@ -14,7 +14,7 @@ export const pageMeta = {
   },
   clans: {
     title: "Clans, Lineage and the People of Luapula — Mwata Kazembe Kingdom",
-    description: "The clans of the Mwata Kazembe Kingdom, and their part in memory, marriage law, ceremony, and community in Luapula Province, Zambia."
+    description: "The clans of the Mwata Kazembe Kingdom in Luapula Province, Zambia: family, marriage, office, and the clan register."
   },
   governance: {
     title: "Royal Governance and Administration — Mwata Kazembe Kingdom",
@@ -22,11 +22,11 @@ export const pageMeta = {
   },
   kingdom: {
     title: "Lunda-Kazembe History, Heritage and Culture — Mwata Kazembe Kingdom",
-    description: "The history of the Lunda-Kazembe state on the Luapula: the line of Mwatas, sacred places, built heritage, and the kingdom's visual record."
+    description: "The history of the Lunda-Kazembe state on the Luapula: the line of Mwatas, sacred places, old buildings, Mabel Shaw and Mbereshi, and the picture gallery."
   },
   mutomboko: {
-    title: "Umutomboko (Mutomboko) Ceremony — Mwata Kazembe Kingdom",
-    description: "Umutomboko, the dance of conquest, held at Mwansabombwe on the last weekend of July: its meaning, ceremony stages, and visitor guidance."
+    title: "Umutomboko Ceremony — Mwata Kazembe Kingdom",
+    description: "Umutomboko, the dance of conquest, held at Mwansabombwe on the last weekend of July: photographs from 2026, the stages, the bearers, the arena, and the sponsors."
   },
   development: {
     title: "Development and Public Life — Mwata Kazembe Kingdom",

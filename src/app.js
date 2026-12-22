@@ -19,6 +19,7 @@ import {
   spiritualSystem,
   kingdomSections,
   kings,
+  mbereshi,
   mutombokoFeature,
   mwataProfile,
   navigation,
@@ -50,10 +51,11 @@ import { markSwipeTracks } from "./mobile-editorial.js";
 import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
 import { filterBar, glanceSectionHtml, lineageSectionHtml, pageHero } from "./page-parts.js";
-import { homePageHtml, newsPicture } from "./render-home.js";
+import { homePageHtml, newsPicture, sponsorTile } from "./render-home.js";
 import { enrichKings } from "./ruler-profiles.js";
 import { initSiteSearch } from "./site-search.js";
 import { esc, pendingNote, sectionHead, sourceCitation } from "./ui-helpers.js";
+import { arena, bearers, sponsors, umutomboko2026 } from "./umutomboko-data.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -95,6 +97,21 @@ function creditFigureCard(id) {
   `;
 }
 
+/** A picture that opens in the viewer. */
+function galleryTile(item) {
+  return `
+    <button type="button" class="gallery-item" data-category="${esc(item.category)}" data-lightbox="${esc(item.id)}" aria-label="Open ${esc(item.title)}">
+      <div class="gallery-item-media has-hover-credit">
+        <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(item.id)}">
+        <span class="hover-credit">${esc(item.creditLine)}</span>
+      </div>
+      <span class="gallery-item-title">${esc(item.title)}</span>
+    </button>
+  `;
+}
+
+const galleryTiles = (ids) => ids.map(getCreditById).filter(Boolean).map(galleryTile).join("");
+
 // Canonical Kingdom gallery — the single home for the full credited image
 // collection (filters + grid + external media sources). Lives on the
 // Heritage & Culture page; the lightbox is bound globally in interactions.js.
@@ -103,20 +120,7 @@ function heritageGalleryHtml() {
     .map((c) => `<button type="button" class="gallery-filter ${c.id === "all" ? "active" : ""}" data-filter="${esc(c.id)}">${esc(c.label)}</button>`)
     .join("");
 
-  const items = imageCredits
-    .map(
-      (item) => `
-      <button type="button" class="gallery-item" data-category="${esc(item.category)}" data-lightbox="${esc(item.id)}" aria-label="Open ${esc(item.title)}">
-        <div class="gallery-item-media has-hover-credit">
-          <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(item.id)}">
-          <span class="hover-credit">${esc(item.creditLine)}</span>
-        </div>
-        <span class="gallery-item-title">${esc(item.title)}</span>
-        <span class="gallery-item-type">${esc(item.imageType || "documentary")}</span>
-      </button>
-    `
-    )
-    .join("");
+  const items = imageCredits.map(galleryTile).join("");
 
   const mediaSources = externalMediaSources
     .map(
@@ -132,13 +136,13 @@ function heritageGalleryHtml() {
 
   return `
     <section class="subsection section-gallery" id="kingdom-gallery">
-      ${sectionHead("Visual Record", "Gallery & Sources")}
-      <p class="section-deck">The kingdom's credited image collection covers identity, ceremony, people, places, and archive, drawn from official and press sources. Select any image for its full caption, credit, and usage.</p>
+      ${sectionHead("Pictures", "Gallery & Sources")}
+      <p class="section-deck">Every picture on this website, with its credit. Press one to see it larger.</p>
       <div class="filter-row" id="gallery-filters">${filters}</div>
       <div class="gallery-grid premium-gallery" id="gallery-grid">${items}</div>
       <div class="media-sources-panel">
-        <h3>Further verified media sources</h3>
-        <p class="section-deck">Ceremony and kingdom photography from official and press sources. Use with publisher permission where required.</p>
+        <h3>More photographs elsewhere</h3>
+        <p class="section-deck">Pictures of the Kingdom on other websites. Ask the owner before you reuse them.</p>
         <ul class="media-sources-list">${mediaSources}</ul>
       </div>
     </section>
@@ -273,7 +277,7 @@ function renderMwata() {
     ${pageHero({
       eyebrow: "The Mwata",
       title: "Office of the Mwata Kazembe",
-      deck: "The centre of our authority, our continuity, our ceremony, and our public leadership.",
+      deck: "The reigning Mwata, the palace, the dress of the dance, and the Mwatas who came before.",
       crumb: "The Mwata"
     })}
     <div class="container page-body">
@@ -286,11 +290,11 @@ function renderMwata() {
       </section>
       <section class="subsection accordion-block" id="mwata-household">
         <button class="accordion-trigger" type="button" aria-expanded="false">Royal Household</button>
-        <div class="accordion-panel"><p>The Royal Household comprises the palace officers, regalia custodians, and protocol staff at Ichota and the royal compound. Formal inquiries regarding royal household matters are directed to the Royal Protocol Office.</p></div>
+        <div class="accordion-panel"><p>The Royal Household is made up of the officers who run the palace at Ichota, keep the regalia, and receive guests. Write to the Royal Protocol Office on any matter concerning it.</p></div>
       </section>
       ${lineageSectionHtml()}
       <section class="subsection" id="mwata-past">
-        ${sectionHead("Continuity of Power", "Past Mwatas")}
+        ${sectionHead("Names and reigns", "Past Mwatas")}
         <div class="table-wrap">
           <table class="ruler-table">
             <thead><tr><th>Title</th><th>Name</th><th>Reign</th><th>Record</th></tr></thead>
@@ -299,8 +303,8 @@ function renderMwata() {
         </div>
       </section>
       <section class="subsection" id="mwata-continuity">
-        ${sectionHead("Historical continuity", "Past Mwatas and Royal Occasions")}
-        <p class="section-deck">These photographs record earlier holders of the office of the Mwata Kazembe and past royal occasions. They are distinct from the reigning Mwata shown above. Where a photograph is firmly identified, the officeholder and dates are named; other identifications are held pending official confirmation.</p>
+        ${sectionHead("Portraits", "Photographs of Past Mwatas")}
+        <p class="section-deck">Portraits exist from Mwata Kazembe X onward. We have none of the first nine Mwatas, and we are still looking for a confirmed portrait of Mwata Kazembe XVIII. Some of the photographs below have lost their names. If you recognise a Mwata, please tell the Royal Protocol Office.</p>
         <div class="media-figure-grid">
           ${creditFigureCard("archive-mwata-x-kanyembo-ntemena")}
           ${creditFigureCard("archive-mwata-xi-kapakata")}
@@ -311,23 +315,26 @@ function renderMwata() {
           ${creditFigureCard("archive-mwata-xvi-kanyembo-kapema")}
           ${creditFigureCard("archive-mwata-xvii-1961")}
           ${creditFigureCard("archive-mwata-xvii-ceremony")}
-          ${creditFigureCard("archive-mwata-staff-of-office")}
+          ${creditFigureCard("archive-mwata-xvii-statue")}
+          ${creditFigureCard("archive-past-mwata-checked-jacket")}
+          ${creditFigureCard("archive-past-mwata-seated")}
+          ${creditFigureCard("archive-past-mwata-bow-tie")}
           ${creditFigureCard("archive-royal-ceremony-colonial")}
           ${creditFigureCard("mwata-beaded-crown")}
         </div>
       </section>
       <section class="subsection accordion-block" id="mwata-palace">
         <button class="accordion-trigger" type="button" aria-expanded="false">Palace and Royal Court</button>
-        <div class="accordion-panel"><p>Palace grounds, Ichota, and court protocol at Mwansabombwe are described in ceremony and academic sources; official visitor guidance is published under Umutomboko.</p></div>
+        <div class="accordion-panel"><p>The palace, Ichota, stands at Mwansabombwe. In its grounds is Nakabutula, the sacred hut the Mwata enters on the morning of Umutomboko, and by its west gate stand the miyombo trees where chiefs are installed. Visitors should read the guidance on the Umutomboko page first.</p></div>
       </section>
       <section class="subsection" id="mwata-symbols">
-        ${sectionHead("Ceremonial Protocol", "Symbols of Authority")}
+        ${sectionHead("Regalia", "Symbols of Authority")}
         <figure class="identity-figure credited-figure">
           <div class="figure-media has-hover-credit">
             <img src="${esc(getCreditById("identity-flag")?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(getCreditById("identity-flag")?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
             <span class="hover-credit">${esc(getCreditById("identity-flag")?.creditLine || "")}</span>
           </div>
-          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom gathers the symbols of authority into a single emblem: the crossed ceremonial axe and sword, the feathered amapango crown, and the royal litter, set on a royal-blue field above a red-white-red band.</span></figcaption>
+          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom shows the crossed axe and sword, the red feathered crown (ingala), and the royal litter on royal blue, above a red, white, and red band.</span></figcaption>
         </figure>
         <div class="symbol-grid">${symbols}</div>
       </section>
@@ -367,7 +374,7 @@ function renderClans() {
     })}
     <div class="container page-body">
       <section class="subsection" id="clans-roles">
-        ${sectionHead("Custodians of identity", "Clan roles in the kingdom")}
+        ${sectionHead("What a clan does", "Clan roles in the kingdom")}
         <div class="clan-roles-grid">${roles}</div>
       </section>
       <section class="subsection" id="clans-register">
@@ -396,7 +403,7 @@ function renderClans() {
       </section>
       <section class="subsection" id="clans-verify">
         ${sectionHead("Corrections", "Verify a clan record")}
-        <p>Submissions and corrections are directed to the Royal Protocol Office at Mwansabombwe. Use the official contact page to reach the Royal Office.</p>
+        <p>If an entry about your clan is wrong or missing, write to the Royal Protocol Office at Mwansabombwe.</p>
         <p class="section-cta"><a class="btn btn-primary" href="#contact" data-nav="contact">Official contact</a></p>
       </section>
     </div>
@@ -441,7 +448,7 @@ function councilChartHtml() {
       <span class="chart-node-tier">Supreme Authority</span>
       <h3>${esc(mwataProfile.title)}</h3>
       <p class="chart-apex-name">${esc(mwataProfile.name)}</p>
-      <p>The apex of the Kingdom. The Royal Council, Baluunda, the Senior Chiefs, and every office of state derive their authority from the throne and serve it.</p>
+      <p>Every council, court, and office of the Kingdom holds its authority from the throne.</p>
     </article>
   `;
   const seats = seniorChiefSeats
@@ -487,7 +494,7 @@ function councilChartHtml() {
 
   return `
     <section class="subsection council-chart-section" id="council-chart">
-      ${sectionHead("Lines of Authority", "The Governance Structure", "Authority in the Kingdom flows from the Mwata at the apex to the Royal Council, from the Council to the judiciary of Baluunda, and from the judiciary down through the Senior Chiefs, Bashafumu, and the Sub Chiefs to the offices that serve the people.")}
+      ${sectionHead("Lines of Authority", "The Governance Structure", "The Mwata stands at the head of the Kingdom. Below him come the Royal Council, the judges of Baluunda, the Senior Chiefs, Bashafumu, the Sub Chiefs, and then the headmen and offices that serve the people.")}
       <div class="council-chart" data-council-chart>
         <div class="chart-level chart-level-root">${root}</div>
         ${levels}
@@ -729,6 +736,18 @@ function captionedPlate(creditId, caption) {
     `;
 }
 
+/** A section told in a few paragraphs with captioned pictures below. */
+function storySectionHtml(id, story) {
+  return `
+    <section class="subsection" id="${esc(id)}">
+      ${sectionHead(story.eyebrow, story.title)}
+      ${story.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+      <div class="media-figure-grid">${story.figures.map((f) => captionedPlate(f.creditId, f.caption)).join("")}</div>
+      ${sourceCitation(story.sourceIds)}
+    </section>
+  `;
+}
+
 function impembweSectionHtml() {
   const body = impembwe.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
   const plates = impembwe.figureGroups
@@ -847,7 +866,7 @@ function renderGovernance() {
     ${pageHero({
       eyebrow: "Governance",
       title: "Royal Governance and Administration",
-      deck: "Our Mwata presides over two councils, the judiciary of Baluunda and the Council of Chiefs, alongside our court, land, protocol, and public administration.",
+      deck: "Our Mwata presides over two councils: Baluunda, which is our High Court, and the Council of Chiefs. These are the people who serve on them.",
       crumb: "Governance"
     })}
     <div class="container page-body">
@@ -942,7 +961,7 @@ function renderKingdom() {
     return `
       <h3>${esc(k.title)}, ${esc(k.name)}</h3>
       <p><strong>Reign:</strong> ${esc(k.reign)}</p>
-      <p><strong>Historical role:</strong> ${esc(p.historicalRole)}</p>
+      <p>${esc(p.historicalRole)}</p>
       ${events ? `<ul class="profile-events">${events}</ul>` : ""}
       ${p.governance ? `<p><strong>Governance:</strong> ${esc(p.governance)}</p>` : ""}
       ${p.warsDiplomacyTrade ? `<p><strong>Trade & diplomacy:</strong> ${esc(p.warsDiplomacyTrade)}</p>` : ""}
@@ -982,7 +1001,7 @@ function renderKingdom() {
     ${pageHero({
       eyebrow: "Heritage & Culture",
       title: "Our Heritage and Culture",
-      deck: "How we made a state on the Luapula, our line of Mwatas, our Umutomboko, our sacred places, our museum, and our visual record.",
+      deck: "How we came to the Luapula, the line of Mwatas, our sacred places, the old buildings, and the picture gallery.",
       crumb: "Heritage"
     })}
     <div class="container page-body">
@@ -993,8 +1012,8 @@ function renderKingdom() {
       </section>
       ${sections}
       <section class="subsection" id="early-mwatas">
-        ${sectionHead("Founding rulers", "The Lunda-Kazembe Line of Authority")}
-        <p class="section-deck">Source-backed profiles for early and colonial-era Mwatas. Uncertain entries remain marked.</p>
+        ${sectionHead("Founding rulers", "The First Ten Mwatas")}
+        <p class="section-deck">The first ten Mwatas, up to 1904. Where the dates are disputed, we say so.</p>
         <div class="ruler-profiles-grid">${earlyMwatas}</div>
       </section>
       <section class="subsection" id="kingdom-timeline">
@@ -1002,13 +1021,14 @@ function renderKingdom() {
         <div class="timeline-layout">
           <div class="timeline-list">${timeline}</div>
           <aside class="timeline-detail" id="timeline-detail" aria-live="polite">
-            <p>Select a ruler to view the profile panel.</p>
+            <p>Choose a Mwata to read about his reign.</p>
           </aside>
         </div>
       </section>
       ${impembweSectionHtml()}
       ${utumboloSectionHtml()}
       ${builtHeritageHtml()}
+      ${storySectionHtml("kingdom-mbereshi", mbereshi)}
       ${heritageGalleryHtml()}
     </div>
   `;
@@ -1041,7 +1061,7 @@ function mutombokoMediaBlock() {
   const refHtml = refs.length
     ? `
       <div class="media-refs">
-        <h4 class="media-refs-title">Selected public references</h4>
+        <h4 class="media-refs-title">Read more</h4>
         <ul class="media-ref-list">
           ${refs
             .map(
@@ -1061,8 +1081,8 @@ function mutombokoMediaBlock() {
 
   return `
     <div class="media-records" id="mutomboko-records">
-      <h3 class="media-records-title">Public Records &amp; Media</h3>
-      <p class="media-records-deck">Selected public video and references documenting the Umutomboko ceremony at Mwansabombwe. Media is embedded or linked from its source platform, not hosted by the Kingdom.</p>
+      <h3 class="media-records-title">Video and links</h3>
+      <p class="media-records-deck">A film of the ceremony, and pages about it on other websites.</p>
       ${videoHtml}
       ${refHtml}
     </div>
@@ -1083,56 +1103,58 @@ function renderMutomboko() {
     )
     .join("");
 
-  const gallery = mutombokoFeature.gallery
-    .map((g) => {
-      const creditId = g.imageCreditId || (g.image ? null : null);
-      const item = creditId ? getCreditById(creditId) : null;
-      if (!item) return "";
-      return `
-      <button type="button" class="gallery-item" data-lightbox="${esc(item.id)}" aria-label="Open ${esc(item.title)}">
-        <div class="gallery-item-media has-hover-credit">
-          <img src="${esc(item.src)}" alt="${esc(item.altText)}" loading="lazy" data-credit-id="${esc(item.id)}">
-          <span class="hover-credit">${esc(item.creditLine)}</span>
-        </div>
-        <span class="gallery-item-title">${esc(item.title)}</span>
-        <span class="gallery-item-type">${esc(item.imageType || "documentary")}</span>
-      </button>
-    `;
-    })
+  const gallery = galleryTiles(mutombokoFeature.gallery.map((g) => g.imageCreditId));
+
+  const pictures2026 = umutomboko2026.groups
+    .map(
+      (g) => `
+      <h3 class="gallery-group">${esc(g.label)}</h3>
+      <div class="gallery-grid premium-gallery swipe-track" data-swipe="gallery">${galleryTiles(g.imageCreditIds)}</div>
+    `
+    )
     .join("");
 
   $("#page-mutomboko").innerHTML = `
     ${pageHero({
       eyebrow: "State Ceremony",
       title: "Umutomboko, the Dance of Conquest",
-      deck: "Our ceremonial power, our identity, and our unity at Mwansabombwe.",
+      deck: "Held at Mwansabombwe on the last weekend of July.",
       crumb: "Umutomboko"
     })}
     <div class="container page-body">
       <section class="subsection" id="mutomboko-meaning">
-        ${sectionHead("Ceremonial Protocol", "Meaning of Mutomboko")}
+        ${sectionHead("The dance", "What Umutomboko Means")}
         <p>${esc(mutombokoFeature.meaning)}</p>
         <p>${esc(mutombokoFeature.why)}</p>
       </section>
+      <section class="subsection" id="mutomboko-2026">
+        ${sectionHead("The latest ceremony", "Umutomboko 2026 in Pictures")}
+        <p class="section-deck">${esc(umutomboko2026.intro)}</p>
+        ${pictures2026}
+      </section>
       <section class="subsection" id="mutomboko-program">
-        ${sectionHead("Ceremony Program", "Ceremony Stages")}
+        ${sectionHead("Two days in July", "Ceremony Stages")}
         <div class="ceremony-program">${program}</div>
       </section>
-      <section class="subsection accordion-block" id="mutomboko-past">
-        <button class="accordion-trigger" type="button" aria-expanded="false">Past Ceremonies</button>
-        <div class="accordion-panel"><p>Archive of past ceremony reports and press photography is linked from the Gallery and verified media sources on the homepage.</p></div>
-      </section>
+      ${storySectionHtml("mutomboko-bearers", bearers)}
+      ${storySectionHtml("mutomboko-arena", arena)}
       <section class="subsection" id="mutomboko-gallery">
-        ${sectionHead("Media Gallery", "Photo and Video Gallery")}
+        ${sectionHead("Earlier years", "Past Ceremonies")}
         <div class="gallery-grid premium-gallery swipe-track" data-swipe="gallery">${gallery}</div>
         ${mutombokoMediaBlock()}
       </section>
+      <section class="subsection" id="mutomboko-sponsors">
+        ${sectionHead("With thanks", "Our Sponsors")}
+        <p class="section-deck">${esc(sponsors.intro)}</p>
+        <ul class="sponsor-wall">${sponsors.list.map((s) => `<li>${sponsorTile(s)}</li>`).join("")}</ul>
+        <p>${esc(sponsors.arenaNote)}</p>
+        <p>${esc(sponsors.invitation)} <a href="#contact">Official contact</a></p>
+      </section>
       <section class="subsection" id="mutomboko-visitor">
-        ${sectionHead("Visitor Information", "Visitor Guidance")}
+        ${sectionHead("Before you travel", "Visitor Guidance")}
         <p><strong>Location:</strong> ${esc(calendar.location)}</p>
-        <p><strong>Annual pattern:</strong> ${esc(calendar.annualPattern)}</p>
-        <p><strong>Expected next:</strong> ${esc(calendar.nextExpected)}. Confirm final arrangements through the Royal Protocol Office before travel.</p>
-        <p>2025 ceremony dates on record: ${esc(calendar.confirmed2025)}.</p>
+        <p><strong>When:</strong> ${esc(calendar.annualPattern)}</p>
+        <p><strong>Expected next:</strong> ${esc(calendar.nextExpected)}. Please confirm the dates with the Royal Protocol Office before you travel.</p>
       </section>
       <section class="subsection" id="mutomboko-protocol">
         ${sectionHead("Dress and Conduct", "Protocol and Dress Guidance")}
@@ -1168,7 +1190,7 @@ function renderDevelopment() {
     ${pageHero({
       eyebrow: "Kingdom Development",
       title: "Development & Public Life",
-      deck: "Our work in agriculture, fisheries, water, tourism, youth, business, and the building of our communities.",
+      deck: "Farming, fishing, water, schools, and trade in the villages of the Kingdom.",
       crumb: "Development"
     })}
     <div class="container page-body">
@@ -1228,7 +1250,7 @@ function renderNewsroom() {
     ${pageHero({
       eyebrow: "Newsroom",
       title: "Royal Notices and Public Affairs",
-      deck: "Statements, news, speeches, events, and publications from the Kingdom.",
+      deck: "News, notices, and publications from the Kingdom.",
       crumb: "Newsroom"
     })}
     <div class="container page-body">
@@ -1240,7 +1262,7 @@ function renderNewsroom() {
       </section>
       <section class="subsection" id="archive">
         ${sectionHead("Records", "Kingdom Archive")}
-        <p class="section-deck">Historical records, ceremony photography, and documents held or referenced by the Kingdom. Records not yet available are marked as pending official material. The full credited image collection is presented in the <a href="#kingdom-gallery">Heritage &amp; Culture gallery</a>.</p>
+        <p class="section-deck">Old books, photographs, and documents about the Kingdom. All our pictures are in the <a href="#kingdom-gallery">gallery</a>.</p>
         <div class="archive-grid">${archives}</div>
       </section>
     </div>
@@ -1268,7 +1290,7 @@ function renderContact() {
     ${pageHero({
       eyebrow: "Mwansabombwe, Luapula",
       title: "Official Contact",
-      deck: "Royal office, media, events, and visitor inquiries.",
+      deck: "How to reach the royal office at Mwansabombwe.",
       crumb: "Contact"
     })}
     <div class="container page-body contact-layout">
@@ -1277,8 +1299,8 @@ function renderContact() {
         <h2>Visit the Royal Seat</h2>
         <p class="contact-location">${esc(siteMeta.location)}</p>
         ${direct.map((line) => `<p class="contact-direct">${line}</p>`).join("")}
-        <p>Direct inquiries to the Royal Protocol Office, Mwansabombwe.</p>
-        <p>Umutomboko is held on the ${esc(calendar.annualPattern.replace(/^L/, "l"))}. The next is expected ${esc(calendar.nextExpected)}. Confirm final arrangements through the Royal Protocol Office before travel.</p>
+        <p>Write to the Royal Protocol Office, Mwansabombwe.</p>
+        <p>Umutomboko is held on the ${esc(calendar.annualPattern.replace(/^L/, "l"))}. The next is expected ${esc(calendar.nextExpected)}. Please confirm the dates with the Royal Protocol Office before you travel.</p>
         <p class="section-cta">
           <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mwansabombwe%2C%20Luapula%20Province%2C%20Zambia" target="_blank" rel="noreferrer">See the map</a>
           <a class="link-arrow" href="#mutomboko-visitor">Visitor guidance</a>
@@ -1294,15 +1316,15 @@ function renderMuseum() {
   $("#page-museum").innerHTML = `
     ${pageHero({
       eyebrow: "Royal Museum",
-      title: "Ancestral Regalia & Archives",
-      deck: "Preserving the physical heritage, sacred symbols, and documented history of the Lunda-Kazembe state.",
+      title: "The Royal Regalia",
+      deck: "The drum, the headdress, the litter, the sword, and the axe of the Mwata.",
       crumb: "Royal Museum",
       parent: { label: "Heritage", href: "#kingdom" }
     })}
     <div class="container page-body">
       <section class="subsection">
-        ${sectionHead("Royal Collection", "Sacred Regalia & Artifacts")}
-        <p class="donations-deck">The Royal Museum presents the ceremonial and material heritage of the Lunda-Kazembe state: its regalia, instruments, processional objects, and archival sources carry the memory of authority, migration, and identity across three centuries of continuity.</p>
+        ${sectionHead("Royal collection", "What the Mwata Wears and Carries")}
+        <p class="donations-deck">These are the objects at the heart of Umutomboko. The pictures here are reconstructions made for this website, not photographs of the objects themselves.</p>
         <div class="museum-grid">
           ${museumItems.map(item => `
             <article class="museum-item">
@@ -1313,7 +1335,7 @@ function renderMuseum() {
                 <span class="museum-era">${esc(item.era)}</span>
                 <h3>${esc(item.title)}</h3>
                 <p>${esc(item.description)}</p>
-                <p class="museum-evidence"><strong>Academic Reference:</strong> ${esc(item.evidence)}</p>
+                <p class="museum-evidence"><strong>Source:</strong> ${esc(item.evidence)}</p>
               </div>
             </article>
           `).join('')}
@@ -1331,7 +1353,7 @@ function renderStore() {
     ${pageHero({
       eyebrow: "Kingdom Store",
       title: "Royal Heritage Store",
-      deck: "Acquire official publications, traditional textiles, and commemorative heritage collectables.",
+      deck: "Books, cloth, and keepsakes from the Kingdom.",
       crumb: "Heritage Store",
       parent: { label: "Support", href: "#donations" }
     })}
@@ -1339,8 +1361,8 @@ function renderStore() {
       <section class="subsection">
         <div class="store-header-bar">
           <div>
-            <h2 class="store-header-title">Heritage Catalog</h2>
-            <p class="store-header-note">All proceeds support historical preservation and Mwansabombwe community projects.</p>
+            <h2 class="store-header-title">What We Sell</h2>
+            <p class="store-header-note">What we earn goes to looking after our heritage and to projects in Mwansabombwe.</p>
           </div>
           <button type="button" class="cart-toggle-btn" id="cart-toggle-btn">
             <span>View cart</span>
@@ -1561,36 +1583,36 @@ function openOrderEnquiry() {
 function renderDonations() {
   $("#page-donations").innerHTML = `
     ${pageHero({
-      eyebrow: "Support & Philanthropy",
+      eyebrow: "Support the Kingdom",
       title: "Donations & Support",
-      deck: "Partner with the Kingdom in cultural preservation, heritage archives, and education development.",
+      deck: "How to help the Kingdom look after its history and its schools.",
       crumb: "Support"
     })}
     <div class="container page-body">
       <section class="subsection">
-        ${sectionHead("Invest in Heritage", "Philanthropic Tiers")}
-        <p class="donations-deck">Your contributions go directly towards preserving royal archives, maintaining museum artifacts, funding the annual Umutomboko cultural exhibitions, and supporting community education initiatives in Mwansabombwe.</p>
+        ${sectionHead("Ways to give", "What Your Gift Does")}
+        <p class="donations-deck">Gifts go to keeping the royal records and regalia, to Umutomboko, and to schooling in Mwansabombwe.</p>
         
         <div class="donation-tiers-grid">
           <div class="donation-tier-card">
             <div class="donation-tier-val">$25</div>
             <div class="donation-tier-title">Friend of Heritage</div>
-            <p class="donation-tier-desc">Supports conservation of digitised archival documents and digital library tools.</p>
+            <p class="donation-tier-desc">Helps to scan and store old documents.</p>
           </div>
           <div class="donation-tier-card">
             <div class="donation-tier-val">$50</div>
             <div class="donation-tier-title">Cultural Guardian</div>
-            <p class="donation-tier-desc">Contributes directly to restoration projects for regional historical archives.</p>
+            <p class="donation-tier-desc">Helps to repair old records and photographs.</p>
           </div>
           <div class="donation-tier-card">
             <div class="donation-tier-val">$100</div>
             <div class="donation-tier-title">Royal Custodian</div>
-            <p class="donation-tier-desc">Underwrites academic research and transcription of royal Lunda lineage accounts.</p>
+            <p class="donation-tier-desc">Helps to write down the history of the royal line.</p>
           </div>
           <div class="donation-tier-card">
             <div class="donation-tier-val">$250</div>
             <div class="donation-tier-title">Mwata Benefactor</div>
-            <p class="donation-tier-desc">Sponsors school educational visits and museum tour guides in Mwansabombwe.</p>
+            <p class="donation-tier-desc">Pays towards school visits and guides at Mwansabombwe.</p>
           </div>
         </div>
 
@@ -1610,7 +1632,7 @@ function renderMembership() {
     ${pageHero({
       eyebrow: "Supporters",
       title: "Supporter Certificate",
-      deck: "Create a commemorative certificate to celebrate your support for our heritage.",
+      deck: "Make a certificate with your name on it, to keep or print.",
       crumb: "Supporter Certificate",
       parent: { label: "Support", href: "#donations" }
     })}
@@ -1644,7 +1666,7 @@ function renderMembership() {
           <div id="certificate-target" class="cert-target">
             <div class="cert-empty">
               <p class="cert-empty-title">Your certificate will appear here.</p>
-              <p class="cert-empty-sub">Enter your name to create and print a commemorative certificate.</p>
+              <p class="cert-empty-sub">Enter your name to make and print it.</p>
             </div>
           </div>
         </div>
@@ -1849,10 +1871,10 @@ function bindMembershipEvents() {
   });
 }
 
-const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-agencies"]);
+const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-agencies", "home-sponsors"]);
 
 // Sections that moved off the home page, so links shared earlier still arrive.
-const MOVED_ANCHORS = { "mutomboko-feature": "mutomboko", "mutomboko-journey": "mutomboko-program", "support-kingdom": "donations", "heritage-hub": "kingdom" };
+const MOVED_ANCHORS = { "mutomboko-feature": "mutomboko", "mutomboko-journey": "mutomboko-program", "mutomboko-past": "mutomboko-gallery", "support-kingdom": "donations", "heritage-hub": "kingdom" };
 
 const GOVERNANCE_ANCHORS = new Set([
   "council",
@@ -2039,7 +2061,7 @@ function scrollToAnchor(hash) {
   stopAnchorScroll = stop;
 
   requestAnimationFrame(() => {
-    const el = document.getElementById(hash) || document.getElementById(ANCHOR_ALIASES[hash] || "");
+    const el = document.getElementById(hash) || document.getElementById(MOVED_ANCHORS[hash] || ANCHOR_ALIASES[hash] || "");
     if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));

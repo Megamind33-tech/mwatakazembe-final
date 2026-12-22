@@ -8,7 +8,9 @@ All public images are registered in `src/image-credits.js` and stored under `ass
 |---|---|
 | `hero/` | Royal hero portraits |
 | `mwata/` | Office of the Mwata |
-| `mutomboko/` | Umutomboko ceremony |
+| `mutomboko/` | Umutomboko ceremony; `mutomboko/2026/` holds the 2026 ceremony |
+| `arena/` | The ceremony arena at Mwansabombwe |
+| `heritage/` | Old buildings, sacred places, and Mbereshi |
 | `people/` | Community and ceremony participants |
 | `places/` | Maps and geography |
 | `governance/` | Governance imagery (reserved) |
@@ -27,6 +29,15 @@ All public images are registered in `src/image-credits.js` and stored under `ass
   - Source: Office of the Mwata / Kingdom identity assets
   - Use: Header, footer, favicon source, splash, Gallery (Identity)
   - Rights: Official Kingdom emblem
+
+## Umutomboko 2026, the arena, and past Mwatas
+
+- Supplied for the Kingdom website in December 2026. Marks visible in the pictures give Zambia Tourism (`mwata-raises-maize`, `mwata-before-the-shelter`, `slit-drum-carried`, `women-dancing`) and BSK Graphics (`mwata-in-white`, `mwata-with-maize`); ask them before wider reuse. The photographers of the others are not known.
+- `assets/images/kazembe/heritage/mbereshi/mabel-shaw-with-mwata-kazembe.webp`: SOAS, London, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chief_Kazembe_with_missionary_Mabel_Shaw.png), marked public domain there.
+
+## Sponsors' logos
+
+- `assets/images/sponsors/`: taken from the companies' own websites. Each logo belongs to its company and is shown only to thank the sponsor.
 
 ## Licensed documentary media
 
