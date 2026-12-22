@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sections use #links on one page, which search engines treat as a single URL. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/assets/archive/the-lands-of-cazembe-1873.pdf</loc>
+  </url>
+</urlset>
