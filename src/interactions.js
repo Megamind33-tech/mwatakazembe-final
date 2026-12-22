@@ -437,27 +437,34 @@ function initImageHoverCredits() {
   });
 }
 
-let bound = false;
+// Runs a binder once per element, however many pages are rendered afterwards.
+function bindOnce(sel, bind) {
+  const el = $(sel);
+  if (!el || el.dataset.controlsBound === "true") return;
+  el.dataset.controlsBound = "true";
+  bind();
+}
 
-export function initInteractions() {
-  if (bound) {
-    initScrollReveal();
-    initStaggerReveal();
-    initCountUp();
-    initImageHoverCredits();
-    bindLineageRail();
-    return;
+let lightboxBound = false;
+
+/** Wire the controls of newly rendered pages. Safe to call after every render. */
+export function bindPageControls() {
+  if (!lightboxBound) {
+    lightboxBound = true;
+    bindLightbox();
   }
-  bound = true;
-  bindLightbox();
-  bindGalleryFilters();
-  bindCeremonyJourney();
-  bindLineageRail();
-  bindHistoryChapters();
-  bindTimelineDetail();
-  initScrollReveal();
-  initStaggerReveal();
+  bindOnce("#gallery-grid", bindGalleryFilters);
+  bindOnce("#mutomboko-journey", bindCeremonyJourney);
+  bindOnce("#lineage-detail", bindLineageRail);
+  bindOnce("#history-detail", bindHistoryChapters);
+  bindOnce("#timeline-detail", bindTimelineDetail);
+  bindOnce("#home-section-nav", initHomeSectionNav);
   initCountUp();
   initImageHoverCredits();
-  initHomeSectionNav();
+}
+
+/** Scroll reveals for the page currently on show. */
+export function initInteractions() {
+  initScrollReveal();
+  initStaggerReveal();
 }

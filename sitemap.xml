@@ -1,8 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sections use #links on one page, which search engines treat as a single URL. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mwatakazembe-final.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/mwata</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/clans</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/governance</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/kingdom</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/mutomboko</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/development</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/newsroom</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/contact</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/museum</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/store</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/donations</loc>
+  </url>
+  <url>
+    <loc>https://mwatakazembe-final.vercel.app/membership</loc>
   </url>
   <url>
     <loc>https://mwatakazembe-final.vercel.app/assets/archive/the-lands-of-cazembe-1873.pdf</loc>

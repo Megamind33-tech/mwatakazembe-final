@@ -46,7 +46,9 @@ import {
 } from "./clans-data.js";
 import { creditCaption, getCreditById, galleryCategories, imageCredits } from "./image-credits.js";
 import { supportingReferences, supportingVideos } from "./kazembe-supporting-media.js";
-import { initInteractions } from "./interactions.js";
+import { bindPageControls, initInteractions } from "./interactions.js";
+import { markSwipeTracks } from "./mobile-editorial.js";
+import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
 import { homePageHtml } from "./render-home.js";
 import { enrichKings } from "./ruler-profiles.js";
@@ -1258,7 +1260,7 @@ function renderNewsroom() {
         <h3>${esc(a.title)}</h3>
         <time>${esc(a.date)}</time>
         <p>${esc(a.note)}</p>
-        ${a.available && a.url ? `<a class="link-arrow" href="${esc(a.url)}" ${a.url.startsWith("#") ? 'data-nav="home"' : a.url.endsWith(".pdf") ? "" : 'target="_blank" rel="noreferrer"'}>Open record</a>` : ""}
+        ${a.available && a.url ? `<a class="link-arrow" href="${esc(a.url)}" ${a.url.startsWith("#") ? "" : a.url.endsWith(".pdf") ? "" : 'target="_blank" rel="noreferrer"'}>Open record</a>` : ""}
       </article>
     `
     )
@@ -1932,7 +1934,72 @@ function pageFromHash(hash) {
   return navigation.some((n) => n.id === top) ? top : "home";
 }
 
+const pageRenderers = {
+  home: renderHome,
+  mwata: renderMwata,
+  clans: renderClans,
+  governance: renderGovernance,
+  kingdom: renderKingdom,
+  mutomboko: renderMutomboko,
+  development: renderDevelopment,
+  newsroom: renderNewsroom,
+  contact: renderContact,
+  museum: renderMuseum,
+  store: renderStore,
+  donations: renderDonations,
+  membership: renderMembership
+};
+
+const renderedPages = new Set();
+
+// Sections are rendered on first visit, so each address carries only its own
+// content rather than a hidden copy of the whole site.
+function ensureRendered(pageId) {
+  if (renderedPages.has(pageId)) return;
+  renderedPages.add(pageId);
+  pageRenderers[pageId]();
+  const root = $(`#page-${pageId}`);
+  useRealLinks(root);
+  bindAccordions(root);
+  if (pageId === "newsroom") bindNewsFilters();
+  if (pageId === "membership") bindMembershipEvents();
+  if (pageId === "store") updateCartUI();
+  bindPageControls();
+  markSwipeTracks();
+}
+
+// Content is authored with "#section" links; publish them as real addresses so
+// they can be crawled, shared, and opened in a new tab.
+function useRealLinks(root) {
+  $$('a[href^="#"]', root).forEach((a) => {
+    const hash = a.getAttribute("href").slice(1);
+    if (!hash || hash === "main" || a.closest("#home-section-nav")) return;
+    a.setAttribute("href", urlForHash(hash));
+  });
+}
+
+function urlForHash(hash) {
+  const pageId = pageFromHash(hash);
+  return pagePath(pageId) + (hash && hash !== pageId ? `#${hash}` : "");
+}
+
+/** Page id for a site path, or null when the path is not one of our pages. */
+function pageFromPath(pathname) {
+  const name = pathname.replace(/^\/|\/$/g, "").replace(/\.html$/, "");
+  if (name === "" || name === "index") return "home";
+  return Object.hasOwn(pageMeta, name) ? name : null;
+}
+
+function updateHead(pageId) {
+  const { title, description } = pageMeta[pageId];
+  document.title = title;
+  $('meta[name="description"]')?.setAttribute("content", description);
+  $('link[rel="canonical"]')?.setAttribute("href", pageUrl(pageId));
+}
+
 function showPage(pageId) {
+  ensureRendered(pageId);
+  updateHead(pageId);
   $$(".page").forEach((p) => p.classList.toggle("active", p.dataset.page === pageId));
   $$("[data-nav]").forEach((el) => {
     if (el.dataset.nav) el.classList.toggle("is-active", el.dataset.nav === pageId);
@@ -1965,16 +2032,66 @@ const ANCHOR_ALIASES = {
   "gov-development": "agencies"
 };
 
-function resolvePageFromHash() {
-  const hash = (location.hash || "#home").slice(1);
-  const pageId = pageFromHash(hash);
-  showPage(pageId);
-  if (hash && hash !== pageId) {
-    requestAnimationFrame(() => {
-      const el = document.getElementById(hash) || document.getElementById(ANCHOR_ALIASES[hash] || "");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+let stopAnchorScroll = () => {};
+
+// Lazy images above the target load during the scroll and push it down, so
+// realign once the scroll comes to rest, until the position holds. Any scroll
+// input from the visitor takes over.
+function scrollToAnchor(hash) {
+  stopAnchorScroll();
+  let timer = 0;
+  const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+  const stop = () => {
+    clearInterval(timer);
+    inputs.forEach((type) => window.removeEventListener(type, stop));
+  };
+  stopAnchorScroll = stop;
+
+  requestAnimationFrame(() => {
+    const el = document.getElementById(hash) || document.getElementById(ANCHOR_ALIASES[hash] || "");
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+
+    const deadline = Date.now() + 6000;
+    let lastY = -1;
+    let steady = 0;
+    timer = setInterval(() => {
+      if (Date.now() > deadline || steady >= 4) return stop();
+      const y = window.scrollY;
+      if (y === lastY) {
+        el.scrollIntoView({ behavior: "instant", block: "start" });
+        steady = Math.abs(window.scrollY - y) < 2 ? steady + 1 : 0;
+      }
+      lastY = window.scrollY;
+    }, 150);
+  });
+}
+
+let currentPage = null;
+
+function openPage(pageId, hash) {
+  stopAnchorScroll();
+  const hasAnchor = Boolean(hash) && hash !== pageId;
+  // Moving between anchors of the open page only scrolls.
+  if (pageId !== currentPage || !hasAnchor) {
+    currentPage = pageId;
+    showPage(pageId);
+  } else {
+    closeMobileDrawer();
   }
+  if (hasAnchor) scrollToAnchor(hash);
+}
+
+function resolvePageFromLocation() {
+  const hash = location.hash.slice(1);
+  let pageId = pageFromPath(location.pathname) || "home";
+  // Links shared before each section had its own address: /#mutomboko
+  if (pageId === "home" && hash && pageFromHash(hash) !== "home") {
+    pageId = pageFromHash(hash);
+    history.replaceState(null, "", urlForHash(hash));
+  }
+  openPage(pageId, hash);
 }
 
 function closeMobileDrawer() {
@@ -1996,8 +2113,8 @@ function openMobileDrawer() {
   document.body.style.overflowX = "hidden";
 }
 
-function bindAccordions() {
-  $$(".accordion-trigger").forEach((btn) => {
+function bindAccordions(root) {
+  $$(".accordion-trigger", root).forEach((btn) => {
     btn.addEventListener("click", () => {
       const expanded = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!expanded));
@@ -2046,32 +2163,23 @@ function bindNavigation() {
       return;
     }
 
-    const nav = e.target.closest("[data-nav]");
-    if (nav) {
-      e.preventDefault();
-      const page = nav.dataset.nav;
-      history.pushState(null, "", `#${page}`);
-      showPage(page);
-      return;
-    }
-    const href = e.target.closest("a[href^='#']");
-    if (href) {
-      const id = href.getAttribute("href").slice(1);
-      const pageId = pageFromHash(id);
-      if (pageId) {
-        e.preventDefault();
-        history.pushState(null, "", href.getAttribute("href"));
-        showPage(pageId);
-        requestAnimationFrame(() => {
-          const anchor = document.getElementById(id);
-          if (anchor && id !== pageId) anchor.scrollIntoView({ behavior: "smooth" });
-        });
-      }
-    }
+    const link = e.target.closest("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    // Leave "open in new tab" and similar to the browser.
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const raw = link.getAttribute("href");
+    if (raw === "#main") return;
+    const url = new URL(raw.startsWith("#") ? urlForHash(raw.slice(1)) : link.href, location.href);
+    const pageId = url.origin === location.origin ? pageFromPath(url.pathname) : null;
+    if (!pageId) return;
+    e.preventDefault();
+    if (url.href !== location.href) history.pushState(null, "", url.pathname + url.search + url.hash);
+    openPage(pageId, url.hash.slice(1));
   });
 
-  window.addEventListener("hashchange", resolvePageFromHash);
-  window.addEventListener("popstate", resolvePageFromHash);
+  // popstate also fires for #anchor changes on the open page.
+  window.addEventListener("popstate", resolvePageFromLocation);
 
   $("#menu-toggle")?.addEventListener("click", () => {
     if ($("#mobile-drawer").classList.contains("open")) closeMobileDrawer();
@@ -2160,29 +2268,13 @@ function init() {
   renderUtilityBar();
   renderNav();
   renderFooter();
-  renderHome();
-  renderMwata();
-  renderClans();
-  renderGovernance();
-  renderKingdom();
-  renderMutomboko();
-  renderDevelopment();
-  renderNewsroom();
-  renderContact();
-  renderMuseum();
-  renderStore();
-  renderDonations();
-  renderMembership();
-  bindAccordions();
-  bindNewsFilters();
+  ["#utility-bar", "#site-header", "#mobile-nav", "#site-footer"].forEach((sel) => useRealLinks($(sel)));
   bindNavigation();
   bindCartEvents();
-  bindMembershipEvents();
   bindVideoEmbeds();
   bindBackToTop();
-  resolvePageFromHash();
+  resolvePageFromLocation();
   initInteractions();
-  initCouncilChart();
 }
 
 init();

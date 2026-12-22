@@ -3,7 +3,7 @@
  */
 const mq = window.matchMedia("(max-width: 760px)");
 
-function markSwipeTracks() {
+export function markSwipeTracks() {
   document.querySelectorAll(".swipe-track").forEach((track) => {
     if (mq.matches && !track.dataset.swipeReady) {
       track.dataset.swipeReady = "true";
