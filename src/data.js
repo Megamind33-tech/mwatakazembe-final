@@ -445,11 +445,26 @@ export const sourceClaims = [
   { claim: "Some artifact visuals in this site are generated reconstructions, not documentary records.", sources: ["reconstruction"], type: "reconstruction" }
 ];
 
+// Umutomboko falls on the last weekend (Friday-Saturday) of July. Derive the
+// next occurrence so the published date never goes stale once a year passes.
+function nextUmutomboko(now = new Date()) {
+  const lastSaturday = (year) => 31 - ((new Date(Date.UTC(year, 6, 31)).getUTCDay() + 1) % 7);
+  let year = now.getUTCFullYear();
+  if (now.getTime() >= Date.UTC(year, 6, lastSaturday(year) + 1)) year += 1;
+  const saturday = lastSaturday(year);
+  return {
+    label: `${saturday - 1}-${saturday} July ${year}`,
+    iso: `${year}-07-${saturday - 1}T09:00:00+02:00`
+  };
+}
+
+const nextCeremony = nextUmutomboko();
+
 export const calendar = {
   annualPattern: "Last weekend of July",
   confirmed2025: "25-26 July 2025",
-  nextExpected: "24-25 July 2026",
-  nextDateISO: "2026-07-24T09:00:00+02:00",
+  nextExpected: nextCeremony.label,
+  nextDateISO: nextCeremony.iso,
   status: "Expected. Confirm dates through the Royal Protocol Office before travel",
   location: "Mwansabombwe, Luapula Province, Zambia",
   sources: ["zta", "mot2025"]
