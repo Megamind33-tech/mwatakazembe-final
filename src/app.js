@@ -1423,7 +1423,7 @@ function renderStore() {
           <span>Subtotal:</span>
           <span id="cart-subtotal-val">$0.00</span>
         </div>
-        <button class="btn-checkout" id="btn-checkout" type="button">Proceed to Checkout</button>
+        <button class="btn-checkout" id="btn-checkout" type="button">Prepare Order Enquiry</button>
       </div>
     `;
     
@@ -1544,55 +1544,50 @@ function bindCartEvents() {
     
     if (e.target.closest("#btn-checkout")) {
       if (cart.length === 0) return;
-      
-      const totalAmount = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
-      
-      const modal = document.createElement("div");
-      modal.className = "kingdom-modal";
-
-      modal.innerHTML = `
-        <div class="kingdom-modal-card">
-          <span class="kingdom-modal-icon">👑</span>
-          <h3>Simulated Secure Checkout</h3>
-          <p>
-            You are placing a simulated order of <strong>$${totalAmount.toFixed(2)}</strong>. All proceeds from the Kingdom Store support cultural archives and youth projects in Mwansabombwe.
-          </p>
-          <div class="kingdom-modal-actions">
-            <button type="button" id="modal-cancel" class="btn-add-cart btn-compact">Cancel</button>
-            <button type="button" id="modal-confirm" class="btn-checkout btn-compact">Confirm Order</button>
-          </div>
-        </div>
-      `;
-
-      document.body.appendChild(modal);
-
-      modal.querySelector("#modal-cancel").addEventListener("click", () => {
-        modal.remove();
-      });
-
-      modal.querySelector("#modal-confirm").addEventListener("click", () => {
-        modal.innerHTML = `
-          <div class="kingdom-modal-card">
-            <span class="kingdom-modal-icon">✨</span>
-            <h3>Order Successful!</h3>
-            <p>
-              Thank you for supporting the Mwata Kazembe Kingdom. Your order has been registered in our simulated database.
-            </p>
-            <button type="button" id="modal-close" class="btn-checkout btn-royal">Back to Store</button>
-          </div>
-        `;
-        
-        cart = [];
-        updateCartUI();
-        $("#cart-drawer")?.classList.remove("open");
-        $("#cart-overlay")?.classList.remove("open");
-        
-        modal.querySelector("#modal-close").addEventListener("click", () => {
-          modal.remove();
-        });
-      });
+      openOrderEnquiry();
     }
   });
+}
+
+// The site takes no payments and sends nothing: it only prepares a list the
+// visitor can take to the Royal Protocol Office.
+function openOrderEnquiry() {
+  const total = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+  const lines = cart.map((item) => `${item.qty} × ${item.product.title}: $${(item.product.price * item.qty).toFixed(2)}`);
+  const enquiry = ["Order enquiry, Royal Heritage Store", ...lines, `Total listed: $${total.toFixed(2)}`].join("\n");
+
+  const modal = document.createElement("div");
+  modal.className = "kingdom-modal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "enquiry-title");
+  modal.innerHTML = `
+    <div class="kingdom-modal-card">
+      <h3 id="enquiry-title">Order Enquiry</h3>
+      <p>Online payment is not available, and this list has not been sent. Copy it and present it to the Royal Protocol Office, Mwansabombwe, to confirm availability and price.</p>
+      <ul class="enquiry-list">
+        ${lines.map((line) => `<li>${esc(line)}</li>`).join("")}
+        <li><strong>Total listed: $${total.toFixed(2)}</strong></li>
+      </ul>
+      <div class="kingdom-modal-actions">
+        <button type="button" id="enquiry-close" class="btn-add-cart btn-compact">Close</button>
+        <button type="button" id="enquiry-copy" class="btn-checkout btn-compact">Copy List</button>
+      </div>
+      <p class="is-fine" id="enquiry-status" role="status"></p>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.querySelector("#enquiry-close").addEventListener("click", () => modal.remove());
+  modal.querySelector("#enquiry-copy").addEventListener("click", async () => {
+    const status = modal.querySelector("#enquiry-status");
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      status.textContent = "List copied.";
+    } catch {
+      status.textContent = "Copying is not available here. Please take a screenshot of the list.";
+    }
+  });
+  modal.querySelector("#enquiry-close").focus();
 }
 
 function renderDonations() {
@@ -1609,134 +1604,38 @@ function renderDonations() {
         ${sectionHead("Invest in Heritage", "Philanthropic Tiers")}
         <p class="donations-deck">Your contributions go directly towards preserving royal archives, maintaining museum artifacts, funding the annual Umutomboko cultural exhibitions, and supporting community education initiatives in Mwansabombwe.</p>
         
-        <div class="donation-tiers-grid" id="donation-tiers-grid">
-          <div class="donation-tier-card" data-amount="25">
+        <div class="donation-tiers-grid">
+          <div class="donation-tier-card">
             <div class="donation-tier-val">$25</div>
             <div class="donation-tier-title">Friend of Heritage</div>
             <p class="donation-tier-desc">Supports conservation of digitised archival documents and digital library tools.</p>
           </div>
-          <div class="donation-tier-card" data-amount="50">
+          <div class="donation-tier-card">
             <div class="donation-tier-val">$50</div>
             <div class="donation-tier-title">Cultural Guardian</div>
             <p class="donation-tier-desc">Contributes directly to restoration projects for regional historical archives.</p>
           </div>
-          <div class="donation-tier-card active" data-amount="100">
+          <div class="donation-tier-card">
             <div class="donation-tier-val">$100</div>
             <div class="donation-tier-title">Royal Custodian</div>
             <p class="donation-tier-desc">Underwrites academic research and transcription of royal Lunda lineage accounts.</p>
           </div>
-          <div class="donation-tier-card" data-amount="250">
+          <div class="donation-tier-card">
             <div class="donation-tier-val">$250</div>
             <div class="donation-tier-title">Mwata Benefactor</div>
             <p class="donation-tier-desc">Sponsors school educational visits and museum tour guides in Mwansabombwe.</p>
           </div>
         </div>
 
-        <div class="custom-donation-input-group">
-          <label for="custom-donation-amount">Or enter custom support amount</label>
-          <div class="input-currency-wrap">
-            <span class="input-currency-symbol">$</span>
-            <input type="number" id="custom-donation-amount" class="custom-amount-field" placeholder="Other amount" min="5" step="1">
-          </div>
-        </div>
-
         <div class="donation-form-panel">
-          <h3 class="form-panel-title">Contribution Details</h3>
-          <form id="donation-checkout-form">
-            <div class="form-group">
-              <label for="donor-name">Full Name</label>
-              <input type="text" id="donor-name" class="form-control" required placeholder="Dr. / Mr. / Ms. Name">
-            </div>
-            <div class="form-group">
-              <label for="donor-email">Email Address</label>
-              <input type="email" id="donor-email" class="form-control" required placeholder="email@example.com">
-            </div>
-            <div class="form-group">
-              <label for="donor-card">Card Details (Simulated)</label>
-              <input type="text" id="donor-card" class="form-control" required placeholder="4111 2222 3333 4444" pattern="[0-9\\s]{13,19}">
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn-checkout">
-                Submit Secure Contribution of <span id="donation-submit-amt">$100.00</span>
-              </button>
-            </div>
-          </form>
+          <h3 class="form-panel-title">Contact the Royal Office to Donate</h3>
+          <p>Donations are not collected through this website. To make a contribution, please speak with the Royal Protocol Office, Mwansabombwe, Luapula Province.</p>
+          <p>This website will never ask for your card number, PIN, or mobile money details.</p>
+          <a class="btn btn-primary" href="#contact" data-nav="contact">Official contact</a>
         </div>
       </section>
     </div>
   `;
-}
-
-let activeDonationAmount = 100;
-
-function bindDonationsEvents() {
-  const container = $("#donation-tiers-grid");
-  const customInput = $("#custom-donation-amount");
-  const submitAmt = $("#donation-submit-amt");
-  const form = $("#donation-checkout-form");
-  
-  if (!container || !customInput || !submitAmt || !form) return;
-  
-  function updateAmount(amt) {
-    activeDonationAmount = parseFloat(amt) || 0;
-    submitAmt.textContent = `$${activeDonationAmount.toFixed(2)}`;
-  }
-  
-  container.addEventListener("click", (e) => {
-    const card = e.target.closest(".donation-tier-card");
-    if (card) {
-      $$(".donation-tier-card", container).forEach(c => c.classList.remove("active"));
-      card.classList.add("active");
-      customInput.value = "";
-      updateAmount(card.dataset.amount);
-    }
-  });
-  
-  customInput.addEventListener("input", () => {
-    $$(".donation-tier-card", container).forEach(c => c.classList.remove("active"));
-    const val = parseFloat(customInput.value) || 0;
-    updateAmount(val);
-  });
-  
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (activeDonationAmount <= 0) {
-      alert("Please select or enter a valid donation amount.");
-      return;
-    }
-    
-    const donorName = $("#donor-name")?.value;
-    const donorEmail = $("#donor-email")?.value;
-    
-    const modal = document.createElement("div");
-    modal.className = "kingdom-modal";
-
-    modal.innerHTML = `
-      <div class="kingdom-modal-card">
-        <span class="kingdom-modal-icon">🤝</span>
-        <h3>Thank You, Guardian!</h3>
-        <p>
-          Dear <strong>${esc(donorName)}</strong>, your simulated contribution of <strong>$${activeDonationAmount.toFixed(2)}</strong> was processed successfully.
-        </p>
-        <p class="is-fine">
-          A simulated receipt has been dispatched to <strong>${esc(donorEmail)}</strong>. Your support is instrumental in maintaining the historical legacy of the Luapula-Lunda.
-        </p>
-        <button type="button" id="donation-modal-close" class="btn-checkout btn-royal">Close</button>
-      </div>
-    `;
-    
-    document.body.appendChild(modal);
-    
-    form.reset();
-    $$(".donation-tier-card", container).forEach(c => c.classList.remove("active"));
-    const defaultCard = $$(".donation-tier-card", container).find(c => c.dataset.amount === "100");
-    if (defaultCard) defaultCard.classList.add("active");
-    updateAmount(100);
-    
-    modal.querySelector("#donation-modal-close").addEventListener("click", () => {
-      modal.remove();
-    });
-  });
 }
 
 function renderMembership() {
@@ -2315,7 +2214,6 @@ function init() {
   bindNewsFilters();
   bindNavigation();
   bindCartEvents();
-  bindDonationsEvents();
   bindMembershipEvents();
   bindVideoEmbeds();
   bindBackToTop();

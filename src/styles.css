@@ -3635,6 +3635,20 @@ body.lightbox-open {
   font-style: italic;
 }
 
+.enquiry-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.enquiry-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
 .kingdom-modal-actions {
   display: flex;
   gap: 1rem;
@@ -3701,34 +3715,6 @@ body.lightbox-open {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  cursor: pointer;
-  transition: all 0.2s var(--ease);
-  position: relative;
-}
-
-.donation-tier-card:hover {
-  border-color: var(--royal-blue);
-  transform: translateY(-2px);
-}
-
-.donation-tier-card.active {
-  border-color: var(--ceremonial-red);
-  background: rgba(247, 25, 50, 0.02);
-}
-
-.donation-tier-card.active::before {
-  content: "✔";
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: var(--ceremonial-red);
-  color: var(--white);
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  font-size: 0.65rem;
-  display: grid;
-  place-items: center;
 }
 
 .donation-tier-val {
