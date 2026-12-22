@@ -29,21 +29,21 @@ const sectionMeta = [
   {
     id: "routes",
     label: "Routes of Memory",
-    image: "assets/generated/atlas-parchment-map.png",
+    image: "assets/generated/atlas-parchment-map.webp",
     summary: "Route cards connect Kola, Matanda, Luapula, Mwansabombwe, and collection displacement.",
     chips: ["Routes", "Oral tradition"]
   },
   {
     id: "regalia",
     label: "Regalia Vault",
-    image: "assets/generated/reconstruction-crowns.png",
+    image: "assets/generated/reconstruction-crowns.webp",
     summary: "Object folios for crowns, weapons, drums, royal litter, and ceremonial materials.",
     chips: ["Reconstruction", "Folio"]
   },
   {
     id: "ceremony",
     label: "Umutomboko Ceremony",
-    image: "assets/images/mwata-kazembe-current-2017.png",
+    image: "assets/images/mwata-kazembe-current-2017.webp",
     summary: "A two-day ritual path from ancestral homage to the public dance of conquest.",
     chips: ["Umutomboko", "Ritual path"]
   },
@@ -57,14 +57,14 @@ const sectionMeta = [
   {
     id: "archive-desk",
     label: "Archive Desk",
-    image: "assets/generated/atlas-parchment-map.png",
+    image: "assets/generated/atlas-parchment-map.webp",
     summary: "Source cards separate official, academic, archival, media, and reconstruction claims.",
     chips: ["Sources", "Verification"]
   },
   {
     id: "visit",
     label: "Visit and Calendar",
-    image: "assets/generated/hero-living-archive.png",
+    image: "assets/generated/hero-living-archive.webp",
     summary: "Visitor context and calendar notes remain separate from historical claims.",
     chips: ["Calendar", "Tentative"]
   }

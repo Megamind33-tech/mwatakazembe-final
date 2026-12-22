@@ -59,7 +59,7 @@ const enrichedKings = enrichKings(kings);
 
 // The arms of the Kingdom stand in wherever a portrait is owed but not yet
 // supplied — as they already do for the unphotographed Mwatas of the ruler line.
-const KINGDOM_ARMS = "assets/images/kazembe/identity/coat-of-arms.png";
+const KINGDOM_ARMS = "assets/images/kazembe/identity/coat-of-arms.webp";
 
 function cardImage(src, alt, label, creditId = "") {
   if (creditId) {
@@ -216,7 +216,7 @@ function renderFooter() {
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="footer-brand-identity">
-          <img class="footer-coa" src="assets/images/kazembe/identity/coat-of-arms.png" alt="Mwata Kazembe Coat of Arms" width="44" height="44" loading="lazy">
+          <img class="footer-coa" src="assets/images/kazembe/identity/coat-of-arms.webp" alt="Mwata Kazembe Coat of Arms" width="44" height="44" loading="lazy">
           <div>
             <strong>Mwata Kazembe Kingdom</strong>
             <p class="footer-tagline">${esc(siteMeta.tagline)}</p>
@@ -341,7 +341,7 @@ function renderMwata() {
         ${sectionHead("Ceremonial Protocol", "Symbols of Authority")}
         <figure class="identity-figure credited-figure">
           <div class="figure-media has-hover-credit">
-            <img src="${esc(getCreditById("identity-flag")?.src || "assets/images/kazembe/identity/flag.png")}" alt="${esc(getCreditById("identity-flag")?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
+            <img src="${esc(getCreditById("identity-flag")?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(getCreditById("identity-flag")?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
             <span class="hover-credit">${esc(getCreditById("identity-flag")?.creditLine || "")}</span>
           </div>
           <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom gathers the symbols of authority into a single emblem: the crossed ceremonial axe and sword, the feathered amapango crown, and the royal litter, set on a royal-blue field above a red-white-red band.</span></figcaption>
@@ -1642,30 +1642,23 @@ function renderMembership() {
   $("#page-membership").innerHTML = `
     <div class="page-hero page-hero-compact">
       <div class="container page-hero-content">
-        <p class="eyebrow">Registry</p>
-        <h1>Royal Membership & Registry</h1>
-        <p>Enrol in the official register of supporters to receive cultural updates and historic bulletins.</p>
+        <p class="eyebrow">Supporters</p>
+        <h1>Supporter Certificate</h1>
+        <p>Create a commemorative certificate to celebrate your support for our heritage.</p>
       </div>
     </div>
     <div class="container page-body">
       <div class="membership-layout">
         <div class="membership-form-wrap">
-          <h3 class="form-panel-title">Registry Enrolment</h3>
+          <h3 class="form-panel-title">Your Certificate</h3>
+          <p>This is a keepsake. It does not confer membership, title, or office, and your details are not saved or sent.</p>
           <form id="membership-reg-form">
             <div class="form-group">
               <label for="member-fullname">Full Name (to appear on certificate)</label>
               <input type="text" id="member-fullname" class="form-control" required placeholder="Gift Lukwesa">
             </div>
             <div class="form-group">
-              <label for="member-email">Email Address</label>
-              <input type="email" id="member-email" class="form-control" required placeholder="gift@example.com">
-            </div>
-            <div class="form-group">
-              <label for="member-country">Residence / Region</label>
-              <input type="text" id="member-country" class="form-control" required placeholder="Zambia, Luapula Province">
-            </div>
-            <div class="form-group">
-              <label for="member-tier">Membership Category</label>
+              <label for="member-tier">Supporter Category</label>
               <select id="member-tier" class="form-control" required>
                 <option value="Standard Supporter">Standard Supporter</option>
                 <option value="Cultural Custodian">Cultural Custodian</option>
@@ -1674,17 +1667,17 @@ function renderMembership() {
               </select>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn-checkout btn-royal">Enrol and Generate Certificate</button>
+              <button type="submit" class="btn-checkout btn-royal">Create Certificate</button>
             </div>
           </form>
         </div>
 
         <div class="certificate-preview-panel">
-          <h3 class="form-panel-title is-centered">Digital Enrolment Scroll</h3>
+          <h3 class="form-panel-title is-centered">Certificate Preview</h3>
           <div id="certificate-target" class="cert-target">
             <div class="cert-empty">
-              <p class="cert-empty-title">No active enrolment found.</p>
-              <p class="cert-empty-sub">Complete the registry form to instantly generate and print your parchment-style Certificate of Support.</p>
+              <p class="cert-empty-title">Your certificate will appear here.</p>
+              <p class="cert-empty-sub">Enter your name to create and print a commemorative certificate.</p>
             </div>
           </div>
         </div>
@@ -1715,37 +1708,32 @@ function bindMembershipEvents() {
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const formattedDate = `${day}${suffix} ${months[today.getMonth()]} ${today.getFullYear()}`;
     
-    const certNo = `MK-${today.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    
-    const certHtml = `
+    const cardHtml = `
       <div class="certificate-card">
         <span class="cert-header">Mwata Kazembe Kingdom</span>
-        <h2 class="cert-title">Certificate of Support</h2>
-        <span class="cert-statement">This official scroll hereby recognizes that</span>
+        <h2 class="cert-title">Commemorative Certificate</h2>
+        <span class="cert-statement">This keepsake celebrates</span>
         <span class="cert-name" id="cert-display-name">${esc(name)}</span>
-        <span class="cert-statement">has been formally registered in the Royal Archives as a</span>
+        <span class="cert-statement">in friendship and support, as a</span>
         <strong class="cert-tier">${esc(tier)}</strong>
         <p class="cert-desc">
-          In recognition of their dedicated commitment to the preservation of Lunda-Kazembe history, the protection of sacred cultural regalia, and the support of education and community development across the Luapula valley.
+          With appreciation for supporting the preservation of Lunda-Kazembe history, the protection of sacred cultural regalia, and the support of education and community development across the Luapula valley.
         </p>
         <div class="cert-meta-row">
           <div class="cert-meta-item">
-            <strong>Registration No.</strong>
-            <span>${esc(certNo)}</span>
-          </div>
-          <div class="cert-meta-item">
-            <strong>Date of Registry</strong>
+            <strong>Date</strong>
             <span>${esc(formattedDate)}</span>
-          </div>
-          <div class="cert-meta-item">
-            <strong>Authority</strong>
-            <span>Royal Protocol Office</span>
           </div>
         </div>
         <div class="cert-seal">MK</div>
+        <p class="cert-desc">Commemorative keepsake. Not an official record, membership, or title.</p>
       </div>
+    `;
+
+    const certHtml = `
+      ${cardHtml}
       <button type="button" class="cert-print-btn" id="cert-print-btn">
-        🖨 Print Scroll
+        🖨 Print Certificate
       </button>
     `;
     
@@ -1756,7 +1744,7 @@ function bindMembershipEvents() {
       printWindow.document.write(`
         <html>
           <head>
-            <title>Certificate of Support - Mwata Kazembe Kingdom</title>
+            <title>Commemorative Certificate - Mwata Kazembe Kingdom</title>
             <style>
               body {
                 background: #fff;
@@ -1822,6 +1810,14 @@ function bindMembershipEvents() {
                 text-underline-offset: 6px;
                 display: block;
               }
+              .cert-tier {
+                display: block;
+                font-size: 1.25rem;
+                text-transform: uppercase;
+                color: #4a3418;
+                margin: 0.5rem 0;
+                letter-spacing: 0.05em;
+              }
               .cert-desc {
                 font-family: sans-serif;
                 font-size: 0.82rem;
@@ -1860,14 +1856,6 @@ function bindMembershipEvents() {
                 margin: 1.25rem auto 0;
                 position: relative;
               }
-              .cert-seal::after {
-                content: "OFFICIAL SEAL";
-                position: absolute;
-                font-size: 0.35rem;
-                bottom: 8px;
-                letter-spacing: 0.05em;
-                color: rgba(255, 215, 0, 0.8);
-              }
               @media print {
                 body {
                   height: auto;
@@ -1880,32 +1868,7 @@ function bindMembershipEvents() {
             </style>
           </head>
           <body>
-            <div class="certificate-card">
-              <span class="cert-header">Mwata Kazembe Kingdom</span>
-              <h2 class="cert-title">Certificate of Support</h2>
-              <span class="cert-statement">This official scroll hereby recognizes that</span>
-              <span class="cert-name">${name}</span>
-              <span class="cert-statement">has been formally registered in the Royal Archives as a</span>
-              <strong style="display: block; font-size: 1.25rem; text-transform: uppercase; color: #4a3418; margin: 0.5rem 0; letter-spacing: 0.05em;">${tier}</strong>
-              <p class="cert-desc">
-                In recognition of their dedicated commitment to the preservation of Lunda-Kazembe history, the protection of sacred cultural regalia, and the support of education and community development across the Luapula valley.
-              </p>
-              <div class="cert-meta-row">
-                <div class="cert-meta-item">
-                  <strong>Registration No.</strong>
-                  <span>${certNo}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <strong>Date of Registry</strong>
-                  <span>${formattedDate}</span>
-                </div>
-                <div class="cert-meta-item">
-                  <strong>Authority</strong>
-                  <span>Royal Protocol Office</span>
-                </div>
-              </div>
-              <div class="cert-seal">MK</div>
-            </div>
+            ${cardHtml}
             <script>
               window.onload = function() {
                 window.print();

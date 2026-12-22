@@ -199,7 +199,7 @@ export function homePageHtml() {
         <div class="glance-media">
           <figure class="credited-figure glance-flag">
             <div class="figure-media has-hover-credit">
-              <img src="${esc(flagCredit?.src || "assets/images/kazembe/identity/flag.png")}" alt="${esc(flagCredit?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
+              <img src="${esc(flagCredit?.src || "assets/images/kazembe/identity/flag.webp")}" alt="${esc(flagCredit?.altText || "Flag of the Mwata Kazembe Kingdom")}" loading="lazy" data-credit-id="identity-flag">
               <span class="hover-credit">${esc(flagCredit?.creditLine || "")}</span>
             </div>
             <figcaption class="figure-credit"><span class="image-credit">The flag of the Mwata Kazembe Kingdom. It carries the crossed axe and sword, the feathered crown, and the royal litter of the Lunda-Kazembe state.</span></figcaption>
@@ -277,7 +277,7 @@ export function homePageHtml() {
         <p class="section-deck">Partner with us in cultural preservation, heritage archives, and community development, or plan a visit for our Umutomboko ceremony.</p>
         <div class="visit-actions">
           <a class="btn btn-primary" href="#donations" data-nav="donations">Support / Donate</a>
-          <a class="btn btn-ghost" href="#membership" data-nav="membership">Membership &amp; registry</a>
+          <a class="btn btn-ghost" href="#membership" data-nav="membership">Supporter certificate</a>
           <a class="btn btn-ghost" href="#store" data-nav="store">Heritage store</a>
           <a class="btn btn-ghost" href="#contact" data-nav="contact">Official contact</a>
         </div>

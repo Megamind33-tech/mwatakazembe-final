@@ -191,7 +191,7 @@ function lineageDetailHtml(kingId, btn) {
 
   const mediaHtml = imgInfo.noPhoto
     ? `<div class="lineage-detail-media lineage-detail-noportrait">
-          <img src="assets/images/kazembe/identity/coat-of-arms.png" alt="Arms of the Mwata Kazembe" class="lineage-noportrait-crest">
+          <img src="assets/images/kazembe/identity/coat-of-arms.webp" alt="Arms of the Mwata Kazembe" class="lineage-noportrait-crest">
           <span class="lineage-noportrait-tag">No portrait</span>
         </div>
         <span class="lineage-detail-credit">${esc(imgInfo.note || "No portrait on record.")}</span>`

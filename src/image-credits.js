@@ -7,7 +7,7 @@ export const imageCredits = [
   {
     id: "identity-flag",
     fileName: "flag.png",
-    src: "assets/images/kazembe/identity/flag.png",
+    src: "assets/images/kazembe/identity/flag.webp",
     title: "Flag of the Mwata Kazembe Kingdom",
     description:
       "The official flag of the Kingdom of Kazembe. It is a royal-blue field bearing the crossed ceremonial axe (imbafi) and sword (mpoko), the feathered amapango crown, and the royal litter, above a red-white-red band.",
@@ -26,7 +26,7 @@ export const imageCredits = [
   {
     id: "identity-coat-of-arms",
     fileName: "coat-of-arms.png",
-    src: "assets/images/kazembe/identity/coat-of-arms.png",
+    src: "assets/images/kazembe/identity/coat-of-arms.webp",
     title: "Coat of Arms of the Mwata Kazembe Kingdom",
     description:
       "The royal coat of arms of the Kingdom of Kazembe, used as the primary identity mark across the site header, footer, and favicon.",
@@ -61,7 +61,7 @@ export const imageCredits = [
   {
     id: "people-lukwesa-umutomboko-2017",
     fileName: "ceremony-2017-02.png",
-    src: "assets/images/kazembe/mutomboko/ceremony-2017-02.png",
+    src: "assets/images/kazembe/mutomboko/ceremony-2017-02.webp",
     title: "Chieftainess Lukwesa at Umutomboko, 2017",
     description:
       "Chieftainess Lukwesa performing the Umutomboko dance at Mwansabombwe. This image was incorrectly labelled on some archives; kingdom records identify her as Lukwesa, not the Mwata.",
@@ -355,7 +355,7 @@ export const imageCredits = [
   {
     id: "spiritual-kashikayi-mpembwe-trench",
     fileName: "kashikayi-awaiting-mwata-mpembwe-trench.jpg",
-    src: "assets/images/kazembe/governance/spiritual/kashikayi-awaiting-mwata-mpembwe-trench.jpg",
+    src: "assets/images/kazembe/governance/spiritual/kashikayi-awaiting-mwata-mpembwe-trench.webp",
     title: "Ba Kashikayi await the Mwata at the Mpembwe Trench",
     description:
       "Ba Kashikayi stand in white robes across the road, awaiting the Mwata as He comes to the Mpembwe Trench, with the crowd gathered along the roadside.",
@@ -618,7 +618,7 @@ export const imageCredits = [
   {
     id: "archive-royal-ceremony-colonial",
     fileName: "royal-ceremony-colonial-era.jpg",
-    src: "assets/images/kazembe/archive/royal-ceremony-colonial-era.jpg",
+    src: "assets/images/kazembe/archive/royal-ceremony-colonial-era.webp",
     title: "Royal ceremony at Kazembe, colonial era",
     description:
       "Historical photograph of a royal ceremony at Kazembe during the colonial period. His Royal Highness the Mwata Kazembe appears in royal regalia with members of the court and a colonial officer in dress uniform, before a large gathering. The exact event and year are to be confirmed (consistent with the c. 1961 era).",
@@ -675,7 +675,7 @@ export const imageCredits = [
   {
     id: "mutomboko-muselo-procession",
     fileName: "muselo-procession-mwansabombwe.jpg",
-    src: "assets/images/kazembe/mutomboko/muselo-procession-mwansabombwe.jpg",
+    src: "assets/images/kazembe/mutomboko/muselo-procession-mwansabombwe.webp",
     title: "Late Sub-Chief Chipushi carried on the Muselo litter, Mwansabombwe",
     description:
       "The body of the late Sub-Chief Chipushi borne on the Muselo litter through Mwansabombwe to burial, with a large crowd in attendance.",
@@ -694,7 +694,7 @@ export const imageCredits = [
   {
     id: "mutomboko-ceremony-crowd",
     fileName: "ceremony-crowd-mwansabombwe.jpg",
-    src: "assets/images/kazembe/mutomboko/ceremony-crowd-mwansabombwe.jpg",
+    src: "assets/images/kazembe/mutomboko/ceremony-crowd-mwansabombwe.webp",
     title: "Funeral of the late Sub-Chief Chipushi at Mwansabombwe",
     description:
       "Mourners gathered at Mwansabombwe for the funeral proceedings of the late Sub-Chief Chipushi.",

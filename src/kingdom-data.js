@@ -115,7 +115,7 @@ export const supportNav = {
   href: "#donations",
   children: [
     { label: "Support / Donate", href: "#donations" },
-    { label: "Membership & Registry", href: "#membership" },
+    { label: "Supporter Certificate", href: "#membership" },
     { label: "Heritage Store", href: "#store" }
   ]
 };
@@ -1490,7 +1490,7 @@ export const museumItems = [
     era: "FOUNDATION ERA",
     description: "The royal slot-drum used for formal court communication, summoning clans, and signaling the emergence of the Mwata. Carved from a single block of dense river wood, its acoustics are tuned to mark royal protocol.",
     evidence: "UNZA recordings document the unique rhythmic calls of the Umondo during pre-arena rituals.",
-    src: "assets/generated/reconstruction-umondo-drum.png"
+    src: "assets/generated/reconstruction-umondo-drum.webp"
   },
   {
     id: "mus-amapango",
@@ -1498,7 +1498,7 @@ export const museumItems = [
     era: "CEREMONIAL REGALIA",
     description: "The tall, feathered red crown worn by the Mwata Kazembe during the Umutomboko royal dance of conquest. It symbolizes royal majesty, conquest, and the blessing of ancestral authority.",
     evidence: "Contemporary photographs and historical sketches from the 1961 and 2017 ceremonies document its central role.",
-    src: "assets/generated/reconstruction-crowns.png"
+    src: "assets/generated/reconstruction-crowns.webp"
   },
   {
     id: "mus-muselo",
@@ -1506,7 +1506,7 @@ export const museumItems = [
     era: "TRAVEL & DIPLOMACY",
     description: "The wooden processional carriage/hammock used by designated royal carriers (*Amapango*) to carry the Mwata Kazembe from the Ichota palace to the main arena during state ceremonies.",
     evidence: "Dr. John Edward Parry's 1961 photo and contemporary media reports document the carrying of the Mwata in the Muselo.",
-    src: "assets/generated/reconstruction-muselo-litter.png"
+    src: "assets/generated/reconstruction-muselo-litter.webp"
   },
   {
     id: "mus-weapons",
@@ -1514,7 +1514,7 @@ export const museumItems = [
     era: "MILITARY ERA",
     description: "Traditional broad swords and combat shields carried by the Mwata during processional displays and used to perform the climax of the Umutomboko dance, where the sword points to the earth, sky, and directions of migration.",
     evidence: "UNZA historical synthesis documents the military usage of broadswords in Luapula state formation.",
-    src: "assets/generated/reconstruction-weapons.png"
+    src: "assets/generated/reconstruction-weapons.webp"
   }
 ];
 
@@ -1525,7 +1525,7 @@ export const storeProducts = [
     category: "Books & History",
     price: 35.00,
     description: "Official public-domain facsimile edition of the Portuguese expedition volume, translated by the Royal Geographical Society in 1873. A valuable resource for interior history researchers.",
-    src: "assets/generated/hero-living-archive.png"
+    src: "assets/generated/hero-living-archive.webp"
   },
   {
     id: "prod-mutomboko-book",
@@ -1533,7 +1533,7 @@ export const storeProducts = [
     category: "Publications",
     price: 15.00,
     description: "A comprehensive guide published under the supervision of the Ceremony Committee, outlining the history, timeline, protocols, dress guides, and meanings of the dance of conquest.",
-    src: "assets/generated/atlas-parchment-map.png"
+    src: "assets/generated/atlas-parchment-map.webp"
   },
   {
     id: "prod-royal-cloth",
@@ -1549,7 +1549,7 @@ export const storeProducts = [
     category: "Collectibles",
     price: 25.00,
     description: "Limited-edition bronze alloy coin commemorating the lineage of the 19 recorded rulers of the Mwata Kazembe Kingdom. Features the royal seal on the front and lineage list on the back.",
-    src: "assets/generated/reconstruction-crowns.png"
+    src: "assets/generated/reconstruction-crowns.webp"
   }
 ];
 
