@@ -27,7 +27,7 @@ const QUICK_LINKS = [
   { label: "The Governance Structure", href: "#council-chart" },
   { label: "Umutomboko 2026", href: "#mutomboko-2026" },
   { label: "Gallery", href: "#kingdom-gallery" },
-  { label: "Newsroom", href: "#newsroom" }
+  { label: "From the Palace", href: "#newsroom" }
 ];
 
 const plain = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’‘]/g, "");

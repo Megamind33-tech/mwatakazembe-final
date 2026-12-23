@@ -19,7 +19,7 @@ All public images are registered in `src/image-credits.js` and stored under `ass
 ## Kingdom identity emblems
 
 - `assets/images/kazembe/identity/flag.png`
-  - Subject: Official flag of the Mwata Kazembe Kingdom (crossed axe and sword, feathered crown, royal litter, royal-blue field, red-white-red band)
+  - Subject: Official flag of the Mwata Kazembe Kingdom (crossed axe and sword beneath the beaded crown, royal-blue field, white band and red band)
   - Source: Office of the Mwata / Kingdom identity assets
   - Use: Splash animation, Kingdom at a Glance, Symbols of Authority, Gallery (Identity)
   - Rights: Official Kingdom emblem
@@ -153,3 +153,9 @@ The following images in `assets/generated/` were created with GPT Images for res
 
 - `src/vendor/gsap.min.js` — GSAP 3.12.5 for dignified scroll and section motion
 - `src/vendor/ScrollTrigger.min.js` — GSAP ScrollTrigger 3.12.5 plugin for scroll-driven parallax and reveals
+
+## Hall of the Mwatas
+
+- `assets/images/kazembe/hall/mwata-10` to `mwata-17`, `mwata-19`: the portraits listed above from `archive/` and `hero/`, cropped to one shape for the gold frames. Nothing in them was redrawn.
+- `assets/images/kazembe/hall/chief-lukwesa.webp`: crop of `mutomboko/ceremony-2017-02.webp`.
+- `assets/images/kazembe/identity/coat-of-arms-small.webp`: small copy of the arms with the two white patches behind the shield made clear, so it can stand on blue.

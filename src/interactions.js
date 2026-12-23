@@ -120,94 +120,79 @@ function bindCeremonyJourney() {
   activate(steps[0].dataset.step);
 }
 
-// Mwatas I to IX (c. 1740 to 1886) reigned before photography reached the
-// Luapula, so no portrait of them exists. Rather than stand a generated
-// picture in for a real person, their seats show the arms of the Mwata
-// Kazembe with an honest note.
-const NO_PHOTO_EARLY = "No portrait exists. This Mwata reigned before photography reached the Luapula.";
-const lineageImages = {
-  1: { noPhoto: true, note: NO_PHOTO_EARLY },
-  2: { noPhoto: true, note: NO_PHOTO_EARLY },
-  3: { noPhoto: true, note: NO_PHOTO_EARLY },
-  4: { noPhoto: true, note: NO_PHOTO_EARLY },
-  5: { noPhoto: true, note: NO_PHOTO_EARLY },
-  6: { noPhoto: true, note: NO_PHOTO_EARLY },
-  7: { noPhoto: true, note: NO_PHOTO_EARLY },
-  8: { noPhoto: true, note: NO_PHOTO_EARLY },
-  9: { noPhoto: true, note: NO_PHOTO_EARLY },
-  10: { src: "assets/images/kazembe/archive/mwata-x-kanyembo-ntemena-1886-1904.jpg" },
-  11: { src: "assets/images/kazembe/archive/mwata-xi-muonga-kapakata-1904-1919.jpg" },
-  12: { src: "assets/images/kazembe/archive/mwata-xii-chinyanta-kasasa-1919-1936.jpg" },
-  13: { src: "assets/images/kazembe/archive/mwata-xiii-chinkonkole-1936-1941.jpg" },
-  14: { src: "assets/images/kazembe/archive/mwata-xiv-shadreck-nankula-statue.jpg" },
-  15: { src: "assets/images/kazembe/archive/mwata-xv-brown-ngombe-1950-1957.jpg" },
-  16: { src: "assets/images/kazembe/archive/mwata-xvi-kanyembo-kapema-1957-1961.jpg" },
-  17: { src: "assets/images/kazembe/archive/mwata-xvii-1961.jpg" },
-  18: { noPhoto: true, note: "We are looking for a portrait of this Mwata." },
-  19: { src: "assets/images/kazembe/hero/home-portrait.jpg" }
-};
-
-function lineageDetailHtml(kingId, btn) {
-  const k = enrichedById.get(Number(kingId));
-  const imgInfo = lineageImages[Number(kingId)] || { noPhoto: true, note: "No portrait on record." };
-
-  let infoHtml = "";
-  if (!k?.profile) {
-    infoHtml = `
-      <span class="lineage-reign">${esc(btn.dataset.kingReign)}</span>
-      <h3>${esc(btn.dataset.kingTitle)}</h3>
-      <p><strong>${esc(btn.dataset.kingName)}</strong></p>
-      <p>${esc(btn.dataset.kingNote)}</p>
-    `;
-  } else {
-    const p = k.profile;
-    const events = (p.keyEvents || []).map((e) => `<li>${esc(e)}</li>`).join("");
-    infoHtml = `
-      <span class="lineage-reign">${esc(k.reign)}</span>
-      <h3>${esc(k.title)}</h3>
-      <p><strong>${esc(k.name)}</strong></p>
-      <p class="profile-role">${esc(p.historicalRole)}</p>
-      ${events ? `<ul class="profile-events">${events}</ul>` : `<p>${esc(k.note)}</p>`}
-      ${p.governance ? `<p><strong>Governance:</strong> ${esc(p.governance)}</p>` : ""}
-      ${p.warsDiplomacyTrade ? `<p><strong>Trade & diplomacy:</strong> ${esc(p.warsDiplomacyTrade)}</p>` : ""}
-      ${p.culturalNote ? `<p><strong>Culture:</strong> ${esc(p.culturalNote)}</p>` : ""}
-    `;
-  }
-
-  const mediaHtml = imgInfo.noPhoto
-    ? `<div class="lineage-detail-media lineage-detail-noportrait">
-          <img src="assets/images/kazembe/identity/coat-of-arms.webp" alt="Arms of the Mwata Kazembe" class="lineage-noportrait-crest">
-          <span class="lineage-noportrait-tag">No portrait</span>
-        </div>
-        <span class="lineage-detail-credit">${esc(imgInfo.note || "No portrait on record.")}</span>`
-    : `<div class="lineage-detail-media">
-          <img src="${esc(imgInfo.src)}" alt="${esc(k ? k.title : "Mwata Kazembe")}" class="lineage-detail-img">
-        </div>`;
-
+function hallStoryHtml(id) {
+  const k = enrichedById.get(id);
+  const p = k.profile || {};
+  const events = (p.keyEvents || []).map((e) => `<li>${esc(e)}</li>`).join("");
+  const line = (label, text) => (text ? `<p><strong>${label}:</strong> ${esc(text)}</p>` : "");
   return `
-    <div class="lineage-detail-grid">
-      <div class="lineage-detail-media-wrap">
-        ${mediaHtml}
-      </div>
-      <div class="lineage-detail-info">${infoHtml}</div>
+    <header>
+      <span class="hall-reign">${esc(k.reign.replaceAll("-", "–"))}</span>
+      <h3>${esc(k.title)}</h3>
+      <p class="hall-name">${esc(k.name)}</p>
+    </header>
+    <div>
+      <p class="hall-role">${esc(p.historicalRole || k.note)}</p>
+      ${events ? `<ul>${events}</ul>` : ""}
+      ${line("Governance", p.governance)}
+      ${line("Trade and diplomacy", p.warsDiplomacyTrade)}
+      ${line("Culture", p.culturalNote)}
     </div>
   `;
 }
 
-function bindLineageRail() {
-  const detail = $("#lineage-detail");
-  const items = $$(".lineage-rail-item");
-  if (!detail || !items.length) return;
+// The hall is walked by swipe, by the two arrows, or by keyboard from frame to
+// frame. Pressing a frame sets out that Mwata's story beneath.
+function bindHall() {
+  const walk = $(".hall-walk");
+  const story = $("#hall-story");
+  const bays = $$(".hall-bay", walk);
 
-  function show(btn) {
-    items.forEach((b) => b.classList.toggle("active", b === btn));
-    detail.innerHTML = lineageDetailHtml(btn.dataset.kingId, btn);
-    detail.classList.add("has-content");
-  }
+  const open = (bay) => {
+    bays.forEach((b) => {
+      b.classList.toggle("is-open", b === bay);
+      b.setAttribute("aria-pressed", String(b === bay));
+    });
+    story.innerHTML = hallStoryHtml(Number(bay.dataset.kingId));
+  };
+  bays.forEach((bay) =>
+    bay.addEventListener("click", (e) => {
+      open(bay);
+      // Bring the story into view for the visitor who pressed the frame, not
+      // for a link that opened it on arrival.
+      if (e.isTrusted) story.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    })
+  );
+  open(bays[0]);
 
-  items.forEach((btn) => btn.addEventListener("click", () => show(btn)));
-  const current = items.find((b) => b.classList.contains("is-current")) || items[0];
-  if (current) show(current);
+  const arrows = $$("[data-walk]", walk.parentElement);
+  const step = () => bays[1].offsetLeft - bays[0].offsetLeft;
+  const mark = () => {
+    arrows[0].setAttribute("aria-disabled", String(walk.scrollLeft < 8));
+    arrows[1].setAttribute("aria-disabled", String(walk.scrollLeft > walk.scrollWidth - walk.clientWidth - 8));
+  };
+  arrows.forEach((arrow) =>
+    arrow.addEventListener("click", () =>
+      walk.scrollBy({
+        left: Number(arrow.dataset.walk) * step() * Math.max(1, Math.floor(walk.clientWidth / step()) - 1),
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      })
+    )
+  );
+  walk.addEventListener("scroll", mark, { passive: true });
+  mark();
+
+  // Hang the next portraits before the visitor reaches them.
+  const ahead = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelector("img").loading = "eager";
+        ahead.unobserve(entry.target);
+      }),
+    { root: walk, rootMargin: "0px 120% 0px 0px" }
+  );
+  bays.forEach((bay) => ahead.observe(bay));
 }
 
 function initHomeSectionNav() {
@@ -310,7 +295,7 @@ export function bindPageControls() {
   }
   bindOnce("#gallery-grid", bindGalleryFilters);
   bindOnce("#mutomboko-journey", bindCeremonyJourney);
-  bindOnce("#lineage-detail", bindLineageRail);
+  bindOnce("#hall-story", bindHall);
   bindOnce("#history-detail", bindHistoryChapters);
   bindOnce("#home-section-nav", initHomeSectionNav);
   initCountUp();

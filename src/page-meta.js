@@ -33,7 +33,7 @@ export const pageMeta = {
     description: "Water at the royal seat, farming and fishing, visitors, schools, and the care of old places in the Mwata Kazembe Kingdom."
   },
   newsroom: {
-    title: "News and Books — Mwata Kazembe Kingdom",
+    title: "From the Palace: News and Books — Mwata Kazembe Kingdom",
     description: "News from Mwansabombwe, the dates of the next Umutomboko, and books and reports about the Mwata Kazembe Kingdom."
   },
   contact: {

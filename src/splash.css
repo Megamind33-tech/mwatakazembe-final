@@ -8,7 +8,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, #20308c 18%, rgba(32, 48, 140, 0.45) 75%), url(../assets/patterns/cloth.svg) center / 1200px, #20308c;
+  background: radial-gradient(circle, #1a2a80 18%, rgba(26, 42, 128, 0.45) 75%), url(../assets/patterns/cloth.svg) center / 1200px, #1a2a80;
   gap: 1.5rem;
   overflow: hidden;
   transition: opacity 0.7s ease, visibility 0.7s ease;
@@ -46,9 +46,9 @@
 }
 
 .splash-msg {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   opacity: 0;
   transform: translateY(8px);

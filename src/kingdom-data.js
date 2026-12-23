@@ -20,7 +20,7 @@ export const siteMeta = {
 
 export const utilityLinks = [
   { label: "Mwansabombwe, Luapula", href: "#contact" },
-  { label: "The Latest", href: "#newsroom" },
+  { label: "From the Palace", href: "#newsroom" },
   { label: "Official Contact", href: "#contact" }
 ];
 
@@ -39,10 +39,10 @@ export const navigation = [
     href: "#mwata",
     children: [
       { label: "Office of the Mwata", href: "#mwata-office" },
-      { label: "The Line of Mwatas", href: "#mwata-lineage" },
-      { label: "Photographs of Past Mwatas", href: "#mwata-continuity" },
       { label: "The Palace", href: "#mwata-palace" },
-      { label: "Symbols of Authority", href: "#mwata-symbols" }
+      { label: "The Hall of the Mwatas", href: "#mwata-lineage" },
+      { label: "Symbols of Authority", href: "#mwata-symbols" },
+      { label: "More Photographs of Past Mwatas", href: "#mwata-continuity" }
     ]
   },
   {
@@ -112,7 +112,7 @@ export const navigation = [
   },
   {
     id: "newsroom",
-    label: "Newsroom",
+    label: "From the Palace",
     href: "#newsroom",
     children: [
       { label: "News", href: "#news-grid" },
@@ -142,14 +142,6 @@ export const supportNav = {
 // `image` is a small copy of the picture, so the page opens fast on a phone.
 export const heroSlides = [
   {
-    label: "The Reigning Mwata",
-    title: "Mwata Kazembe XIX",
-    text: "Paul Mpemba Kanyembo Kapale Mpalumena, son of Mwata Kazembe XVII, has reigned from Mwansabombwe since 1998.",
-    imageCreditId: "hero-home-portrait",
-    image: "assets/images/kazembe/home/slide-mwata.webp",
-    href: "#mwata"
-  },
-  {
     label: "State Ceremony",
     title: "Umutomboko, the Dance of Conquest",
     text: "On the last weekend of July the Mwata dances with sword and axe at Mwansabombwe, and we remember how our people came from Kola.",
@@ -159,7 +151,7 @@ export const heroSlides = [
   },
   {
     label: "The Royal Line",
-    title: "Nineteen Recorded Mwatas",
+    title: "The Hall of the Mwatas",
     text: "From Ng'anga Bilonda, who led our people eastward around 1740, to the Mwata who reigns today.",
     imageCreditId: "archive-mwata-xiv-shadreck-statue",
     image: "assets/images/kazembe/home/slide-lineage.webp",
@@ -173,6 +165,19 @@ export const heroSlides = [
     image: "assets/images/kazembe/home/slide-mpembwe.webp",
     focus: "50% 70%",
     href: "#impembwe"
+  }
+];
+
+// The Senior Chiefs on the home page. Add `image` and `alt` when a portrait is
+// supplied; until then the royal arms stand in the frame.
+export const homeChiefs = [
+  { title: "Senior Chief Kanyembo" },
+  { title: "Senior Chief Kambwili" },
+  {
+    title: "Senior Chief Lukwesa",
+    note: "Chieftainess Lukwesa at Umutomboko, 2017",
+    image: "assets/images/kazembe/hall/chief-lukwesa.webp",
+    alt: "Chieftainess Lukwesa dancing at Umutomboko in 2017"
   }
 ];
 
@@ -195,7 +200,7 @@ export const developmentHighlights = [
     title: "Visitors",
     text: "Umutomboko brings visitors to Mwansabombwe on the last weekend of July every year.",
     image: "assets/images/kazembe/home/card-tourism.webp",
-    alt: "Chieftainess Lukwesa at Umutomboko, 2017",
+    alt: "Dancers crossing the arena at Umutomboko 2026",
     href: "#dev-tourism"
   },
   {

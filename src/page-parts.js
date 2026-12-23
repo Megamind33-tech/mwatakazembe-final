@@ -52,7 +52,7 @@ export function glanceSectionHtml() {
       <div class="glance-media">
         <figure class="credited-figure glance-flag">
           <div class="figure-media"><img src="${esc(flag.src)}" alt="${esc(flag.altText)}" loading="lazy"></div>
-          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom: the crossed axe and sword, the red feathered crown, and the royal litter.</span></figcaption>
+          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom: the royal crown above the crossed axe and sword.</span></figcaption>
         </figure>
         <figure class="credited-figure glance-map" id="kingdom-map-ref">
           <div class="figure-media"><img src="${esc(map.src)}" alt="${esc(map.altText)}" loading="lazy"></div>
@@ -63,35 +63,50 @@ export function glanceSectionHtml() {
   `;
 }
 
-// Every Mwata from I to the reigning XIX, each opening a profile panel.
-export function lineageSectionHtml() {
-  const rail = kings
+export const KINGDOM_ARMS = "assets/images/kazembe/identity/coat-of-arms-small.webp";
+
+/** A gold frame. Where there is no picture, the royal arms stand in. */
+export function royalFrame({ image, alt }) {
+  return `<span class="royal-frame ${image ? "" : "is-arms"}"><img src="${esc(image || KINGDOM_ARMS)}" alt="${esc(image ? alt : "The royal arms")}" loading="lazy"></span>`;
+}
+
+// A portrait hangs in assets/images/kazembe/hall/ for each of these Mwatas. The
+// first nine reigned before cameras reached the Luapula, and no portrait of
+// Mwata Kazembe XVIII has been supplied.
+const HALL_PORTRAITS = new Set([10, 11, 12, 13, 14, 15, 16, 17, 19]);
+
+/** Every Mwata from the founder to the one who reigns, in order down one hall. */
+export function hallSectionHtml() {
+  const bays = kings
     .map(
       (k) => `
-      <button type="button" id="mwata-${k.id}" class="lineage-rail-item ${k.id === 19 ? "is-current" : ""}"
-        data-king-id="${k.id}"
-        data-king-title="${esc(k.title)}"
-        data-king-name="${esc(k.name)}"
-        data-king-reign="${esc(k.reign)}"
-        data-king-note="${esc(k.note)}">
-        <span class="lineage-rail-num">${String(k.id).padStart(2, "0")}</span>
-        <span class="lineage-rail-title">${esc(k.title)}</span>
-        <span class="lineage-rail-name">${esc(k.name)}</span>
-        <span class="lineage-rail-reign">${esc(k.reign)}</span>
+      <button type="button" class="hall-bay ${k.id === kings.length ? "is-reigning" : ""}" id="mwata-${k.id}" data-king-id="${k.id}" aria-controls="hall-story">
+        ${royalFrame({ image: HALL_PORTRAITS.has(k.id) && `assets/images/kazembe/hall/mwata-${k.id}.webp`, alt: `${k.title}, ${k.name}` })}
+        <span class="hall-title">${esc(k.title)}</span>
+        <span class="hall-name">${esc(k.name)}</span>
+        <span class="hall-reign">${esc(k.reign.replaceAll("-", "–"))}</span>
+        <span class="hall-deed">${esc(k.note)}</span>
       </button>
     `
     )
     .join("");
   return `
-    <section class="subsection section-lineage" id="mwata-lineage">
-      ${sectionHead("The royal line", "From the Founder to the Reigning Mwata")}
-      <p class="section-deck">Nineteen Mwatas are on record. Choose one to read about his reign.</p>
-      <div class="lineage-shell">
-        <div class="lineage-rail swipe-track" data-swipe="lineage" aria-label="Mwata Kazembe rulers">${rail}</div>
-        <aside class="lineage-detail" id="lineage-detail" aria-live="polite">
-          <p class="lineage-detail-placeholder">Choose a Mwata to read about his reign.</p>
-        </aside>
+    <section class="hall" id="mwata-lineage">
+      <span class="regalia" aria-hidden="true"></span>
+      <div class="container hall-head" data-reveal>
+        <div>
+          <p class="eyebrow">The royal line</p>
+          <h2>The Hall of the Mwatas</h2>
+          <p>Walk from the founder to the Mwata who reigns today. Press a frame to read his story. Where no portrait exists, the royal arms stand in.</p>
+        </div>
+        <div class="hall-arrows">
+          <button type="button" class="round-btn" data-walk="-1" aria-label="Earlier Mwatas">${icon("left")}</button>
+          <button type="button" class="round-btn" data-walk="1" aria-label="Later Mwatas">${icon("right")}</button>
+        </div>
       </div>
+      <div class="hall-walk" role="group" aria-label="The Mwatas in order">${bays}</div>
+      <div class="container"><article class="hall-story" id="hall-story" aria-live="polite"></article></div>
+      <span class="regalia" aria-hidden="true"></span>
     </section>
   `;
 }

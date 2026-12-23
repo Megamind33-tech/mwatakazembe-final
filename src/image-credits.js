@@ -10,14 +10,14 @@ export const imageCredits = [
     src: "assets/images/kazembe/identity/flag.webp",
     title: "Flag of the Mwata Kazembe Kingdom",
     description:
-      "The official flag of the Kingdom of Kazembe. It is a royal-blue field bearing the crossed ceremonial axe (imbafi) and sword (mpoko), the red feathered crown (ingala), and the royal litter, above a red-white-red band.",
+      "The official flag of the Kingdom of Kazembe. It is a royal-blue field bearing the royal crown above the crossed ceremonial axe (imbafi) and sword (mpoko), with a white band and a red band beneath.",
     sourceName: "Office of the Mwata / Kingdom identity assets",
     sourceUrl: "",
     photographerOrCredit: "Office of the Mwata Kazembe",
     dateAccessed: "2026-06-03",
     licenseOrUsageNote: "Official emblem of the Kingdom.",
     altText:
-      "Flag of the Mwata Kazembe Kingdom: a crossed axe and sword beneath a feathered crown on a royal-blue field, above a red-white-red band.",
+      "Flag of the Mwata Kazembe Kingdom: a crossed axe and sword beneath the beaded crown on a royal-blue field, above a white band and a red band.",
     sectionUsedIn: "Kingdom at a Glance, Office of the Mwata, Gallery",
     category: "identity",
     imageType: "official emblem",

@@ -1,0 +1,566 @@
+/* The royal parts of the site: the first screen, the gold frames, the Hall of
+   the Mwatas, and the border of axe, sword and mukonso. Loaded after theme.css. */
+
+/* ——— The border ——— */
+.regalia {
+  display: block;
+  height: 48px;
+  border-block: 2px solid var(--gold);
+  background: var(--night) url(../assets/patterns/regalia.svg) center / 210px 48px;
+}
+
+.regalia-down {
+  width: 52px;
+  height: auto;
+  border-block: 0;
+  border-inline: 2px solid var(--gold);
+  background: var(--night) url(../assets/patterns/regalia-down.svg) center / 48px 210px;
+}
+
+/* It closes the title band of every inner page. */
+.page-hero {
+  padding-bottom: 100px;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  border-top: 2px solid var(--gold);
+  background: var(--night) url(../assets/patterns/regalia.svg) center / auto 100%;
+}
+
+/* ——— First screen: the Mwata ——— */
+.opening {
+  position: relative;
+  display: grid;
+  grid-template: "arms border portrait" 1fr "name border portrait" 1.35fr / minmax(0, 1fr) auto auto;
+  height: calc(100vh - var(--header-h) - var(--utility-h));
+  min-height: 540px;
+  max-height: 1040px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 30% 40%, #22349a, var(--royal-blue-mid) 55%, var(--night));
+  color: var(--white);
+  text-align: center;
+}
+
+/* The beaded rosette of the crown, behind the arms. */
+.opening::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 27%;
+  width: 1000px;
+  height: 1000px;
+  margin: -640px 0 0 -500px;
+  background: url(../assets/patterns/rosette.svg) center / contain;
+  opacity: 0.2;
+  animation: turn 160s linear infinite;
+}
+
+.opening-arms {
+  grid-area: arms;
+  align-self: end;
+  justify-self: center;
+}
+
+.opening-arms img {
+  width: clamp(130px, 23vh, 220px);
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.opening .regalia-down {
+  grid-area: border;
+}
+
+/* The photograph stands whole: the throne is never cut. */
+.opening-portrait {
+  grid-area: portrait;
+  height: calc(100vh - var(--header-h) - var(--utility-h));
+  min-height: 540px;
+  max-height: 1040px;
+  aspect-ratio: 940 / 1097;
+  max-width: 58vw;
+  overflow: hidden;
+}
+
+.opening-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 30%;
+}
+
+.opening-name {
+  grid-area: name;
+  padding: 22px var(--gutter) 40px;
+}
+
+.opening-name h1 {
+  margin: 0;
+  line-height: 1.08;
+  color: inherit;
+}
+
+.opening-name h1 span {
+  display: block;
+}
+
+.opening-style {
+  margin-bottom: 14px;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f0c566;
+}
+
+.opening-house {
+  font-size: clamp(32px, 3.9vw, 66px);
+}
+
+.opening-number {
+  font-size: clamp(48px, 6vw, 100px);
+  line-height: 1;
+  color: #f0c566;
+}
+
+.opening-name p {
+  margin: 12px 0 24px;
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+.opening-name .btn {
+  min-width: 170px;
+}
+
+/* ——— Gold frames ——— */
+.royal-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  padding: 14px;
+  background: linear-gradient(135deg, #f6dc94, #b98a2e 28%, #f0cd7a 50%, #96691c 76%, #e2ba5c);
+  box-shadow: inset 0 0 0 2px rgba(84, 54, 6, 0.5), inset 0 0 0 5px rgba(255, 236, 180, 0.35), 0 16px 34px rgba(5, 9, 34, 0.42);
+}
+
+.royal-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid #4d330a;
+  background: var(--night);
+}
+
+.royal-frame.is-arms img {
+  padding: 16% 12%;
+  object-fit: contain;
+  background: radial-gradient(circle at 50% 45%, #2b3fa8, var(--night) 78%);
+}
+
+/* ——— Home: the chiefs ——— */
+.home-chiefs {
+  background: var(--ivory);
+}
+
+.chief-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  justify-content: center;
+  gap: 28px clamp(28px, 6vw, 90px);
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.chief-frames h3 {
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--royal-blue-mid);
+}
+
+.chief-frames p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--stone);
+}
+
+/* Titles on the picture tiles share the carved letter. */
+.promo-body strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ——— The Hall of the Mwatas ——— */
+.hall {
+  background: linear-gradient(rgba(12, 20, 69, 0.2), rgba(12, 20, 69, 0.85)), var(--royal-blue-mid);
+  color: var(--white);
+  scroll-margin-top: calc(var(--header-h) - 1px);
+}
+
+.hall-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 52px;
+}
+
+.hall-head .eyebrow,
+.hall h2 {
+  color: #f0c566;
+}
+
+.hall h2 {
+  margin: 0;
+  font-size: clamp(27px, 3vw, 44px);
+}
+
+.hall-head p:last-child {
+  max-width: 58ch;
+  margin: 12px 0 0;
+}
+
+.hall-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.hall-arrows .round-btn {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.hall-walk {
+  display: flex;
+  gap: 34px;
+  margin-top: 14px;
+  padding: 26px max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 30px;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(255, 255, 255, 0.12);
+}
+
+/* Each bay is lit from above. */
+.hall-bay {
+  flex: 0 0 264px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(ellipse 70% 46% at 50% 24%, rgba(255, 222, 150, 0.26), transparent);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.hall-bay .royal-frame {
+  width: 100%;
+  transition: transform 0.45s var(--ease);
+}
+
+.hall-bay:hover .royal-frame {
+  transform: translateY(-6px);
+}
+
+.hall-title {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.hall-name {
+  margin-top: 2px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hall-reign {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #f0c566;
+}
+
+.hall-deed {
+  max-width: 30ch;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hall-bay.is-open .hall-title {
+  padding-bottom: 3px;
+  border-bottom: 3px solid var(--flag-red);
+}
+
+.hall-story {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: 8px 44px;
+  margin: 10px 0 56px;
+  padding: 32px 36px;
+  border-top: 5px solid var(--gold);
+  background: var(--white);
+  color: var(--ink);
+  scroll-margin: calc(var(--header-h) + 16px) 0 20px;
+}
+
+.hall-story h3 {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--royal-blue-mid);
+}
+
+.hall-story .hall-reign {
+  color: var(--gold-text);
+}
+
+.hall-story p {
+  margin: 0 0 12px;
+}
+
+.hall-story .hall-role {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.hall-story ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.hall-story li {
+  margin-bottom: 8px;
+}
+
+.hall-story li::marker {
+  color: var(--gold);
+}
+
+/* Photographs on the same page keep their own shape, each in its frame. */
+:is(#mwata-continuity, #mwata-unnamed) .media-figure-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+:is(#mwata-continuity, #mwata-unnamed) .media-figure {
+  width: min-content;
+  max-width: 100%;
+}
+
+:is(#mwata-continuity, #mwata-unnamed) .figure-media {
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  padding: 11px;
+  border: 0;
+  background: linear-gradient(135deg, #f6dc94, #b98a2e 28%, #f0cd7a 50%, #96691c 76%, #e2ba5c);
+  box-shadow: inset 0 0 0 2px rgba(84, 54, 6, 0.5), 0 12px 26px rgba(5, 9, 34, 0.22);
+}
+
+:is(#mwata-continuity, #mwata-unnamed) .figure-media img {
+  width: auto;
+  height: 300px;
+  max-width: 100%;
+  object-fit: cover;
+  border: 3px solid #4d330a;
+}
+
+@media (min-width: 1001px) {
+  #mwata-symbols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    gap: 0 34px;
+    align-items: start;
+  }
+
+  #mwata-symbols .section-head {
+    grid-column: 1 / -1;
+  }
+
+  #mwata-symbols .symbol-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+}
+
+.hall :focus-visible {
+  outline-color: #f0c566;
+  outline-offset: 5px;
+}
+
+/* ——— Smaller screens ——— */
+@media (max-width: 1000px) {
+  .home-chiefs .chief-frames {
+    gap: 20px;
+  }
+}
+
+/* On a phone the arms stand above the throne and the name beneath it. */
+@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+  .opening {
+    grid-template: "arms" auto "portrait" minmax(0, 1fr) "border" auto "name" auto / minmax(0, 1fr);
+    height: auto;
+    min-height: calc(100svh - var(--header-h) - var(--utility-h));
+    max-height: none;
+  }
+
+  .opening::before {
+    top: 0;
+    left: 50%;
+    width: 620px;
+    height: 620px;
+    margin: -260px 0 0 -310px;
+    opacity: 0.3;
+  }
+
+  .opening-arms {
+    padding: 12px 0 10px;
+  }
+
+  .opening-arms img {
+    width: clamp(76px, 13svh, 150px);
+  }
+
+  .opening-portrait {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: min(88vw, 60svh);
+    max-height: none;
+    aspect-ratio: auto;
+    border-top: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .opening-portrait img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .opening .regalia-down {
+    width: auto;
+    height: 36px;
+    border-block: 2px solid var(--gold);
+    border-inline: 0;
+    background: var(--night) url(../assets/patterns/regalia.svg) center / auto 100%;
+  }
+
+  .opening-name {
+    padding: 14px var(--gutter) 22px;
+  }
+
+  .opening-style {
+    margin-bottom: 5px;
+    font-size: 13.5px;
+  }
+
+  .opening-name h1 .opening-house,
+  .opening-name h1 .opening-number {
+    display: inline;
+    font-size: clamp(25px, 7.2vw, 46px);
+  }
+
+  .opening-name p {
+    margin: 5px 0 14px;
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-hero {
+    padding-bottom: 66px;
+  }
+
+  .page-hero::after {
+    height: 34px;
+  }
+
+  .regalia {
+    height: 40px;
+    background-size: auto 100%;
+  }
+
+  .chief-frames {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .chief-frames li:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 62%;
+  }
+
+  .chief-frames h3 {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .chief-frames p {
+    font-size: 13.5px;
+  }
+
+  .royal-frame {
+    padding: 11px;
+  }
+
+  :is(#mwata-continuity, #mwata-unnamed) .figure-media img {
+    height: auto;
+    max-height: 340px;
+  }
+
+  .hall-head {
+    display: block;
+    padding-top: 36px;
+  }
+
+  .hall-arrows {
+    margin-top: 18px;
+  }
+
+  .hall-walk {
+    gap: 22px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .hall-bay {
+    flex-basis: 74vw;
+    scroll-snap-align: center;
+  }
+
+  .hall-story {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 36px;
+    padding: 24px 20px;
+  }
+
+  .hall-story .hall-role {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-bay .royal-frame {
+    transition: none;
+  }
+}

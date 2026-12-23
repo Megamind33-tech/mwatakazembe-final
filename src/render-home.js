@@ -2,13 +2,16 @@ import {
   calendar,
   developmentHighlights,
   heroSlides,
+  homeChiefs,
   kingdomFigures,
+  mwataProfile,
   newsItems,
   promoTiles,
   siteMeta
 } from "./kingdom-data.js";
 import { icon } from "./icons.js";
 import { getCreditById } from "./image-credits.js";
+import { KINGDOM_ARMS, royalFrame } from "./page-parts.js";
 import { supportingVideos } from "./kazembe-supporting-media.js";
 import { esc } from "./ui-helpers.js";
 import { sponsors } from "./umutomboko-data.js";
@@ -70,6 +73,47 @@ function headRow(label, title, link) {
   `;
 }
 
+/** The first screen: the reigning Mwata, and nothing beside him. */
+function openingHtml() {
+  const [house, number] = mwataProfile.title.split(/ (?=[IVX]+$)/);
+  return `
+    <section class="opening" id="home">
+      <div class="opening-arms"><img src="${KINGDOM_ARMS}" alt="Arms of the Mwata Kazembe Kingdom" width="320" height="320"></div>
+      <div class="opening-portrait">
+        <img src="assets/images/kazembe/home/slide-mwata.webp" alt="${esc(getCreditById("hero-home-portrait").altText)}" width="940" height="1097" fetchpriority="high">
+      </div>
+      <span class="regalia regalia-down" aria-hidden="true"></span>
+      <div class="opening-name">
+        <h1><span class="opening-style">His Royal Highness</span> <span class="opening-house">${esc(house)}</span> <span class="opening-number">${esc(number)}</span></h1>
+        <p>${esc(mwataProfile.name)}</p>
+        <a class="btn btn-gold" href="#mwata" aria-label="Enter the Office of the Mwata">Enter</a>
+      </div>
+    </section>
+  `;
+}
+
+function chiefsHtml() {
+  const chiefs = homeChiefs
+    .map(
+      (c) => `
+      <li data-reveal>
+        ${royalFrame(c)}
+        <h3>${esc(c.title)}</h3>
+        ${c.note ? `<p>${esc(c.note)}</p>` : ""}
+      </li>
+    `
+    )
+    .join("");
+  return `
+    <section class="home-section home-chiefs" id="home-chiefs">
+      <div class="container">
+        ${headRow("Children of the Mwata", "The Senior Chiefs", { href: "#gov-chiefs", label: "The councils" })}
+        <ul class="chief-frames">${chiefs}</ul>
+      </div>
+    </section>
+  `;
+}
+
 function heroHtml() {
   const slides = heroSlides
     .map((s, i) => {
@@ -80,10 +124,10 @@ function heroHtml() {
           <p class="eyebrow">${esc(s.label)}</p>
           <h2 class="hero-title">${esc(s.title)}</h2>
           <p class="hero-copy">${esc(s.text)}</p>
-          <a class="btn btn-primary" href="${esc(s.href)}" aria-label="See more: ${esc(s.title)}">See more</a>
+          <a class="btn btn-primary" href="${esc(s.href)}" aria-label="Enter: ${esc(s.title)}">Enter</a>
         </div>
         <div class="hero-media">
-          <img ${i === 0 ? 'fetchpriority="high" src' : "data-src"}="${esc(s.image || credit.src)}" alt="${esc(credit.altText)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
+          <img ${i === 0 ? 'loading="lazy" src' : "data-src"}="${esc(s.image || credit.src)}" alt="${esc(credit.altText)}"${s.focus ? ` style="object-position:${esc(s.focus)}"` : ""}>
         </div>
       </article>
     `;
@@ -101,35 +145,28 @@ function heroHtml() {
   `;
 }
 
-function latestRow(item) {
+function welcomeHtml() {
   return `
-    <a class="latest-row" href="${esc(item.href || "#newsroom")}">
-      ${newsPicture(item, { small: true })}
-      <span class="latest-text">
-        <span class="news-meta"><strong>${esc(item.category)}</strong> <span>${esc(item.date)}</span></span>
-        <span class="latest-title">${esc(item.title)}</span>
-      </span>
-    </a>
+    <section class="welcome-card" data-reveal>
+      <span class="welcome-bg" data-parallax><img src="assets/images/kazembe/home/welcome-village.webp" alt="" loading="lazy"></span>
+      <div class="welcome-body">
+        <h2>Mwaiseni Mwane</h2>
+        <p class="welcome-english">Welcome to the Mwata Kazembe Kingdom</p>
+        <p>${esc(siteMeta.subheadline)}</p>
+        <a class="btn btn-gold" href="#kingdom">Enter the Kingdom</a>
+      </div>
+    </section>
   `;
 }
 
-function asideHtml(news) {
+function asideHtml() {
   const video = supportingVideos("mutomboko")[0];
   return `
-    <aside class="hero-aside" aria-label="Welcome and notices">
-      <section class="welcome-card" data-reveal>
-        <span class="welcome-bg" data-parallax><img src="assets/images/kazembe/home/welcome-village.webp" alt=""></span>
-        <div class="welcome-body">
-          <h1>Welcome to the Mwata Kazembe Kingdom</h1>
-          <p>${esc(siteMeta.subheadline)}</p>
-          <a class="btn btn-primary" href="#kingdom">Read more</a>
-        </div>
-      </section>
-
+    <aside class="hero-aside" aria-label="Film and notices">
       <button type="button" class="play-card" data-video="${esc(video.embedUrl)}" data-video-title="${esc(video.title)}" data-reveal>
         <span class="play-label">Umutomboko (State Ceremony)</span>
         <span class="play-title">The Dance of Conquest at Mwansabombwe</span>
-        <span class="play-action"><span class="play-ring">${icon("play")}</span> Click to play</span>
+        <span class="play-action"><span class="play-ring">${icon("play")}</span> Watch the dance</span>
       </button>
 
       <a class="signal-card" id="official-notices" href="#mutomboko-visitor" data-reveal>
@@ -142,14 +179,6 @@ function asideHtml(news) {
         <strong>Support the Kingdom</strong>
         <span class="signal-action"><span class="signal-tag">${icon("gift")}</span> How to give</span>
       </a>
-
-      <section class="latest-list" data-reveal>
-        <header>
-          <h2>The Latest</h2>
-          <a class="link-arrow" href="#newsroom">All news</a>
-        </header>
-        ${news.slice(0, 3).map(latestRow).join("")}
-      </section>
     </aside>
   `;
 }
@@ -165,7 +194,7 @@ export function homePageHtml() {
         <span class="promo-body">
           <span class="promo-label">${esc(t.label)}</span>
           <strong>${esc(t.title)}</strong>
-          <span class="promo-more">Learn more ${icon("out")}</span>
+          <span class="promo-more">Enter ${icon("out")}</span>
         </span>
       </a>
     `
@@ -179,7 +208,7 @@ export function homePageHtml() {
         <a class="album-media" href="${esc(d.href)}" tabindex="-1" aria-hidden="true"><img src="${esc(d.image)}" alt="${esc(d.alt)}" loading="lazy"></a>
         <h3><a href="${esc(d.href)}">${esc(d.title)}</a></h3>
         <p>${esc(d.text)}</p>
-        <span class="link-arrow" aria-hidden="true">View more</span>
+        <span class="link-arrow" aria-hidden="true">Read on</span>
       </article>
     `
     )
@@ -217,19 +246,31 @@ export function homePageHtml() {
     .join("");
 
   return `
-    <section class="home-hero container" id="home">
+    ${openingHtml()}
+
+    <section class="home-hero container" aria-label="Welcome">
+      ${welcomeHtml()}
       ${heroHtml()}
-      ${asideHtml(news)}
+      ${asideHtml()}
     </section>
 
+    ${chiefsHtml()}
+
     <section class="home-promo container" id="kingdom-pathways" aria-label="Explore the Kingdom">${tiles}</section>
+
+    <section class="home-section home-news" id="royal-news">
+      <div class="container">
+        ${headRow("", "From the Palace", { href: "#newsroom", label: "All news" })}
+        <div class="news-tiles">${newsCards}</div>
+      </div>
+    </section>
 
     <section class="home-section home-impact" id="home-development">
       <span class="impact-art" aria-hidden="true"></span>
       <div class="container">
         ${headRow("Our Development", "Building the Kingdom's Communities")}
         <div class="album-grid">${impact}</div>
-        <p class="section-cta" data-reveal><a class="btn btn-primary" href="#development">View all</a></p>
+        <p class="section-cta" data-reveal><a class="btn btn-primary" href="#development">All our work</a></p>
       </div>
     </section>
 
@@ -238,13 +279,6 @@ export function homePageHtml() {
       <div class="container">
         ${headRow("Facts and Figures", "The Kingdom in Numbers")}
         <ul class="figures-grid" data-count-up>${figures}</ul>
-      </div>
-    </section>
-
-    <section class="home-section home-news" id="royal-news">
-      <div class="container">
-        ${headRow("", "The Latest", { href: "#newsroom", label: "All news" })}
-        <div class="news-tiles">${newsCards}</div>
       </div>
     </section>
 

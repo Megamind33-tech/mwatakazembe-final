@@ -38,11 +38,12 @@ Open `http://localhost:8080/` in a browser.
 | `src/data.js` | Verified rulers, ceremony steps, routes, sources, calendar |
 | `src/theme.css` | Shell (top bar, menus, footer), home page, shared cards, buttons, motion. Loads after `styles.css` |
 | `src/styles.css` | Colour, type and spacing tokens; layouts particular to one section |
-| `src/render-home.js`, `src/hero-slider.js` | Home page sections and the opening slides |
-| `src/page-parts.js` | Parts shared by inner pages: title band, filter bar, Kingdom at a Glance, ruler rail |
+| `src/royal.css` | The royal parts: first screen, gold frames, the Hall of the Mwatas, and the border. Loads after `theme.css` |
+| `src/render-home.js`, `src/hero-slider.js` | Home page sections and the slides |
+| `src/page-parts.js` | Parts shared by inner pages: title band, filter bar, Kingdom at a Glance, gold frame, the Hall of the Mwatas |
 | `src/icons.js` | Line icons, used as `icon("name")` |
 | `src/site-search.js` | Search panel; indexes the data files as the visitor types |
-| `tools/build-patterns.mjs` | Draws `assets/patterns/*.svg` (page ground, cloth, rosette, frieze) from the motifs of the arms and flag |
+| `tools/build-patterns.mjs` | Draws `assets/patterns/*.svg` (page ground, cloth, rosette, frieze, and the border of axe, sword and mukonso) from the motifs of the arms and flag |
 | `src/mobile-editorial.js` | Mobile swipe track hints |
 | `src/motion.js` | Scroll reveals, picture drift, contents-list marker, compact top bar. No libraries |
 | `src/vendor/`, `src/interaction-dna.*` | Not loaded by any page |
@@ -64,4 +65,9 @@ Open `http://localhost:8080/` in a browser.
 - The Mwata's portrait in the governance chart must stay larger than any officer's card.
 - Home page tiles, slides and news use small copies in `assets/images/kazembe/home/` (`image`, `thumb`), so the page opens on a slow phone line; opening slides load their pictures one ahead.
 - The ceremony is written **Umutomboko**; "Mutomboko" stays only in the titles of books and reports, and in addresses.
+- The head of every page is the flag: blue band, white band, red band (`.site-header`, `.utility-bar`). Keep all three, in that order, on every screen; a line of the red stays when the page is scrolled.
+- The first screen of the home page holds the Mwata and nothing else. Home order: the Mwata, welcome and Umutomboko, the chiefs, then news, development, figures, sponsors.
+- The Hall of the Mwatas takes portraits from `assets/images/kazembe/hall/mwata-N.webp` (3:4); add the number to `HALL_PORTRAITS` in `page-parts.js`. Without one the royal arms stand in. The line under each name is `note` in `data.js`. Senior Chiefs on the home page: `homeChiefs` in `kingdom-data.js`.
+- `h1`, `h2` and frame titles use `--font-display` (Cinzel); all reading text uses `--font-sans`.
+- News is headed "From the Palace"; links that open a section say "Enter".
 - Google Fonts from CDN; degrades to system fonts offline.

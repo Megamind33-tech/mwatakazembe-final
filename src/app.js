@@ -39,7 +39,7 @@ import { bindPageControls } from "./interactions.js";
 import { markSwipeTracks } from "./mobile-editorial.js";
 import { pageMeta, pagePath, pageUrl } from "./page-meta.js";
 import { initPageMotion } from "./motion.js";
-import { filterBar, glanceSectionHtml, lineageSectionHtml, pageHero } from "./page-parts.js";
+import { KINGDOM_ARMS, filterBar, glanceSectionHtml, hallSectionHtml, pageHero } from "./page-parts.js";
 import { homePageHtml, newsPicture, sponsorsBlock } from "./render-home.js";
 import { initSiteSearch } from "./site-search.js";
 import { esc, sectionHead } from "./ui-helpers.js";
@@ -50,7 +50,6 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 // The arms of the Kingdom stand in wherever a portrait is owed but not yet
 // supplied — as they already do for the unphotographed Mwatas of the ruler line.
-const KINGDOM_ARMS = "assets/images/kazembe/identity/coat-of-arms.webp";
 
 function cardImage(creditId) {
   const item = getCreditById(creditId);
@@ -220,20 +219,27 @@ function renderMwata() {
         <p>${esc(mwataProfile.role)}</p>
         <ul>${mwataProfile.biography.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
       </section>
-      ${lineageSectionHtml()}
+      <section class="subsection" id="mwata-palace">
+        ${sectionHead("Ichota", "The Palace")}
+        <p>The palace, Ichota, stands at Mwansabombwe. In its grounds is Nakabutula, the sacred hut the Mwata enters on the morning of Umutomboko, and by its west gate stand the miyombo trees where chiefs are installed.</p>
+        <p>Nobody wears a hat in the palace grounds, and nobody smokes there. To greet the Mwata, clap your hands three times.</p>
+      </section>
+    </div>
+    ${hallSectionHtml()}
+    <div class="container page-body">
+      <section class="subsection" id="mwata-symbols">
+        ${sectionHead("Regalia", "Symbols of Authority")}
+        <figure class="identity-figure credited-figure">
+          <div class="figure-media"><img src="${esc(getCreditById("identity-flag").src)}" alt="${esc(getCreditById("identity-flag").altText)}" loading="lazy"></div>
+          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom shows the royal crown above the crossed axe and sword on royal blue, with a white band and a red band beneath.</span></figcaption>
+        </figure>
+        <div class="symbol-grid">${symbols}</div>
+      </section>
       <section class="subsection" id="mwata-continuity">
-        ${sectionHead("Portraits", "Photographs of Past Mwatas")}
-        <p class="section-deck">Photographs exist from Mwata Kazembe X onward. The first nine Mwatas reigned before cameras reached the Luapula. We are still looking for a portrait of Mwata Kazembe XVIII.</p>
+        ${sectionHead("Pictures", "More Photographs of Past Mwatas")}
+        <p class="section-deck">We are still looking for a portrait of Mwata Kazembe XVIII to hang in the hall. If your family has one, please tell the Royal Protocol Office.</p>
         <div class="media-figure-grid">
-          ${creditFigureCard("archive-mwata-x-kanyembo-ntemena")}
-          ${creditFigureCard("archive-mwata-xi-kapakata")}
-          ${creditFigureCard("archive-mwata-xii-chinyanta-kasasa")}
-          ${creditFigureCard("archive-mwata-xiii-chinkonkole")}
-          ${creditFigureCard("archive-mwata-xiv-shadreck-statue")}
           ${creditFigureCard("archive-mwata-shadreck-and-brother")}
-          ${creditFigureCard("archive-mwata-xv-brown-ngombe")}
-          ${creditFigureCard("archive-mwata-xvi-kanyembo-kapema")}
-          ${creditFigureCard("archive-mwata-xvii-1961")}
           ${creditFigureCard("archive-mwata-xvii-statue")}
         </div>
       </section>
@@ -243,19 +249,6 @@ function renderMwata() {
         <div class="media-figure-grid">
           ${["archive-past-mwata-1", "archive-past-mwata-2", "archive-past-mwata-3", "mwata-beaded-crown", "archive-royal-ceremony-colonial"].map((id) => captionedPlate(id, "")).join("")}
         </div>
-      </section>
-      <section class="subsection" id="mwata-palace">
-        ${sectionHead("Ichota", "The Palace")}
-        <p>The palace, Ichota, stands at Mwansabombwe. In its grounds is Nakabutula, the sacred hut the Mwata enters on the morning of Umutomboko, and by its west gate stand the miyombo trees where chiefs are installed.</p>
-        <p>Nobody wears a hat in the palace grounds, and nobody smokes there. To greet the Mwata, clap your hands three times.</p>
-      </section>
-      <section class="subsection" id="mwata-symbols">
-        ${sectionHead("Regalia", "Symbols of Authority")}
-        <figure class="identity-figure credited-figure">
-          <div class="figure-media"><img src="${esc(getCreditById("identity-flag").src)}" alt="${esc(getCreditById("identity-flag").altText)}" loading="lazy"></div>
-          <figcaption class="figure-credit"><span class="image-credit">The flag of the Kingdom shows the crossed axe and sword, the red feathered crown (ingala), and the royal litter on royal blue, above a red, white, and red band.</span></figcaption>
-        </figure>
-        <div class="symbol-grid">${symbols}</div>
       </section>
     </div>
   `;
@@ -964,9 +957,9 @@ function renderNewsroom() {
 
   $("#page-newsroom").innerHTML = `
     ${pageHero({
-      title: "The Latest",
+      title: "From the Palace",
       deck: "News from Mwansabombwe, and books about the Kingdom.",
-      crumb: "Newsroom"
+      crumb: "From the Palace"
     })}
     <div class="container page-body">
       ${filterBar({ searchId: "news-search", searchLabel: "Search the news", filterId: "news-filters", filters, active: "all", noun: "story" })}
@@ -1024,7 +1017,7 @@ function renderCredits() {
 }
 
 
-const HOME_ANCHORS = new Set(["official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-sponsors"]);
+const HOME_ANCHORS = new Set(["home-chiefs", "official-notices", "kingdom-figures", "kingdom-pathways", "royal-news", "home-development", "home-sponsors"]);
 
 // Sections that moved or were folded into another, so links shared earlier still arrive.
 const MOVED_ANCHORS = {
@@ -1111,7 +1104,7 @@ const CONTENTS_PAGES = new Set(["mwata", "clans", "governance", "kingdom", "muto
 
 function addContents(root, pageId) {
   const body = $(".page-body", root);
-  const links = $$(":scope > .subsection[id]", body)
+  const links = $$(".page-body > .subsection[id], .hall", root)
     .map((section) => ({ id: section.id, label: $("h2", section)?.textContent.trim() }))
     .filter((l) => l.label);
   const portrait = getCreditById("hero-home-portrait");
@@ -1215,10 +1208,11 @@ function scrollToAnchor(hash) {
   requestAnimationFrame(() => {
     let el = document.getElementById(hash);
     if (!el) return;
-    if (el.matches(".lineage-rail-item")) {
-      // A link to one Mwata opens his profile in the royal line.
+    if (el.matches(".hall-bay")) {
+      // A link to one Mwata walks to his frame in the hall and opens his story.
+      const walk = el.parentElement;
       el.click();
-      el.parentElement.scrollLeft = el.offsetLeft - el.parentElement.offsetLeft;
+      walk.scrollTo({ left: el.offsetLeft - walk.offsetLeft - (walk.clientWidth - el.offsetWidth) / 2, behavior: "instant" });
       el = $("#mwata-lineage");
     }
     el.scrollIntoView({ behavior: "smooth", block: "start" });

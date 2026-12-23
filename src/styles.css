@@ -2,10 +2,10 @@
 
 :root {
   /* The Kingdom's blue, deepened from the field of the arms, with ceremonial
-     gold as the second colour. Red is kept for the flag stripe and the seal. */
-  --royal-blue: #20308c;
-  --royal-blue-mid: #18256f;
-  --night: #161f63;
+     gold as the second colour. Red is kept for the flag that heads every page. */
+  --royal-blue: #1a2a80;
+  --royal-blue-mid: #131e60;
+  --night: #0c1445;
   --gold: #d3a13a;
   --gold-text: #876310;
   --flag-red: #d9121f;
@@ -17,10 +17,16 @@
   --surface: #fbfbfd;
   --border: #e2e3ee;
   --shadow: 0 4px 18px rgba(18, 18, 57, 0.07);
+  --font-display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
   --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 6px;
-  --utility-h: 50px;
-  --header-h: 57px;
+  /* The flag at the head of the page. --header-h is what stays in view: the
+     blue band, the white band and a line of the red. --utility-h is the part of
+     the red band that draws in. */
+  --flag-white-line: 5px;
+  --flag-red-line: 6px;
+  --utility-h: 28px;
+  --header-h: 71px;
   --gutter: clamp(24px, 3.66vw, 53px);
   --container: 1416px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -441,14 +447,6 @@ h3 {
   border: 1px solid var(--border);
   padding: 1.25rem;
   min-height: 220px;
-}
-
-.lineage-reign {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--gold-text);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .journey-step {
@@ -880,104 +878,6 @@ body.lightbox-open {
   }
 }
 
-/* Full lineage rail */
-.lineage-shell {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-.lineage-rail {
-  display: flex;
-  gap: 0.65rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  scroll-snap-type: x mandatory;
-}
-
-.lineage-rail-item {
-  flex: 0 0 168px;
-  scroll-snap-align: start;
-  text-align: left;
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 0.75rem;
-  cursor: pointer;
-  font: inherit;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.lineage-rail-item.active,
-.lineage-rail-item.is-current {
-  border-color: var(--gold-text);
-  box-shadow: var(--shadow);
-}
-
-.lineage-rail-num {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--gold-text);
-}
-
-.lineage-rail-title {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--royal-blue);
-  margin-top: 0.25rem;
-}
-
-.lineage-rail-name,
-.lineage-rail-reign {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--stone);
-}
-
-.lineage-detail {
-  background: var(--ivory);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--gold-text);
-  padding: 1.5rem;
-  min-height: 200px;
-}
-
-.lineage-detail-grid {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.lineage-detail-media-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.lineage-detail-media {
-  background: var(--parchment);
-  border: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 3/4;
-}
-
-.lineage-detail-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.lineage-detail-credit {
-  display: block;
-  font-size: 0.6rem;
-  color: var(--stone);
-  text-align: center;
-  line-height: 1.2;
-}
-
 /* The account of the sacred places — running text at reading width. */
 .impembwe-body {
   max-width: 70ch;
@@ -1011,100 +911,11 @@ body.lightbox-open {
   text-align: center;
 }
 
-.lineage-detail-noportrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 10px,
-      rgba(0, 0, 0, 0.015) 10px,
-      rgba(0, 0, 0, 0.015) 20px
-    ),
-    var(--parchment);
-}
-
-.lineage-noportrait-crest {
-  width: 52%;
-  max-width: 140px;
-  height: auto;
-  opacity: 0.5;
-  filter: grayscale(0.2);
-}
-
-.lineage-noportrait-tag {
-  font-family: var(--font-sans);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--stone);
-}
-
-.lineage-detail-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.lineage-detail-info h3 {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 1.4rem;
-  color: var(--royal-blue-mid);
-}
-
-.lineage-detail-info p {
-  margin: 0 0 0.5rem 0;
-}
-
-.lineage-detail-info ul {
-  margin: 0 0 0.5rem 0;
-  padding-left: 1.25rem;
-}
-
-@media (max-width: 768px) {
-  .lineage-detail-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  .lineage-detail-media-wrap {
-    max-width: 180px;
-    margin: 0 auto;
-  }
-}
-
-.lineage-detail-placeholder {
-  color: var(--stone);
-  margin: 0;
-}
-
 .editorial-note {
   font-size: 0.9rem;
   color: var(--stone);
   margin-top: 1rem;
   max-width: 65ch;
-}
-
-.profile-events {
-  margin: 0.5rem 0;
-  padding-left: 1.2rem;
-}
-
-.lineage-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(min(280px, 100%), 1fr);
-  gap: 1.5rem;
-  align-items: start;
-}
-
-@media (max-width: 960px) {
-  .lineage-shell {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ——— Card hover lift (desktop pointer devices only) ——— */

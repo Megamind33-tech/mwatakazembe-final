@@ -118,7 +118,7 @@ function tile(size, height, cols, rows, scale, wobble, names, set = motifs) {
 // Page ground: faint line drawings behind every page.
 save(
   "ground.svg",
-  svg(900, 900, 'color="#20308c" stroke-width="5" opacity=".045"',
+  svg(900, 900, 'color="#1a2a80" stroke-width="5" opacity=".045"',
     tile(900, 900, 6, 6, 0.98, 2.4, ["lozenges", "axe", "ringed", "river", "crown", "chevrons", "beadwork", "sword", "drum", "whisk", "ringed"]))
 );
 
@@ -160,4 +160,38 @@ save(
     at(52, 12, 0, lozenge(6, 7, 0) + dot(0, 0, 1.4)) +
     at(82, 12, 0, line([[-9, 8], [9, -8]]) + line([[-7.5, 3.5], [-4, 8.5]]) + line([[9, 8], [-7, -6]]) + `<path d="M-3.5 -9.5L-10 -4L-9.5 -9.5Z" fill="currentColor"/>`) +
     at(110, 12, 0, lozenge(6, 7, 0) + dot(0, 0, 1.4)))
+);
+
+// The royal border: the axe, the sword, and the mukonso the Mwata wears to
+// dance, cut solid in gold with a bead between each. It is made to stand on the
+// night blue, which shows through as the cut lines. One strip runs across and
+// one runs down.
+const NIGHT = "#0c1445";
+const solid = (d) => `<path d="${d}" fill="currentColor" stroke="none"/>`;
+const cut = (d, w = 1.1) => `<path d="${d}" stroke="${NIGHT}" stroke-width="${w}"/>`;
+const regalia = {
+  axe:
+    solid("M-1.500 -13.500L2.200 -14.500L3.200 -4C3.600 4 4 11 6.500 16.500L2.700 18C.4 11 -.2 4 -.6 -4Z") +
+    solid("M-2.400 -16L4 -17.200L4.900 -9.400L-1.600 -8.600C-6 -7.600 -9.600 -3.600 -11.400 3.400C-15.600 -2.600 -17 -9.600 -15.400 -17C-11.400 -14.200 -7 -14.400 -2.400 -16Z") +
+    cut("M-1.900 -15.800L-1.100 -8.900M-13.700 -13C-14.200 -8.600 -13.400 -4.600 -11.800 -1"),
+  sword:
+    solid("M0 -19C2.600 -16 3.500 -13.500 3.500 -11L3 5H-3L-3.500 -11C-3.500 -13.500 -2.600 -16 0 -19Z") +
+    solid("M-7.500 5.800H7.500V8.200H-7.500ZM-1.700 9H1.700V14.500H-1.700Z") +
+    `<circle cx="0" cy="16.600" r="2.700" fill="currentColor" stroke="none"/>` +
+    cut("M0 -14V3"),
+  mukonso:
+    solid("M-8 -16H8V-12H-8Z") +
+    solid("M-7.500 -11H7.500C9.500 -3 13 6 18 13.500Q14.500 17.500 11 14.500Q7.500 18.500 3.700 15.300Q0 19 -3.700 15.300Q-7.500 18.500 -11 14.500Q-14.500 17.500 -18 13.500C-13 6 -9.500 -3 -7.500 -11Z") +
+    cut("M-4.600 -11C-5.600 -2 -8 7 -11 14.500M-1.500 -11C-1.800 -2 -2.500 7 -3.700 15.300M1.500 -11C1.800 -2 2.500 7 3.700 15.300M4.600 -11C5.600 -2 8 7 11 14.500") +
+    cut("M-14.600 8.300Q0 12.600 14.600 8.300", 1.300)
+};
+const bead = lozenge(5, 6.5, 0) + dot(0, 0, 1.5);
+const order = [at(4, 0, 0, regalia.axe), regalia.sword, regalia.mukonso];
+save(
+  "regalia.svg",
+  svg(210, 48, 'color="#d3a13a" stroke-width="1.300"', order.map((art, i) => at(20 + i * 70, 24, 0, art) + at(55 + i * 70, 24, 0, bead)).join(""))
+);
+save(
+  "regalia-down.svg",
+  svg(48, 210, 'color="#d3a13a" stroke-width="1.300"', order.map((art, i) => at(24, 20 + i * 70, 0, art) + at(24, 55 + i * 70, 0, bead)).join(""))
 );
