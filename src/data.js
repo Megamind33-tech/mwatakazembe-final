@@ -153,12 +153,12 @@ export const atlasModes = [
     label: "c. 1740 migration",
     period: "Foundation",
     confidence: "oral tradition + secondary synthesis",
-    title: "From Kola to the Luapula",
-    summary: "The founding story follows Ng'anga Bilonda's Lunda movement from Mwata Yamvo's wider Lunda world toward the Luapula Valley, with the crossing at Matanda becoming a durable memory point.",
+    title: "From the Lunda Empire to the Luapula",
+    summary: "The founding story follows Ng'anga Bilonda's Lunda movement from the Lunda Empire of Mwat Yamvu toward the Luapula Valley, with the crossing at Matanda becoming a durable memory point.",
     claim: "The migration story is treated here as oral-history-centered memory, not a GPS route.",
     sources: ["zta", "gordon", "britannica"],
     activeRoutes: ["migration"],
-    markers: ["kola", "matanda", "mwansabombwe"]
+    markers: ["lunda-empire", "matanda", "mwansabombwe"]
   },
   {
     id: "peak",
@@ -199,7 +199,7 @@ export const atlasModes = [
 ];
 
 export const mapMarkers = [
-  { id: "kola", label: "Kola / Lunda world", x: 18, y: 32, kind: "origin" },
+  { id: "lunda-empire", label: "Lunda Empire of Mwat Yamvu", x: 18, y: 32, kind: "origin" },
   { id: "matanda", label: "Matanda crossing", x: 45, y: 52, kind: "crossing" },
   { id: "mwansabombwe", label: "Mwansabombwe", x: 61, y: 61, kind: "capital" },
   { id: "luapula", label: "Luapula River", x: 54, y: 48, kind: "water" },
@@ -219,8 +219,8 @@ export const routes = [
     type: "oral tradition",
     path: "M120 190 C210 240 286 310 356 315 S470 346 548 368",
     color: "#b87333",
-    nodes: ["kola", "matanda", "mwansabombwe"],
-    summary: "The story of movement from Kola into the Luapula Valley holds together dynasty, landscape, and legitimacy. The Matanda crossing anchors the route as memory more than cartographic certainty.",
+    nodes: ["lunda-empire", "matanda", "mwansabombwe"],
+    summary: "The story of movement from the Lunda Empire into the Luapula Valley holds together dynasty, landscape, and legitimacy. The Matanda crossing anchors the route as memory more than cartographic certainty.",
     evidence: "Visible as oral tradition and landscape memory, supported by tourism summaries and historical analysis.",
     sources: ["zta", "gordon"]
   },
@@ -442,7 +442,7 @@ export const ceremonySteps = [
 ];
 
 export const kings = [
-  { id: 1, name: "Ng'anga Bilonda", reign: "c. 1740-1745", title: "Mwata Kazembe I", era: "foundation", confidence: "oral tradition", note: "Founder of the line. He led our people east from Kola.", sources: ["zta", "gordon"] },
+  { id: 1, name: "Ng'anga Bilonda", reign: "c. 1740-1745", title: "Mwata Kazembe I", era: "foundation", confidence: "oral tradition", note: "Founder of the line. He led our people east from the Lunda Empire of Mwat Yamvu.", sources: ["zta", "gordon"] },
   { id: 2, name: "Kanyembo Mpemba", reign: "c. 1745-1760", title: "Mwata Kazembe II", era: "expansion", confidence: "published histories", note: "Crossed the Luapula, defeated the Shila, and won the valley.", sources: ["britannica"] },
   { id: 3, name: "Ilunga Lukwesa", reign: "c. 1760-1805", title: "Mwata Kazembe III", era: "trade", confidence: "published histories", note: "Received the first Portuguese expedition in 1798, when the Kingdom was at its height.", sources: ["smithsonian", "britannica"] },
   { id: 4, name: "Tishibangu Keleka Mozi", reign: "1805-1850", title: "Mwata Kazembe IV", era: "trade", confidence: "expedition accounts", note: "Reigned for some forty-five years and received Monteiro and Gamitto in 1831.", sources: ["smithsonian"] },
@@ -465,7 +465,7 @@ export const kings = [
 
 export const sourceClaims = [
   { claim: "Umutomboko is held in Mwansabombwe, Luapula Province, on the last weekend of July.", sources: ["zta"], type: "verified" },
-  { claim: "The ceremony commemorates Lunda-Luba arrival from Kola in present-day DR Congo.", sources: ["zta", "gordon"], type: "oral tradition" },
+  { claim: "The ceremony commemorates the arrival of the Lunda from the Lunda Empire of Mwat Yamvu, in present-day DR Congo.", sources: ["zta", "gordon"], type: "oral tradition" },
   { claim: "The modern ceremony expanded from local royal practice into a national tourism event after 1971.", sources: ["unza"], type: "academic" },
   { claim: "Portuguese expedition material survives in the public-domain 1873 Cazembe volume.", sources: ["smithsonian"], type: "archive" },
   { claim: "Mwata Kazembe XIX, Paul Mpemba Kanyembo Kapale Mpalumena, was installed in 1998 and reigns today.", sources: ["kazembe-lineage"], type: "verified" },

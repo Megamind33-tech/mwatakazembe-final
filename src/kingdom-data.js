@@ -5,7 +5,7 @@ export const siteMeta = {
   tagline: "THE OFFICIAL DIGITAL HOME OF THE MWATA KAZEMBE KINGDOM",
   headline: "The Royal Seat of the Mwata Kazembe",
   subheadline:
-    "We are the Lunda of the Luapula. Our people came east from Kola around 1740, and nineteen Mwatas have led us since.",
+    "We are the Lunda of the Luapula. Around 1740 our people came east from the Lunda Empire of His Imperial Majesty Mwat Yamvu, in what was Katanga, in the Democratic Republic of the Congo. Nineteen Mwatas have led us since.",
   openingStatement:
     "The website of the Mwata Kazembe, his council, and his chiefs, from the royal seat at Mwansabombwe.",
   heroImage: "assets/images/kazembe/hero/home-portrait.jpg",
@@ -144,7 +144,7 @@ export const heroSlides = [
   {
     label: "State Ceremony",
     title: "Umutomboko, the Dance of Conquest",
-    text: "On the last weekend of July the Mwata dances with sword and axe at Mwansabombwe, and we remember how our people came from Kola.",
+    text: "On the last weekend of July the Mwata dances with sword and axe at Mwansabombwe, and we remember how our people came from the Lunda Empire of Mwat Yamvu.",
     imageCreditId: "mutomboko-dance-2017-01",
     image: "assets/images/kazembe/home/slide-dance.webp",
     href: "#mutomboko"
@@ -717,7 +717,7 @@ export const developmentPillars = [
 export const mutombokoFeature = {
   title: "Umutomboko: Dance of Conquest",
   meaning:
-    "Umutomboko is our dance of conquest. Our people fought many battles on the way from Kola, and after each victory they danced. The Mwata still dances it, in full regalia, to the beat of the ichinkumbi drums.",
+    "Umutomboko is our dance of conquest. Our people fought many battles on the way from the Lunda Empire of Mwat Yamvu, and after each victory they danced. The Mwata still dances it, in full regalia, to the beat of the ichinkumbi drums.",
   why:
     "At the end he points his sword, the mpoko, to the east, the west, the north, and the south. Then he lifts soil with its tip and throws it to the sky: no one stands above him but God and death. Mwata Kazembe XVII opened the ceremony to the public in its present form in 1971, ten years after he came to the throne.",
   stages: ceremonySteps.map((step) => ({
@@ -743,16 +743,16 @@ export const mutombokoFeature = {
 export const historyChapters = [
   {
     id: "origins",
-    title: "Origins from the Luba-Lunda World",
+    title: "From the Lunda Empire",
     summary:
-      "Our Kingdom began in the Lunda country of the Mwata Yamvo, west of the Luapula. Around 1740 its people set out for the east, under a leader who took the title Mwata Kazembe.",
+      "Our Kingdom began in the Lunda Empire of His Imperial Majesty Mwat Yamvu, west of the Luapula. Around 1740 its people set out for the east, under a leader who took the title Mwata Kazembe.",
     marker: "c. 1740"
   },
   {
     id: "migration",
     title: "Migration toward Luapula",
     summary:
-      "Ng'anga Bilonda led our people from Kola toward the Luapula. Our elders name Matanda as the place where we crossed the river.",
+      "Ng'anga Bilonda led our people from the Lunda Empire toward the Luapula. Our elders name Matanda as the place where we crossed the river.",
     marker: "Migration"
   },
   {
@@ -807,7 +807,7 @@ export const warsDiplomacy = [
   },
   {
     title: "Strategic Migration",
-    summary: "Movement from Kola anchored legitimacy in landscape memory and the Luapula-Mweru domain."
+    summary: "Movement from the Lunda Empire anchored legitimacy in landscape memory and the Luapula-Mweru domain."
   },
   {
     title: "Trade Power",
@@ -858,9 +858,9 @@ export const kingdomSections = [
     id: "kingdom-origin",
     eyebrow: "Foundation",
     title: "Origin and Migration",
-    deck: "How we came from the Lunda world of Kola to the Luapula Valley.",
+    deck: "How we came from the Lunda Empire of Mwat Yamvu to the Luapula Valley.",
     paragraphs: [
-      "We come from Kola, the country of the Mwata Yamvo, west of the Luapula. Our first Mwata Kazembe set out from there.",
+      "We come from the Lunda Empire of His Imperial Majesty Mwat Yamvu, west of the Luapula, in what was Katanga, in the Democratic Republic of the Congo. Our first Mwata Kazembe set out from there.",
       "We keep the memory of Chinyanta and Kasombola, our royal brothers who were drowned, and of the march that followed. Around 1740 Ng'anga Bilonda led our people eastward from the Lunda heartland, to answer for their deaths and to take the land of the Luapula.",
       "We crossed the Luapula at Matanda and entered the valley that became our Kingdom. Ng'anga Bilonda took the title Mwata Kazembe, and nineteen Mwatas have held it.",
       "The valley was not empty. We established authority over the peoples already settled there, and Lunda and Luba men were placed as chiefs over them. They paid tribute to the Mwata, brought their cases to his courts, and became one people with us. We did not force our own speech on the valley. We took up the language of our neighbours, and we speak it to this day.",

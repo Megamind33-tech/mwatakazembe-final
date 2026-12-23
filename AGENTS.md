@@ -58,6 +58,7 @@ Open `http://localhost:8080/` in a browser.
 - No credits, source lines, or outside links under stories and pictures. They belong on the Credits page, which builds itself from the data files.
 - Captions say who, where, or what is happening. They never describe what a person is wearing or how they look; that belongs in `altText` only, for readers who cannot see the picture.
 - Do not add filler: no invented items, prices, offices, statements, or statistics. Leave a section out until there is something real to put in it.
+- Our people came from the Lunda Empire of His Imperial Majesty Mwat Yamvu, in what was Katanga (DRC). Never write that they came from Kola, whatever a source says.
 - Names come from the Kingdom. If a person in a picture is not named, ask; do not guess.
 - Removed addresses (`/museum`, `/store`, `/membership`) are forwarded in `vercel.json`; removed sections in `MOVED_ANCHORS` (`app.js`).
 - Phone, email and social links have empty slots in `siteMeta` and `socialLinks` (`kingdom-data.js`). Fill in the value and the line or icon appears in the header, footer and Contact page.

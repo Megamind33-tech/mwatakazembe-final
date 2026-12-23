@@ -12,9 +12,9 @@
 export const rulerProfiles = {
   1: {
     historicalRole:
-      "Founder of the eastern Lunda kingdom of Kazembe. He led the Lunda advance east from the empire of the Mwata Yamvo toward the Luapula, a campaign that began as the pursuit of Mutanda Yembeyembe, who had killed his father Chinyanta and his uncle.",
+      "Founder of the eastern Lunda kingdom of Kazembe. He led the Lunda advance east from the Lunda Empire of Mwat Yamvu toward the Luapula, a campaign that began as the pursuit of Mutanda Yembeyembe, who had killed his father Chinyanta and his uncle.",
     keyEvents: [
-      "Set out from the Lunda heartland of the Mwata Yamvo to pursue Mutanda Yembeyembe and open the salt and copper country of the east.",
+      "Set out from the Lunda Empire of Mwat Yamvu to pursue Mutanda Yembeyembe and open the salt and copper country of the east.",
       "Died during the eastern campaigns before the Luapula Valley was fully secured, leaving the conquest to his successor."
     ],
     governance:
